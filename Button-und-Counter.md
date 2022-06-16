@@ -18,7 +18,8 @@ class Counter extends StatefulWidget {
 }
 
 class _CounterState extends State<Counter> {
-  // Ein State-Objekt, das `CounterDisplay`- und `CounterIncrementer`-Objekte in einer Reihe bildet, mit einem Abstand von 16 (device independent) Pixeln.
+  // Ein State-Objekt, das `CounterDisplay`- und `CounterIncrementer`-Objekte
+  // in einer Reihe bildet, mit einem Abstand von 16 (device independent) Pixeln.
 }
 
 void main() {
