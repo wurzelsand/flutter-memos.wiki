@@ -9,7 +9,7 @@ class CounterDisplay extends StatelessWidget {
   // Ein Widget, das eine Zahl besitzt und diese anzeigt.
 }
 
-class CounterIncrementor extends StatelessWidget {
+class CounterIncrementer extends StatelessWidget {
   // Ein Widget, das aus einem `ElevatedButton` besteht.
 }
 
@@ -18,11 +18,11 @@ class Counter extends StatefulWidget {
 }
 
 class _CounterState extends State<Counter> {
-
+  // Ein State-Objekt, das `CounterDisplay`- und `CounterIncrementer`-Objekte in einer Reihe bildet, mit einem Abstand von 16 (device independent) Pixeln.
 }
 
 void main() {
-
+  // Starten einer `MaterialApp`.
 }
 ```
 
