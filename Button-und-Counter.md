@@ -1,5 +1,7 @@
 # Button und Counter
 
+<a><img src="images/counter.png" width=300></a>
+
 Vervollständige die Klassen und die `main`-Funktion:
 
 ```dart
