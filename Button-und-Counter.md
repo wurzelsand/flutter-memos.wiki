@@ -6,15 +6,15 @@ Vervollständige die Klassen und die `main`-Funktion:
 import 'package:flutter/material.dart';
 
 class CounterDisplay extends StatelessWidget {
-
+  // Ein Widget, das eine Zahl besitzt und diese anzeigt.
 }
 
 class CounterIncrementor extends StatelessWidget {
-
+  // Ein Widget, das aus einem `ElevatedButton` besteht.
 }
 
 class Counter extends StatefulWidget {
-
+  // Ein Widget, das ein `_CounterState`-Objekt bildet.
 }
 
 class _CounterState extends State<Counter> {
