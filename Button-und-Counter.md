@@ -103,3 +103,9 @@ void main() {
   );
 }
 ```
+
+### Anmerkungen
+
+* Sowohl `StatefulWidget` als auch `StatelessWidget` sind *immutable* (zumindest `StatefulWidget`; Documentation: *«StatefulWidget instances themselves are immutable»*). Alle Felder scheinen `final` sein zu müssen. Es reicht dabei nicht, dass die Referenz `final` ist: Auch das Objekt, auf das sie zeigt, darf sich nicht verändern (`const`). Wenn sich eines dieser Objekte ändern soll, muss es neu gebildet werden. Anders `State`: Es hat einen längeren Lebenszyklus, seine Felder sind veränderbar.
+
+* `State` besitzt das Feld `widget`, eine Referenz auf sein `StatefulWidget`.
