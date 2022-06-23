@@ -82,3 +82,74 @@ class _TwoChildrenLayoutDelegate extends MultiChildLayoutDelegate {
 
 * Die entscheidenen Methoden des `MultiChildLayoutDelegate` sind `layoutChild` (für die Größe) und `positionChild` (für die Position).
 
+## Das gleiche mit `FlowDelegate`
+
+Ich probiere, ob das gleiche auch mit `Flow` geht. Dabei berechne ich die Größe der *Children* bereits im `ExampleWidget` und das *Delegate* kümmert sich nur um die Positionierung. Ich glaube, dass der Einsatzbereich von `Flow` eher in Animationen liegt.
+
+### Ausführung
+
+```dart
+import 'package:flutter/material.dart';
+
+void main() => runApp(const ExampleApp());
+
+class ExampleApp extends StatelessWidget {
+  const ExampleApp({super.key});
+
+  @override
+  Widget build(BuildContext context) => const MaterialApp(
+    home: Scaffold(
+      body: ExampleWidget(),
+    ),
+  );
+}
+
+class ExampleWidget extends StatelessWidget {
+  const ExampleWidget({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final screenSize = MediaQuery.of(context).size;
+    final childSize = screenSize.height > screenSize.width
+        ? Size(screenSize.width, screenSize.height / 2)
+        : Size(screenSize.width / 2, screenSize.height);
+    return Flow(
+        delegate: const _TwoChildrenLayoutDelegate(),
+        children: [
+          Container(
+            color: Colors.red,
+            width: childSize.width,
+            height: childSize.height
+          ),
+          Container(
+            color: Colors.green,
+            width: childSize.width,
+            height: childSize.height,
+          ),
+        ],
+    );
+  }
+}
+
+class _TwoChildrenLayoutDelegate extends FlowDelegate {
+  const _TwoChildrenLayoutDelegate();
+
+  @override
+  void paintChildren(FlowPaintingContext context) {
+    double dx = 0, dy = 0;
+
+    for (int i = 0; i < context.childCount; ++i) {
+      context.paintChild(i, transform: Matrix4.translationValues(dx, dy, 0));
+      if (context.size.height > context.size.width) {
+        dy = context.getChildSize(i)!.height;
+      } else {
+        dx = context.getChildSize(i)!.width;
+      }
+    }
+  }
+
+  @override
+  bool shouldRepaint(FlowDelegate oldDelegate) => false;
+}
+```
+
