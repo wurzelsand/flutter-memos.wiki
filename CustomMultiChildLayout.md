@@ -153,7 +153,7 @@ class _TwoChildrenLayoutDelegate extends FlowDelegate {
 }
 ```
 
-## Das gleiche mit 'LayoutBuilder' und 'Flex'
+## Das gleiche mit `LayoutBuilder` und `Flex`
 
 Natürlich braucht man kein *Delegate* für die Lösung der Aufgabe. z. B.:
 
