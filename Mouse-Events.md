@@ -30,7 +30,7 @@ class ExampleWidget extends StatefulWidget {
   State createState() => _ExampleWidget();
 }
 
-class _ExampleWidget extends State {
+class _ExampleWidget extends State<ExampleWidget> {
   Offset pointerPosition = Offset.zero;
   int numberOfClicks = 0;
   int scrollY = 0;
