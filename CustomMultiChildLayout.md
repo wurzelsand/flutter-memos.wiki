@@ -1,4 +1,4 @@
-# CustomMultiChildLayout
+# CustomMultiChildLayout, Flow, LayoutBuilder, Flex
 
 <a><img src="images/on-top-of-each-other.png" width=400></a>
 
@@ -150,6 +150,47 @@ class _TwoChildrenLayoutDelegate extends FlowDelegate {
 
   @override
   bool shouldRepaint(FlowDelegate oldDelegate) => false;
+}
+```
+
+## Das gleiche mit 'LayoutBuilder' und 'Flex'
+
+Natürlich braucht man kein *Delegate* für die Lösung der Aufgabe. z. B.:
+
+```dart
+import 'package:flutter/material.dart';
+
+void main() => runApp(const ExampleApp());
+
+class ExampleApp extends StatelessWidget {
+  const ExampleApp({super.key});
+
+  @override
+  Widget build(BuildContext context) => const MaterialApp(
+    home: Scaffold(
+      body: ExampleWidget(),
+    ),
+  );
+}
+
+class ExampleWidget extends StatelessWidget {
+  const ExampleWidget({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final useVerticalLayout = constraints.maxHeight > constraints.maxWidth;
+        return Flex(
+          direction: useVerticalLayout ? Axis.vertical : Axis.horizontal,
+          children: [
+            Expanded(child: Container(color: Colors.red)),
+            Expanded(child: Container(color: Colors.green)),
+          ],
+        );
+      },
+    );
+  }
 }
 ```
 
