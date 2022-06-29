@@ -139,7 +139,7 @@ class _ExampleWidgetState extends State<ExampleWidget> {
     super.dispose();
   }
 
-  static bool isKeyDown(Set<LogicalKeyboardKey> keys) {
+  static bool isKeyDown(Set<LogicalKeyboardKey> keys) { // #1
     return keys.intersection(RawKeyboard.instance.keysPressed).isNotEmpty;
   }
 
@@ -162,3 +162,21 @@ class _ExampleWidgetState extends State<ExampleWidget> {
   }
 }
 ```
+
+### Anmerkungen
+
+1. Man könnte auf die Funktion verzichten und so vereinfachen:
+
+    ```dart
+    void _handleKey(RawKeyEvent event) {
+        if (event.isShiftPressed) {
+          if (event.logicalKey == LogicalKeyboardKey.keyR) {
+            _fillWith(Colors.red);
+          } else if (event.logicalKey == LogicalKeyboardKey.keyG) {
+            _fillWith(Colors.green);
+          } else if (event.logicalKey == LogicalKeyboardKey.keyB) {
+            _fillWith(Colors.blue);
+          }
+        }
+    }
+    ```
