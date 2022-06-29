@@ -75,3 +75,90 @@ class _ExampleWidgetState extends State<ExampleWidget> {
   }
 }
 ```
+
+## Global Shortcuts
+
+Ich möchte das gleiche Programm schreiben. Diesmal soll der Shortcut unabhängig vom Focus sein. Die Shortcuts sind diesmal Shift-R, Shift-G und Shift-B.
+
+### Ausführung
+
+```dart
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+
+void main() => runApp(const MyApp());
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return const MaterialApp(
+        home: Scaffold(
+          body: ExampleWidget(),
+        )
+    );
+  }
+}
+
+class ExampleWidget extends StatefulWidget {
+  const ExampleWidget({super.key});
+
+  @override
+  State createState() => _ExampleWidgetState();
+}
+
+class _ExampleWidgetState extends State<ExampleWidget> {
+  Color _color = Colors.transparent;
+
+  void _fillWith(Color color) {
+    setState(() => _color = color);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      decoration: BoxDecoration(
+        border: Border.all(),
+        color: _color,
+      ),
+      width: 300,
+      height: 100,
+    );
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    RawKeyboard.instance.addListener(_handleKey);
+  }
+
+  @override
+  void dispose() {
+    RawKeyboard.instance.removeListener(_handleKey);
+    super.dispose();
+  }
+
+  static bool isKeyDown(Set<LogicalKeyboardKey> keys) {
+    return keys.intersection(RawKeyboard.instance.keysPressed).isNotEmpty;
+  }
+
+  void _handleKey(event) {
+    if (event is RawKeyDownEvent) {
+      bool isShiftDown = isKeyDown({
+        LogicalKeyboardKey.shiftLeft,
+        LogicalKeyboardKey.shiftRight,
+      });
+      if (isShiftDown) {
+        if (event.logicalKey == LogicalKeyboardKey.keyR) {
+          _fillWith(Colors.red);
+        } else if (event.logicalKey == LogicalKeyboardKey.keyG) {
+          _fillWith(Colors.green);
+        } else if (event.logicalKey == LogicalKeyboardKey.keyB) {
+          _fillWith(Colors.blue);
+        }
+      }
+    }
+  }
+}
+```
