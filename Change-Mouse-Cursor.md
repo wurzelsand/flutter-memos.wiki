@@ -42,12 +42,12 @@ class _ExampleWidgetState extends State<ExampleWidget> {
 
   @override
   Widget build(BuildContext context) {
-    return MouseRegion(
+    return MouseRegion( // #1
       cursor: SystemMouseCursors.click,
       // Request focus when clicked
       child: GestureDetector(
         onTap: () {
-          FocusScope.of(context).requestFocus(_focusNode); // #1
+          FocusScope.of(context).requestFocus(_focusNode); // #2
         },
         child: Focus(
           focusNode: _focusNode,
@@ -71,4 +71,6 @@ class _ExampleWidgetState extends State<ExampleWidget> {
 
 ### Anmerkungen:
 
-1. `FocusScope.of(context)` ist `Focus.of(context)` ähnlich, sucht aber auch bei seinen Abkömmlingen nach einem Fokusbereich.
+1. Die Größe von `MouseRegion` ist die Größe seines *Childs*, bzw. dessen *Child* usw.
+
+2. `FocusScope.of(context)` ist `Focus.of(context)` ähnlich, sucht aber auch bei seinen Abkömmlingen nach einem Fokusbereich.
