@@ -31,8 +31,6 @@ class MyApp extends StatelessWidget {
 
 class ExampleWidget extends StatelessWidget {
   ExampleWidget({super.key});
-  final buttonDirection =
-      Platform.isWindows ? TextDirection.rtl : TextDirection.ltr;
 
   @override
   Widget build(BuildContext context) {
@@ -57,6 +55,9 @@ class ExampleWidget extends StatelessWidget {
       ),
     );
   }
+
+  final buttonDirection =
+      Platform.isWindows ? TextDirection.rtl : TextDirection.ltr;
 
   Widget createActionRow(BuildContext context) {
     return Row(
