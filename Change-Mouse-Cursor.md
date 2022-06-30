@@ -73,4 +73,4 @@ class _ExampleWidgetState extends State<ExampleWidget> {
 
 1. Die Größe von `MouseRegion` ist die Größe seines *Childs*, bzw. dessen *Child* usw.
 
-2. `FocusScope.of(context)` ist `Focus.of(context)` ähnlich, sucht aber auch bei seinen Abkömmlingen nach einem Fokusbereich.
+2. `FocusScope.of(context)` ist `Focus.of(context)` ähnlich, sucht aber zusätzlich bei seinen Abkömmlingen nach einem Fokusbereich.
