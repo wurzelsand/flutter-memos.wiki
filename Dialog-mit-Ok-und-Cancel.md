@@ -39,34 +39,42 @@ class ExampleWidget extends StatelessWidget {
     return Center(
         child: ElevatedButton(
             onPressed: () {
-              showDialog(
-                context: context,
-                builder: (ctx) => SimpleDialog(
-                  contentPadding: const EdgeInsets.all(12),
-                  children: [
-                    const Text('Do you really want to exit?'),
-                    const SizedBox(height: 24),
-                    Row(
-                      children: [
-                        const Spacer(),
-                        Row(
-                          textDirection: buttonDirection,
-                          children: [
-                            TextButton(
-                                onPressed: () => {Navigator.pop(ctx, false)},
-                                child: const Text('Cancel')),
-                            TextButton(
-                                onPressed: () => {Navigator.pop(ctx, true)},
-                                child: const Text('Ok'))
-                          ],
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
-              );
+              showSimpleDialog(context);
             },
             child: const Text('Open')));
+  }
+
+  void showSimpleDialog(BuildContext context) {
+    showDialog(
+      context: context,
+      builder: (ctx) => SimpleDialog(
+        contentPadding: const EdgeInsets.all(12),
+        children: [
+          const Text('Do you really want to exit?'),
+          const SizedBox(height: 24),
+          createActionRow(ctx),
+        ],
+      ),
+    );
+  }
+
+  Widget createActionRow(BuildContext context) {
+    return Row(
+      children: [
+        const Spacer(),
+        Row(
+          textDirection: buttonDirection,
+          children: [
+            TextButton(
+                onPressed: () => {Navigator.pop(context, false)},
+                child: const Text('Cancel')),
+            TextButton(
+                onPressed: () => {Navigator.pop(context, true)},
+                child: const Text('Ok'))
+          ],
+        ),
+      ],
+    );
   }
 }
 ```
