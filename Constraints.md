@@ -1,6 +1,6 @@
 # Constraints
 
-Ich erwarte ein 300x400 großes gelbes Rechteck und darin ein 100x100 großes rotes Quadrat.
+Ich erwarte ein 300x400 großes gelbes Rechteck und darin ein 100x100 großes rotes Quadrat:
 
 ```dart
 import 'package:flutter/material.dart';
@@ -78,7 +78,7 @@ class ExampleWidget extends StatelessWidget {
 
 ## ConstrainedBox
 
-Ich erwarte nun ein 10x50 großes rotes Rechteck auf einem 300x400 großem gelben Rechteck.
+Ich erwarte nun ein 10x50 großes rotes Rechteck auf einem 300x400 großem gelben Rechteck:
 
 ```dart
 import 'package:flutter/material.dart';
