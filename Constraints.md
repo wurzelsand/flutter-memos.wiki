@@ -128,7 +128,7 @@ Container(
 )
 ```
 
-Sein Parent - ein `Container - erlaubt die Größe aber nicht, sondern erzwingt den kombinierten `Container` gleich groß wie es selbst zu sein (300x400). `ConstrainedBox` scheint also weder sein Child zu einer bestimmten Größe zu zwingen, noch scheint es sein Child seine Größe selbst bestimmen zu lassen. Es ist eher eine Art "Kombinations-Parent", der nur die Parameter seines Childs verändert und sein eigenes Parent an sein Child vererbt. Die Lösung für dieses Problem könnte z.B. so aussehen:
+Sein Parent - ein `Container` - erlaubt die Größe aber nicht, sondern erzwingt den kombinierten `Container` gleich groß wie es selbst zu sein (300x400). `ConstrainedBox` scheint also weder sein Child zu einer bestimmten Größe zu zwingen, noch scheint es sein Child seine Größe selbst bestimmen zu lassen. Es ist eher eine Art "Kombinations-Parent", der nur die Parameter seines Childs verändert und sein eigenes Parent an sein Child vererbt. Die Lösung für dieses Problem könnte z.B. so aussehen:
 
 ```dart
 import 'package:flutter/material.dart';
