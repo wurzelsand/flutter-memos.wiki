@@ -2,7 +2,7 @@
 
 <a><img src="images/manage-state.png" width=300></a>
 
-### Ausführung
+### Ausführung 1
 
 Widget manages its own state:
 
@@ -49,6 +49,7 @@ class _ExampleButtonState extends State<ExampleButton> {
 }
 ```
 
+### Ausführung 2
 
 Parent manages state of Widget:
 
@@ -99,6 +100,8 @@ class ExampleButton extends StatelessWidget {
   }
 }
 ```
+
+### Ausführung 3
 
 Parent kontrolliert *State* eines Teils seines Childs. Einen anderen Teil seines *States* kontrolliert das Child selbst. Hier wird der Buttontext vergrößert, sobald der Mauszeiger über dem Button schwebt.
 
