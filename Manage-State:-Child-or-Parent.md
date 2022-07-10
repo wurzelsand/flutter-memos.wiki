@@ -4,6 +4,51 @@
 
 ### Ausführung
 
+Widget manages its own state:
+
+```dart
+import 'package:flutter/material.dart';
+
+void main() {
+  runApp(const MaterialApp(home: Scaffold(body: ExampleWidget())));
+}
+
+class ExampleWidget extends StatelessWidget {
+  const ExampleWidget({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return const ExampleButton();
+  }
+}
+
+class ExampleButton extends StatefulWidget {
+  const ExampleButton({super.key});
+
+  @override
+  State<StatefulWidget> createState() {
+    return _ExampleButtonState();
+  }
+}
+
+class _ExampleButtonState extends State<ExampleButton> {
+  bool _active = false;
+
+  void _handleButtonChange(bool newValue) {
+    setState(() {
+      _active = newValue;
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return ElevatedButton(
+        onPressed: () => {_handleButtonChange(!_active)},
+        child: Text(_active ? 'active' : 'inactive'));
+  }
+}
+```
+
 
 Parent manages state of Widget:
 
