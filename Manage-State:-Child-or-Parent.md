@@ -1,6 +1,6 @@
 # Manage State: Child or Parent
 
-<a><img src="manage-state.png" width=300></a>
+<a><img src="images/manage-state.png" width=300></a>
 
 ### Ausführung
 
