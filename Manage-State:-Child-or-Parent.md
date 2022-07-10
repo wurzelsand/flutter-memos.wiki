@@ -100,4 +100,73 @@ class ExampleButton extends StatelessWidget {
 }
 ```
 
+Parent kontrolliert *State* eines Teils seines Childs. Einen anderen Teil seines *States* kontrolliert das Child selbst. Hier wird der Buttontext vergrößert, sobald der Mauszeiger über dem Button schwebt.
+
 <a><img src="images/manage-state-hover.png" width=300></a>
+
+```dart
+import 'package:flutter/material.dart';
+
+void main() {
+  runApp(const MaterialApp(home: Scaffold(body: ExampleWidget())));
+}
+
+class ExampleWidget extends StatefulWidget {
+  const ExampleWidget({super.key});
+
+  @override
+  State<StatefulWidget> createState() {
+    return _ExampleWidgetState();
+  }
+}
+
+class _ExampleWidgetState extends State<ExampleWidget> {
+  bool _buttonActive = false;
+
+  void _handleButtonChanged(bool newValue) {
+    setState(() {
+      _buttonActive = newValue;
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return ExampleButton(
+        active: _buttonActive, onChanged: _handleButtonChanged);
+  }
+}
+
+class ExampleButton extends StatefulWidget {
+  const ExampleButton(
+      {super.key, this.active = false, required this.onChanged});
+
+  final bool active;
+  final ValueChanged<bool> onChanged;
+
+  @override
+  State<StatefulWidget> createState() {
+    return _ExampleButtonState();
+  }
+}
+
+class _ExampleButtonState extends State<ExampleButton> {
+  bool _hovered = false;
+
+  void _handleHoverChanged(bool newValue) {
+    setState(() {
+      _hovered = newValue;
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return ElevatedButton(
+        onPressed: () => {widget.onChanged(!widget.active)},
+        onHover: _handleHoverChanged,
+        child: Text(
+          widget.active ? 'active' : 'inactive',
+          textScaleFactor: _hovered ? 1.5 : 1.0,
+        ));
+  }
+}
+```
