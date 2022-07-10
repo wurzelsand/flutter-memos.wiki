@@ -90,7 +90,7 @@ class ExampleButton extends StatelessWidget {
       {super.key, this.active = false, required this.onChanged});
 
   final bool active;
-  final ValueChanged<bool> onChanged;
+  final ValueChanged<bool> onChanged; // #1
 
   @override
   Widget build(BuildContext context) {
@@ -100,6 +100,10 @@ class ExampleButton extends StatelessWidget {
   }
 }
 ```
+
+#### Anmerkungen
+
+1. `ValueChanged<bool>` ist das gleiche wie `void Function(bool)`.
 
 ### Ausführung 3
 
