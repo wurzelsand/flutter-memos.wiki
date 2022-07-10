@@ -99,3 +99,5 @@ class ExampleButton extends StatelessWidget {
   }
 }
 ```
+
+<a><img src="images/manage-state-hover.png" width=300></a>
