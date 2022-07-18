@@ -209,3 +209,27 @@ class MyUnknownScreen extends StatelessWidget {
   }
 }
 ```
+
+## Navigator 2.0
+
+### Anmerkungen
+
+* Ich erzeuge die `MaterialApp` mit dessen *named Constructor* `.route`: Ich übergebe ihm ein `RouteInformationParser` und ein `RouterDelegate`.
+
+* Ich benötige außerdem einen frei definierbaren Datentyp für sogenannte *Configuration*-Objekte, um Informationen zwischen den Seiten auszutauschen.
+
+* `RouterInformationParser`:
+  
+  * `parseRouteInformation` liest die Adressleiste des Browsers aus und gibt dem System das entsprechende *Configuration*-Objekt zurück.
+
+  * `restoreRouteInformation` erhält ein *Configuration*-Objekt und gibt dem Browser Informationen für dessen Adressleiste zurück.
+
+* `RouterDelegate`:
+
+  * `setNewRoutePath` erhält ein *Configuration*-Objekt und konfiguriert damit seine Variablen um damit die passende Seite aufzubauen.
+
+  * `build` baut die Seite entsprechend seiner Variablen auf.
+
+  * `currentConfiguration` gibt entsprechend seiner Variablen ein *Configuration*-Objekt zurück.
+
+  * `navigatorKey` wird einmal zu Beginn erstellt und wird vom `Navigator`-Objekt der `build`-Funktion benötigt.
