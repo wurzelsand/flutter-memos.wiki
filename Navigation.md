@@ -144,11 +144,14 @@ class MyNavigationApp extends StatelessWidget {
       if (settings.name == '/') {
         return MaterialPageRoute(builder: (ctx) => const MyHomeScreen());
       }
-
-      Uri uri = Uri.parse(settings.name ?? '');
-      if (uri.pathSegments.length == 2 && uri.pathSegments.first == 'details') {
-        final id = uri.pathSegments[1];
-        return MaterialPageRoute(builder: (ctx) => MyDetailScreen(id: id));
+      
+      if (settings.name != null) {
+        final settingsName = settings.name!;
+        Uri uri = Uri.parse(settingsName);
+        if (uri.pathSegments.length == 2 && uri.pathSegments.first == 'details') {
+          final id = uri.pathSegments[1];
+          return MaterialPageRoute(builder: (ctx) => MyDetailScreen(id: id));
+        }
       }
 
       return MaterialPageRoute(builder: (ctx) => const MyUnknownScreen());
@@ -201,10 +204,8 @@ class MyUnknownScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text('MyUnknownScreen')),
-      body: Center(
-          child: TextButton(
-              onPressed: () => Navigator.pop(context),
-              child: const Text('Close Unknown Screen'))),
+      body:
+          Center(child: TextButton(onPressed: () => Navigator.pop(context), child: const Text('Close Unknown Screen'))),
     );
   }
 }
