@@ -213,6 +213,194 @@ class MyUnknownScreen extends StatelessWidget {
 
 ## Navigator 2.0
 
+Die App soll sich genauso verhalten, wie das letzte der obigen Beispiele. Die Adressleiste des Browsers soll aber richtig reagieren.
+
+### Ausführung
+
+```dart
+import 'package:flutter/material.dart';
+
+void main() {
+  runApp(MyNavigationApp());
+}
+
+class MyNavigationApp extends StatelessWidget {
+  MyNavigationApp({Key? key}) : super(key: key);
+
+  final myRouteInformationParser = const MyRouteInformationParser();
+  final myRouterDelegate = MyRouterDelegate();
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp.router(
+      title: 'My Navigation App',
+      routeInformationParser: myRouteInformationParser,
+      routerDelegate: myRouterDelegate,
+    );
+  }
+}
+
+enum BrowserPage { home, details, unknown }
+
+class MyConfiguration {
+  const MyConfiguration.home()
+      : page = BrowserPage.home,
+        id = null;
+
+  const MyConfiguration.unknown()
+      : page = BrowserPage.unknown,
+        id = null;
+
+  MyConfiguration.detail({required this.id}) : page = BrowserPage.details;
+
+  final int? id;
+  final BrowserPage? page;
+}
+
+class MyRouteInformationParser extends RouteInformationParser<MyConfiguration> {
+  const MyRouteInformationParser() : super();
+
+  @override
+  RouteInformation? restoreRouteInformation(MyConfiguration configuration) {
+    if (configuration.page == BrowserPage.home) {
+      return const RouteInformation(location: '/');
+    }
+
+    if (configuration.page == BrowserPage.details) {
+      return RouteInformation(location: '/details/${configuration.id}');
+    }
+
+    if (configuration.page == BrowserPage.unknown) {
+      return const RouteInformation(location: '/404');
+    }
+
+    return null;
+  }
+
+  @override
+  Future<MyConfiguration> parseRouteInformation(
+      RouteInformation routeInformation) async {
+    if (routeInformation.location != null) {
+      final location = routeInformation.location!;
+      final uri = Uri.parse(location);
+
+      if (uri.pathSegments.isEmpty) {
+        return const MyConfiguration.home();
+      }
+
+      if (uri.pathSegments.length == 2 && uri.pathSegments.first == 'details') {
+        final secondSegment = uri.pathSegments[1];
+        final id = int.tryParse(secondSegment);
+        if (id != null) {
+          return MyConfiguration.detail(id: id);
+        }
+      }
+    }
+
+    return const MyConfiguration.unknown();
+  }
+}
+
+class MyRouterDelegate extends RouterDelegate<MyConfiguration>
+    with ChangeNotifier, PopNavigatorRouterDelegateMixin {
+  @override
+  MyConfiguration currentConfiguration = const MyConfiguration.home();
+
+  @override
+  GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
+
+  @override
+  Future<void> setNewRoutePath(MyConfiguration configuration) async {
+    currentConfiguration = configuration;
+    notifyListeners(); // not necessary?
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Navigator(
+      key: navigatorKey,
+      pages: [
+        MaterialPage(
+            key: const ValueKey('home'),
+            child: MyHomeScreen(onPressed: openDialog)),
+        if (currentConfiguration.page == BrowserPage.details &&
+            currentConfiguration.id != null)
+          MaterialPage(
+              key: const ValueKey('details'),
+              child: MyDetailScreen(id: '${currentConfiguration.id}'))
+        else if (currentConfiguration.page == BrowserPage.unknown)
+          const MaterialPage(
+              key: ValueKey('unknown'), child: MyUnknownScreen()),
+      ],
+      onPopPage: (route, result) {
+        if (!route.didPop(result)) {
+          return false;
+        }
+
+        currentConfiguration = const MyConfiguration.home();
+        notifyListeners();
+        return true;
+      },
+    );
+  }
+
+  void openDialog() {
+    currentConfiguration = MyConfiguration.detail(id: 1);
+    notifyListeners();
+  }
+}
+
+class MyHomeScreen extends StatelessWidget {
+  const MyHomeScreen({Key? key, required this.onPressed}) : super(key: key);
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('MyHomeScreen')),
+      body: Center(
+        child: TextButton(
+            onPressed: onPressed, child: const Text('Open Popup-Window')),
+      ),
+    );
+  }
+}
+
+class MyDetailScreen extends StatelessWidget {
+  const MyDetailScreen({Key? key, required this.id}) : super(key: key);
+
+  final String id;
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text('MyDetailScreen/$id')),
+      body: Center(
+        child: TextButton(
+          onPressed: () => Navigator.pop(context),
+          child: const Text('Close Popup-Window'),
+        ),
+      ),
+    );
+  }
+}
+
+class MyUnknownScreen extends StatelessWidget {
+  const MyUnknownScreen({Key? key}) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+        appBar: AppBar(title: const Text('MyUnknownScreen')),
+        body: Center(
+            child: TextButton(
+                onPressed: () => Navigator.pop(context),
+                child: const Text('Close Unknown Screen'))));
+  }
+}
+```
+
+
 ### Anmerkungen
 
 * Ich erzeuge die `MaterialApp` mit dessen *named Constructor* `.route`: Ich übergebe ihm ein `RouteInformationParser` und ein `RouterDelegate`.
