@@ -311,8 +311,7 @@ class MyRouterDelegate extends RouterDelegate<MyConfiguration>
 
   @override
   Future<void> setNewRoutePath(MyConfiguration configuration) async {
-    currentConfiguration = configuration;
-    notifyListeners(); // not necessary?
+    currentConfiguration = configuration; // #1
   }
 
   @override
@@ -338,7 +337,7 @@ class MyRouterDelegate extends RouterDelegate<MyConfiguration>
         }
 
         currentConfiguration = const MyConfiguration.home();
-        notifyListeners();
+        notifyListeners(); // #2
         return true;
       },
     );
@@ -405,7 +404,7 @@ class MyUnknownScreen extends StatelessWidget {
 
 * Ich erzeuge die `MaterialApp` mit dessen *named Constructor* `.route`: Ich übergebe ihm ein `RouteInformationParser` und ein `RouterDelegate`.
 
-* Ich benötige außerdem einen frei definierbaren Datentyp für sogenannte *Configuration*-Objekte, um Informationen zwischen den Seiten auszutauschen.
+* Ich benötige außerdem einen frei definierbaren Datentyp für sogenannte *Configuration*-Objekte, um Informationen zwischen dem `RouterInformationParser` und dem `RouterDelegate` auszutauschen.
 
 * `RouterInformationParser`:
   
@@ -422,3 +421,7 @@ class MyUnknownScreen extends StatelessWidget {
   * `currentConfiguration` gibt entsprechend seiner Variablen ein *Configuration*-Objekt zurück.
 
   * `navigatorKey` wird einmal zu Beginn erstellt und wird vom `Navigator`-Objekt der `build`-Funktion benötigt.
+
+1. `notifyListeners` ist hier nicht nötig, denn nach `setNewRoutePath` ruft das System eigenständig `build` auf.
+
+2. Hier scheint es zunächst so, als könne man auf `notifyListeners` verzichten: `onPopPage` wird aufgerufen, wenn ich die *Back*-Taste der *App-Bar* drücke und das darunter liegende `Page` erscheint wieder, ohne dass ein erneutes `build` notwendig ist. In der Zwischenzeit könnte sich aber das *Page* oder die Hierarchie der `Pages` verändert haben.
