@@ -213,7 +213,7 @@ class MyUnknownScreen extends StatelessWidget {
 
 ## Navigator 2.0
 
-Die App soll sich genauso verhalten, wie das letzte der obigen Beispiele. Die Adressleiste des Browsers soll aber richtig reagieren.
+Die App soll sich genauso verhalten, wie das letzte der obigen Beispiele. Die Adressleiste des Browsers soll aber richtig reagieren und über die Buttons des Browserverlaufs soll es möglich sein Schritte vor- und zurückzugehen.
 
 ### Ausführung
 
