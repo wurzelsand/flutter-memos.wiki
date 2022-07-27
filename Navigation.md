@@ -399,6 +399,126 @@ class MyUnknownScreen extends StatelessWidget {
 }
 ```
 
+<a><img src='images/navigator-2-easy.png' width=400></a>
+
+### Ausführung
+
+```dart
+import 'package:flutter/material.dart';
+
+class MyConfiguration {
+  const MyConfiguration({this.isDetail = false, this.isUnknown = false});
+
+  const MyConfiguration.details() : this(isDetail: true);
+
+  const MyConfiguration.unknown() : this(isUnknown: true);
+
+  const MyConfiguration.home() : this();
+
+  final bool isDetail;
+  final bool isUnknown;
+}
+
+class MyRouteParser extends RouteInformationParser<MyConfiguration> {
+  const MyRouteParser() : super();
+
+  @override
+  Future<MyConfiguration> parseRouteInformation(
+      RouteInformation routeInformation) async {
+    final location = routeInformation.location!;
+    final uri = Uri.parse(location);
+
+    if (uri.pathSegments.isEmpty) {
+      return const MyConfiguration.home();
+    }
+
+    if (uri.pathSegments.length == 1 && uri.pathSegments.first == 'details') {
+      return const MyConfiguration.details();
+    }
+
+    return const MyConfiguration.unknown();
+  }
+
+  @override
+  RouteInformation? restoreRouteInformation(MyConfiguration configuration) {
+    if (configuration.isDetail) {
+      return const RouteInformation(location: '/details');
+    }
+    if (configuration.isUnknown) {
+      return const RouteInformation(location: '/404');
+    }
+    return const RouteInformation(location: '/');
+  }
+}
+
+class MyRouterDelegate extends RouterDelegate<MyConfiguration>
+    with ChangeNotifier, PopNavigatorRouterDelegateMixin {
+  @override
+  MyConfiguration currentConfiguration = const MyConfiguration.unknown();
+
+  @override
+  final navigatorKey = GlobalKey<NavigatorState>();
+
+  @override
+  Future<void> setNewRoutePath(MyConfiguration configuration) async {
+    currentConfiguration = configuration;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final homePage = MaterialPage(
+        key: const ValueKey('home'),
+        child: Scaffold(
+          appBar: AppBar(title: const Text('Home')),
+          body: TextButton(
+              onPressed: () {
+                currentConfiguration = const MyConfiguration.details();
+                notifyListeners();
+              },
+              child: const Text('Show Details')),
+        ));
+
+    final detailPage = MaterialPage(
+        key: const ValueKey('details'),
+        child: Scaffold(
+          appBar: AppBar(title: const Text('Details')),
+        ));
+
+    final unknownPage = MaterialPage(
+        key: const ValueKey('unknown'),
+        child: Scaffold(
+          appBar: AppBar(title: const Text('Unknown')),
+        ));
+
+    return Navigator(
+      key: navigatorKey,
+      pages: [
+        homePage,
+        if (currentConfiguration.isDetail)
+          detailPage
+        else if (currentConfiguration.isUnknown)
+          unknownPage,
+      ],
+      onPopPage: (route, result) {
+        if (!route.didPop(result)) {
+          return false;
+        }
+        currentConfiguration = const MyConfiguration.home();
+        notifyListeners();
+        return true;
+      },
+    );
+  }
+}
+
+void main() {
+  runApp(MaterialApp.router(
+      title: 'Navigator 2.0',
+      routeInformationParser: const MyRouteParser(),
+      routerDelegate: MyRouterDelegate()));
+}
+```
+
 
 ### Anmerkungen
 
