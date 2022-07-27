@@ -213,191 +213,7 @@ class MyUnknownScreen extends StatelessWidget {
 
 ## Navigator 2.0
 
-Die App soll sich genauso verhalten, wie das letzte der obigen Beispiele. Die Adressleiste des Browsers soll aber richtig reagieren und über die Buttons des Browserverlaufs soll es möglich sein Schritte vor- und zurückzugehen.
-
-### Ausführung
-
-```dart
-import 'package:flutter/material.dart';
-
-void main() {
-  runApp(MyNavigationApp());
-}
-
-class MyNavigationApp extends StatelessWidget {
-  MyNavigationApp({Key? key}) : super(key: key);
-
-  final myRouteInformationParser = const MyRouteInformationParser();
-  final myRouterDelegate = MyRouterDelegate();
-
-  @override
-  Widget build(BuildContext context) {
-    return MaterialApp.router(
-      title: 'My Navigation App',
-      routeInformationParser: myRouteInformationParser,
-      routerDelegate: myRouterDelegate,
-    );
-  }
-}
-
-enum BrowserPage { home, details, unknown }
-
-class MyConfiguration {
-  const MyConfiguration.home()
-      : page = BrowserPage.home,
-        id = null;
-
-  const MyConfiguration.unknown()
-      : page = BrowserPage.unknown,
-        id = null;
-
-  MyConfiguration.detail({required this.id}) : page = BrowserPage.details;
-
-  final int? id;
-  final BrowserPage? page;
-}
-
-class MyRouteInformationParser extends RouteInformationParser<MyConfiguration> {
-  const MyRouteInformationParser() : super();
-
-  @override
-  RouteInformation? restoreRouteInformation(MyConfiguration configuration) {
-    if (configuration.page == BrowserPage.home) {
-      return const RouteInformation(location: '/');
-    }
-
-    if (configuration.page == BrowserPage.details) {
-      return RouteInformation(location: '/details/${configuration.id}');
-    }
-
-    if (configuration.page == BrowserPage.unknown) {
-      return const RouteInformation(location: '/404');
-    }
-
-    return null;
-  }
-
-  @override
-  Future<MyConfiguration> parseRouteInformation(
-      RouteInformation routeInformation) async {
-    if (routeInformation.location != null) {
-      final location = routeInformation.location!;
-      final uri = Uri.parse(location);
-
-      if (uri.pathSegments.isEmpty) {
-        return const MyConfiguration.home();
-      }
-
-      if (uri.pathSegments.length == 2 && uri.pathSegments.first == 'details') {
-        final secondSegment = uri.pathSegments[1];
-        final id = int.tryParse(secondSegment);
-        if (id != null) {
-          return MyConfiguration.detail(id: id);
-        }
-      }
-    }
-
-    return const MyConfiguration.unknown();
-  }
-}
-
-class MyRouterDelegate extends RouterDelegate<MyConfiguration>
-    with ChangeNotifier, PopNavigatorRouterDelegateMixin {
-  @override
-  MyConfiguration currentConfiguration = const MyConfiguration.home();
-
-  @override
-  GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
-
-  @override
-  Future<void> setNewRoutePath(MyConfiguration configuration) async {
-    currentConfiguration = configuration; // #1
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return Navigator(
-      key: navigatorKey,
-      pages: [
-        MaterialPage(
-            key: const ValueKey('home'),
-            child: MyHomeScreen(onPressed: openDialog)),
-        if (currentConfiguration.page == BrowserPage.details &&
-            currentConfiguration.id != null)
-          MaterialPage(
-              key: const ValueKey('details'),
-              child: MyDetailScreen(id: '${currentConfiguration.id}'))
-        else if (currentConfiguration.page == BrowserPage.unknown)
-          const MaterialPage(
-              key: ValueKey('unknown'), child: MyUnknownScreen()),
-      ],
-      onPopPage: (route, result) {
-        if (!route.didPop(result)) {
-          return false;
-        }
-
-        currentConfiguration = const MyConfiguration.home();
-        notifyListeners(); // #2
-        return true;
-      },
-    );
-  }
-
-  void openDialog() {
-    currentConfiguration = MyConfiguration.detail(id: 1);
-    notifyListeners();
-  }
-}
-
-class MyHomeScreen extends StatelessWidget {
-  const MyHomeScreen({Key? key, required this.onPressed}) : super(key: key);
-  final VoidCallback onPressed;
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: const Text('MyHomeScreen')),
-      body: Center(
-        child: TextButton(
-            onPressed: onPressed, child: const Text('Open Popup-Window')),
-      ),
-    );
-  }
-}
-
-class MyDetailScreen extends StatelessWidget {
-  const MyDetailScreen({Key? key, required this.id}) : super(key: key);
-
-  final String id;
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: Text('MyDetailScreen/$id')),
-      body: Center(
-        child: TextButton(
-          onPressed: () => Navigator.pop(context),
-          child: const Text('Close Popup-Window'),
-        ),
-      ),
-    );
-  }
-}
-
-class MyUnknownScreen extends StatelessWidget {
-  const MyUnknownScreen({Key? key}) : super(key: key);
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-        appBar: AppBar(title: const Text('MyUnknownScreen')),
-        body: Center(
-            child: TextButton(
-                onPressed: () => Navigator.pop(context),
-                child: const Text('Close Unknown Screen'))));
-  }
-}
-```
+Die vorherige App kann bereits Eingaben in die Adressleiste so umsetzen, dass die passende Seite angezeigt wird (aber nicht umgekehrt). Ich möchte die App außerdem über den *History-Button* des Bowsers vor- und zurücksteuern können. Dazu schreibe ich eine möglichst minimal gehaltene App mit dem *Navigator-2.0-Framework*: Es besteht aus einem *Detail-Screen* und einem *Home-Screen* das mit einem Button zum *Detail-Screen* wechseln kann. Ein *Unknown-Screen* springt ein, wenn ich eine ungültige Adresse in den Browser eingebe.
 
 <a><img src='images/navigator-2-easy.png' width=400></a>
 
@@ -461,7 +277,7 @@ class MyRouterDelegate extends RouterDelegate<MyConfiguration>
 
   @override
   Future<void> setNewRoutePath(MyConfiguration configuration) async {
-    currentConfiguration = configuration;
+    currentConfiguration = configuration; // #1
   }
 
   @override
@@ -504,7 +320,7 @@ class MyRouterDelegate extends RouterDelegate<MyConfiguration>
           return false;
         }
         currentConfiguration = const MyConfiguration.home();
-        notifyListeners();
+        notifyListeners(); // #2
         return true;
       },
     );
@@ -544,4 +360,4 @@ void main() {
 
 1. `notifyListeners` ist hier nicht nötig, denn nach `setNewRoutePath` ruft das System eigenständig `build` auf.
 
-2. Hier scheint es zunächst so, als könne man auf `notifyListeners` verzichten: `onPopPage` wird aufgerufen, wenn ich die *Back*-Taste der *App-Bar* drücke und das darunter liegende `Page` erscheint wieder, ohne dass ein erneutes `build` notwendig ist. In der Zwischenzeit könnte sich aber das *Page*, das wieder erscheinen soll, verändert haben.
+2. Hier scheint es zunächst so, als könne man auf `notifyListeners` verzichten: `onPopPage` wird aufgerufen, wenn ich die *Back*-Taste der *App-Bar* drücke und das darunter liegende `Page` erscheint wieder, ohne dass ein erneutes `build` notwendig ist. In der Zwischenzeit könnte sich aber das Aussehen der *Page*, das wieder erscheinen soll, verändert haben.
