@@ -223,13 +223,17 @@ Die vorherige App kann bereits Eingaben in die Adressleiste so umsetzen, dass di
 import 'package:flutter/material.dart';
 
 class MyConfiguration {
-  const MyConfiguration({this.isDetail = false, this.isUnknown = false});
+  const MyConfiguration.details()
+      : isDetail = true,
+        isUnknown = false;
 
-  const MyConfiguration.details() : this(isDetail: true);
+  const MyConfiguration.unknown()
+      : isDetail = false,
+        isUnknown = true;
 
-  const MyConfiguration.unknown() : this(isUnknown: true);
-
-  const MyConfiguration.home() : this();
+  const MyConfiguration.home()
+      : isDetail = false,
+        isUnknown = false;
 
   final bool isDetail;
   final bool isUnknown;
@@ -261,7 +265,7 @@ class MyRouteParser extends RouteInformationParser<MyConfiguration> {
       return const RouteInformation(location: '/details');
     }
     if (configuration.isUnknown) {
-      return const RouteInformation(location: '/404');
+      return const RouteInformation(location: '/404'); // #1
     }
     return const RouteInformation(location: '/');
   }
@@ -277,7 +281,7 @@ class MyRouterDelegate extends RouterDelegate<MyConfiguration>
 
   @override
   Future<void> setNewRoutePath(MyConfiguration configuration) async {
-    currentConfiguration = configuration; // #1
+    currentConfiguration = configuration; // #2
   }
 
   @override
@@ -320,7 +324,7 @@ class MyRouterDelegate extends RouterDelegate<MyConfiguration>
           return false;
         }
         currentConfiguration = const MyConfiguration.home();
-        notifyListeners(); // #2
+        notifyListeners(); // #3
         return true;
       },
     );
@@ -358,6 +362,8 @@ void main() {
 
   * `navigatorKey` wird einmal zu Beginn erstellt und wird vom `Navigator`-Objekt der `build`-Funktion benötigt.
 
-1. `notifyListeners` ist hier nicht nötig, denn nach `setNewRoutePath` ruft das System eigenständig `build` auf.
+1. `return null` scheint mir die einzige Möglichkeit zu sein, um nicht in einer 404-Schleife steckenzubleiben.
 
-2. Hier scheint es zunächst so, als könne man auf `notifyListeners` verzichten: `onPopPage` wird aufgerufen, wenn ich die *Back*-Taste der *App-Bar* drücke und das darunter liegende `Page` erscheint wieder, ohne dass ein erneutes `build` notwendig ist. In der Zwischenzeit könnte sich aber das Aussehen der *Page*, das wieder erscheinen soll, verändert haben.
+2. `notifyListeners` ist hier nicht nötig, denn nach `setNewRoutePath` ruft das System eigenständig `build` auf.
+
+3. Hier scheint es zunächst so, als könne man auf `notifyListeners` verzichten: `onPopPage` wird aufgerufen, wenn ich die *Back*-Taste der *App-Bar* drücke und das darunter liegende `Page` erscheint wieder, ohne dass ein erneutes `build` notwendig ist. In der Zwischenzeit könnte sich aber das Aussehen der *Page*, das wieder erscheinen soll, verändert haben.
