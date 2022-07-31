@@ -35,12 +35,12 @@ Ausgabe:
     Future<void> main() async {
       final cubit = CounterCubit();
       final subscription = cubit.stream.listen((event) {
-        print(event);
+        print(event); // >> 1
       });
       cubit.increment();
       await Future.delayed(Duration.zero);
-      subscription.cancel();
-      cubit.close();
+      await subscription.cancel();
+      await cubit.close();
     }
     ```
 
@@ -80,3 +80,15 @@ Ausgabe:
 
 * Ein Bloc besitzt auch einen Stream, den man mithören kann:
 
+    ```dart
+    Future<void> main() async {
+      final bloc = CounterBloc();
+      final subscription = bloc.stream.listen((event) {
+        print(event); // >> 1
+      });
+      bloc.add(CounterIncrementPressed());
+      await Future.delayed(Duration.zero);
+      await subscription.cancel();
+      await bloc.close();
+    }
+    ```
