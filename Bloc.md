@@ -29,7 +29,7 @@ Ausgabe:
 
 ### Anmerkungen
 
-* Ein Cubit besitzt auch einen Stream, den man mithören kann:
+* Ein Cubit besitzt auch einen Stream, den man abhören kann:
 
     ```dart
     Future<void> main() async {
@@ -78,7 +78,7 @@ Ausgabe:
 
 ### Anmerkungen
 
-* Ein Bloc besitzt auch einen Stream, den man mithören kann:
+* Ein Bloc besitzt auch einen Stream, den man abhören kann:
 
     ```dart
     Future<void> main() async {
