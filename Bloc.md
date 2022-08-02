@@ -92,3 +92,11 @@ Ausgabe:
       await bloc.close();
     }
     ```
+
+Ein Bloc besteht aus drei Komponenten, z. B. *Counter*:
+
+* `abstract class CounterEvent extends Equatable` und dessen Ableitungen, z. B. `CounterIncrementPressed`
+
+* `abstract class CounterState extends Equatable` und dessen Ableitungen, z. B. `CounterInitial`
+
+* `class TimerBloc extends Bloc<CounterEvent, CounterState>`
