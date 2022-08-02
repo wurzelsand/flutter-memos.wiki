@@ -44,7 +44,7 @@ Ausgabe:
     }
     ```
 
-## Bloc
+## BLoC
 
 ```dart
 import 'package:bloc/bloc.dart';
@@ -78,7 +78,7 @@ Ausgabe:
 
 ### Anmerkungen
 
-* Ein Bloc besitzt auch einen Stream, den man abhören kann:
+* Ein BLoC besitzt auch einen Stream, den man abhören kann:
 
     ```dart
     Future<void> main() async {
@@ -93,10 +93,10 @@ Ausgabe:
     }
     ```
 
-Ein Bloc besteht aus drei Komponenten, z. B. *Counter*:
+Ein BLoC besteht aus drei Komponenten, z. B. *Counter*:
 
-* `abstract class CounterEvent extends Equatable` und dessen Ableitungen, z. B. `CounterIncrementPressed`
+* Event: `abstract class CounterEvent extends Equatable` und dessen Ableitungen, z. B. `CounterIncrementPressed`
 
-* `abstract class CounterState extends Equatable` und dessen Ableitungen, z. B. `CounterInitial`
+* State: `abstract class CounterState extends Equatable` und dessen Ableitungen, z. B. `CounterInitial`
 
-* `class TimerBloc extends Bloc<CounterEvent, CounterState>`
+* BLoC: `class TimerBloc extends Bloc<CounterEvent, CounterState>` und darin Methoden die über `on<Event>(...)` regeln, was passieren soll, wenn ein bestimmtes Ereignis eintritt. Hier kann man ich auch noch einen Stream einbauen, den der BLoC über eine *Subscription* abhört und sich darüber selbst Events zuschickt. So könnte beispielsweise ein Stream jede Sekunde ein `CounterIncrementPressed`-Event abschicken. 
