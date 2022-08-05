@@ -165,6 +165,44 @@ class CounterBloc extends Bloc<CounterEvent, CounterState> {
 }
 ```
 
+`CounterBloc` nutzt 3 Event-Klassen und 3 State-Klassen:
+
+Events:
+
+* `CounterIncremented`
+
+* `CounterResumed`
+
+* `CounterPaused`
+
+States:
+
+* `CounterInitial`
+
+* `CounterRun`
+
+* `CounterPause`
+
+Möglicher Ablauf im `CounterBloc`:
+
+1. Der Bloc muss zunächst mit einem Anfangs-State initialisiert werden: `elapsedTime` (Instanz-Variable aller `CounterStates`) fängt bei `0` an.
+
+2. Der Counter-Stream wird über `listen` gestartet. Allerdings sendet der Stream erst nach einer Sekunde seinen ersten Wert.
+
+3. Zuvor wird ein `CounterPaused`-Event verschickt.
+
+4. `CounterPaused` ist mit der Funktion `_onPaused` verbunden.
+
+5. Der Counter wird pausiert und zum zweiten Mal wird ein State-Objekt an interessierte Widgets verschickt (das `CounterInitial`-Objekt war das erste, das verschickt wurde).
+
+6. Sobald ein Nutzer auf den *Play*-Button drückt ...
+
+7. ... läuft der Counter wieder weiter ...
+
+8. ... und nach einer Sekunde kann der Counter sein `CounterIncremented`-Event mit `elapsedTime: 1` an das Bloc verschicken, ...
+
+9. ... das diesen Wert in ein State verpackt und an interessierte Widgets verschickt.
+
 *counter_event.dart*:
 
 ```dart
