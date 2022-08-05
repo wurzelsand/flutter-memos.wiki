@@ -2,7 +2,7 @@
 
 ## Cubit
 
-<a><img src='images/bloc_counter.gif' width=300></a>
+<a><img src='images/bloc-counter.gif' width=300></a>
 
 ```dart
 import 'package:bloc/bloc.dart';
