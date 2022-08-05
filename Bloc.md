@@ -101,4 +101,11 @@ Ein BLoC besteht aus drei Komponenten, z. B. *Counter*:
 
 * State: `abstract class CounterState extends Equatable` und dessen Ableitungen, z. B. `CounterInitial`
 
-* BLoC: `class TimerBloc extends Bloc<CounterEvent, CounterState>` und darin Methoden die über `on<Event>(...)` regeln, was passieren soll, wenn ein bestimmtes Ereignis eintritt. Hier kann ich auch noch einen Stream einbauen, den der BLoC über eine *Subscription* abhört und sich darüber selbst Events zuschickt. So könnte beispielsweise ein Stream jede Sekunde ein `CounterIncrementPressed`-Event abschicken. 
+* BLoC: `class TimerBloc extends Bloc<CounterEvent, CounterState>` und darin Methoden die über `on<Event>(...)` regeln, was passieren soll, wenn ein bestimmtes Ereignis eintritt. Hier kann ich auch noch einen Stream einbauen, den der BLoC über eine *Subscription* abhört und sich darüber selbst Events zuschickt. So könnte beispielsweise ein Stream jede Sekunde ein `CounterIncrementPressed`-Event abschicken.
+
+## flutter_bloc
+
+Der Counter soll starten, sobald ich *Play* drücke. Jede Sekunde soll der Counter um 1 erhöht werden. Währenddessen soll der Button *Pause* anzeigen und den Counter pausieren, sobald er gedrückt wird.
+
+<a><img src='images/bloc-counter.gif' width=200></a>
+ 
