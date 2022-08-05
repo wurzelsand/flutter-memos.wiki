@@ -106,4 +106,205 @@ Ein BLoC besteht aus drei Komponenten, z. B. *Counter*:
 Der Counter soll starten, sobald ich *Play* drücke. Jede Sekunde soll der Counter um 1 erhöht werden. Währenddessen soll der Button *Pause* anzeigen und den Counter pausieren, sobald er gedrückt wird.
 
 <a><img src='images/bloc-counter.gif' width=200></a>
- 
+
+*counter_bloc.dart*:
+
+```dart
+import 'dart:async';
+import 'package:bloc/bloc.dart';
+import 'package:equatable/equatable.dart';
+
+part 'counter_event.dart';
+
+part 'counter_state.dart';
+
+class Counter {
+  const Counter();
+
+  Stream<int> count({required int start}) {
+    return Stream.periodic(const Duration(seconds: 1), (count) => count + start + 1);
+  }
+}
+
+class CounterBloc extends Bloc<CounterEvent, CounterState> {
+  CounterBloc({required Counter counter})
+      : _counter = counter,
+        super(const CounterInitial()) { // #1
+    on<CounterIncremented>(_onCounterIncremented);
+    on<CounterPaused>(_onPaused); // #4
+    on<CounterResumed>(_onResumed); // #6
+
+    _counterSubscription = _counter.count(start: state.elapsedTime).listen((count) { // #2
+      add(CounterIncremented(elapsedTime: count)); // #8
+    });
+    add(const CounterPaused()); // #3
+  }
+
+  final Counter _counter;
+  StreamSubscription<int>? _counterSubscription;
+
+  @override
+  Future<void> close() {
+    _counterSubscription?.cancel();
+    return super.close();
+  }
+
+  void _onCounterIncremented(CounterIncremented event, Emitter emit) {
+    emit(CounterRun(elapsedTime: event.elapsedTime)); // #9
+  }
+
+  void _onPaused(CounterPaused event, Emitter emit) { // #5
+    _counterSubscription?.pause();
+    emit(CounterPause(elapsedTime: state.elapsedTime));
+  }
+
+  void _onResumed(CounterResumed event, Emitter emit) { // #7
+    _counterSubscription?.resume();
+    emit(CounterRun(elapsedTime: state.elapsedTime));
+  }
+}
+```
+
+*counter_event.dart*:
+
+```dart
+part of 'counter_bloc.dart';
+
+abstract class CounterEvent extends Equatable {
+  const CounterEvent();
+
+  @override
+  List<Object> get props => [];
+}
+
+class CounterIncremented extends CounterEvent {
+  const CounterIncremented({required this.elapsedTime});
+
+  final int elapsedTime;
+
+  @override
+  List<Object> get props => [elapsedTime];
+}
+
+class CounterResumed extends CounterEvent {
+  const CounterResumed();
+}
+
+class CounterPaused extends CounterEvent {
+  const CounterPaused();
+}
+```
+
+*counter_state.dart*:
+
+
+```dart
+part of 'counter_bloc.dart';
+
+abstract class CounterState extends Equatable {
+  const CounterState({required this.elapsedTime});
+
+  final int elapsedTime;
+
+  @override
+  List<Object> get props => [elapsedTime];
+}
+
+class CounterInitial extends CounterState {
+  const CounterInitial({super.elapsedTime = 0});
+}
+
+class CounterRun extends CounterState {
+  const CounterRun({required super.elapsedTime});
+}
+
+class CounterPause extends CounterState {
+  const CounterPause({required super.elapsedTime});
+}
+```
+
+*main.dart*:
+
+```dart
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+
+import 'counter_bloc.dart';
+
+void main() {
+  runApp(const App());
+}
+
+class App extends StatelessWidget {
+  const App({Key? key}) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    return const MaterialApp(
+      title: 'Flutter Counter',
+      home: CounterPage(),
+    );
+  }
+}
+
+class CounterPage extends StatelessWidget {
+  const CounterPage({Key? key}) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocProvider( // #1
+      create: (_) => CounterBloc(counter: const Counter()),
+      child: const CounterView(),
+    );
+  }
+}
+
+class CounterView extends StatelessWidget {
+  const CounterView({Key? key}) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: const [CounterText(), CounterButton()],
+    );
+  }
+}
+
+class CounterText extends StatelessWidget {
+  const CounterText({Key? key}) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    final elapsedTime =
+        context.select((CounterBloc bloc) => bloc.state.elapsedTime); // #2
+    return Text(
+      '$elapsedTime',
+      style: Theme.of(context).textTheme.headlineLarge,
+    );
+  }
+}
+
+class CounterButton extends StatelessWidget {
+  const CounterButton({Key? key}) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocBuilder<CounterBloc, CounterState>( // #3
+        buildWhen: (previousState, currentState) =>
+            previousState.runtimeType != currentState.runtimeType,
+        builder: (context, state) { // #4
+          if (state is CounterPause) {
+            return TextButton(
+                onPressed: () =>
+                    context.read<CounterBloc>().add(const CounterResumed()), // #5
+                child: const Text('Play'));
+          } else {
+            return TextButton(
+                onPressed: () =>
+                    context.read<CounterBloc>().add(const CounterPaused()),
+                child: const Text('Pause'));
+          }
+        });
+  }
+}
+```
