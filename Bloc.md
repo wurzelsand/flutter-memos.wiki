@@ -346,3 +346,15 @@ class CounterButton extends StatelessWidget {
   }
 }
 ```
+
+### Anmerkungen
+
+1. `BlocProvider` ist ein Widget, das ein `Bloc` initialisiert und dieses damit an sein `child` und dessen `children` usw. weitergibt.
+
+2. Mit `select` lässt sich das Stream direkt abhören: Sobald ein Element empfangen wird, wird `build` aufgerufen. Aber eigentlich zu oft: Hier wird z. B. jeder Counter-Wert mindestens zweimal im Text-Widget aufgebaut.
+
+3. `BlocBuilder` ist ebenfalls ein Widget, ... 
+
+4. ... das aber zusätzlich zum Context auch das aktuelle State-Objekt erhält. Hierbei werden doppelte `States` (deshalb müssen States `Equatable` implementieren) aussortiert.
+
+5. Hier wird das `CounterBloc` eingelesen, welches ein neues Event (`CounterResumed`) erhält.
