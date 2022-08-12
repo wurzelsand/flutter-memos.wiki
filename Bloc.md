@@ -445,7 +445,7 @@ EventTransformer<E> throttleDroppable<E>(Duration duration) {
 ```dart
 import 'ticker_bloc.dart';
 
-Future<void> main() async {
+void main() {
   final ticker = TickerBloc();
   ticker.stream.listen((event) {
     print('Received: ${event.value}');
