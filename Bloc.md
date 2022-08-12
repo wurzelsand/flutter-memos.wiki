@@ -457,6 +457,8 @@ void main() {
 
 ### Ausgaben
 
+#### Ohne Transformer
+
 ```dart
 on<TickerEvent>(_onTickerEvent, transformer: null);
 ```
@@ -490,6 +492,8 @@ Received: 5
 
 * Jedes Event wird verarbeitet und umgewandelt in ein State verschickt. Da jedoch neue Events bereits verarbeitet werden, bevor ältere Events abgearbeitet sind, gibt es Probleme wenn die Events unterschiedlich lange verarbeitet werden: Dann ist ein neueres Event bereits vor einem älteren abgefertigt, die Reihenfolge kommt also durcheinander.
 
+#### Mit droppable
+
 ```dart
 on<TickerEvent>(_onTickerEvent, transformer: droppable());
 ```
@@ -517,6 +521,8 @@ Received: 4
 * Bei 1.0 Sekunden kommt das zweite Event. Da aber das erste Event noch nicht fertig verarbeitet ist, wird das zweite Event ignoriert.
 
 * Bei 1.1 Sekunden ist das Event fertig verarbeitet und das State wird verschickt.
+
+#### Mit droppable und throttle
 
 ```dart
 on<TickerEvent>(_onTickerEvent, transformer: throttleDroppable(throttle));
