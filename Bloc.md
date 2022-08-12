@@ -358,3 +358,184 @@ class CounterButton extends StatelessWidget {
 4. ... das aber zusätzlich zum Context auch das aktuelle State-Objekt erhält. Hierbei werden doppelte `States` (deshalb müssen States `Equatable` implementieren) aussortiert.
 
 5. Hier wird das `CounterBloc` eingelesen, welches ein neues Event (`CounterResumed`) erhält.
+
+## Transform Bloc-Events
+
+Ich probiere aus, wie ich Events die an ein Bloc geschickt werden, transformieren kann. Ein Stream soll dabei nach jeder halben Sekunde aufwärts zählen. Die Zahlen daraus sollen per Event an das Bloc geschickt werden. Das Bloc soll aber mehr als eine Sekunde benötigen, das Event in ein State zu verarbeiten. Daher wird also bereits ein neues Event verschickt, bevor das erste Event verarbeitet wurde.
+
+### Ausführung
+
+*ticker_bloc.dart*:
+
+```dart
+import 'dart:async';
+
+import 'package:bloc/bloc.dart';
+import 'package:bloc_concurrency/bloc_concurrency.dart';
+import 'package:stream_transform/stream_transform.dart';
+
+/// Number of [TickerEvent]s triggered by the counter:
+const iterations = 6;
+
+/// Duration between events triggered by the counter:
+const period = Duration(milliseconds: 500);
+
+/// Minimal duration between two `on<TickerEvent>`:
+const throttle = Duration(milliseconds: 1100);
+
+/// Duration of `on<TickerEvent>`:
+const blocked = Duration(milliseconds: 600);
+
+Stream<int> count() =>
+    Stream.periodic(period, (count) => count).take(iterations);
+
+class TickerEvent {
+  const TickerEvent({required this.value});
+
+  final int value;
+}
+
+class TickerState {
+  const TickerState({required this.value});
+
+  final int value;
+}
+
+class TickerBloc extends Bloc<TickerEvent, TickerState> {
+  TickerBloc() : super(TickerState(value: 0)) {
+    on<TickerEvent>(_onTickerEvent, transformer: null);
+  }
+
+  final DateTime startTime = DateTime.now();
+
+  String get secondsSinceStart {
+    final milliseconds = DateTime.now().difference(startTime).inMilliseconds;
+    final seconds = milliseconds / 1000;
+    return seconds.toStringAsFixed(1);
+  }
+
+  Future<void> _onTickerEvent(
+      TickerEvent event, Emitter<TickerState> emit) async {
+    print('$secondsSinceStart seconds: Start sending ${event.value}');
+    await Future.delayed(blocked);
+    emit(TickerState(value: event.value));
+    print('$secondsSinceStart seconds: Finished sending ${event.value}');
+  }
+
+  @override
+  void onEvent(TickerEvent event) {
+    print('$secondsSinceStart seconds: Event with ${event.value} entered');
+    super.onEvent(event);
+  }
+}
+
+EventTransformer<E> throttleDroppable<E>(Duration duration) {
+  Stream<E> eventThrottler(Stream<E> events, Stream<E> Function(E) mapper) {
+    final EventTransformer<E> eventTransformer = droppable<E>();
+    final Stream<E> throttledStream = events.throttle(duration);
+    return eventTransformer.call(throttledStream, mapper);
+  }
+
+  return eventThrottler;
+}
+```
+
+*main.dart*:
+
+```dart
+import 'ticker_bloc.dart';
+
+Future<void> main() async {
+  final ticker = TickerBloc();
+  ticker.stream.listen((event) {
+    print('Received: ${event.value}');
+  }, onDone: () => ticker.close());
+  count().listen((event) => ticker.add(TickerEvent(value: event)));
+}
+```
+
+### Ausgaben
+
+```dart
+on<TickerEvent>(_onTickerEvent, transformer: null);
+```
+
+```
+0.5 seconds: Event with 0 entered
+0.5 seconds: Start sending 0
+1.0 seconds: Event with 1 entered
+1.0 seconds: Start sending 1
+1.1 seconds: Finished sending 0
+Received: 0
+1.5 seconds: Event with 2 entered
+1.5 seconds: Start sending 2
+1.6 seconds: Finished sending 1
+Received: 1
+2.0 seconds: Event with 3 entered
+2.0 seconds: Start sending 3
+2.1 seconds: Finished sending 2
+Received: 2
+2.5 seconds: Event with 4 entered
+2.5 seconds: Start sending 4
+2.6 seconds: Finished sending 3
+Received: 3
+3.0 seconds: Event with 5 entered
+3.0 seconds: Start sending 5
+3.1 seconds: Finished sending 4
+Received: 4
+3.6 seconds: Finished sending 5
+Received: 5
+```
+
+* Jedes Event wird verarbeitet und umgewandelt in ein State verschickt. Da jedoch neue Events bereits verarbeitet werden, bevor ältere Events abgearbeitet sind, gibt es Probleme wenn die Events unterschiedlich lange verarbeitet werden: Dann ist ein neueres Event bereits vor einem älteren abgefertigt, die Reihenfolge kommt also durcheinander.
+
+```dart
+on<TickerEvent>(_onTickerEvent, transformer: droppable());
+```
+
+```
+0.5 seconds: Event with 0 entered
+0.5 seconds: Start sending 0
+1.0 seconds: Event with 1 entered
+1.1 seconds: Finished sending 0
+Received: 0
+1.5 seconds: Event with 2 entered
+1.5 seconds: Start sending 2
+2.0 seconds: Event with 3 entered
+2.1 seconds: Finished sending 2
+Received: 2
+2.5 seconds: Event with 4 entered
+2.5 seconds: Start sending 4
+3.0 seconds: Event with 5 entered
+3.1 seconds: Finished sending 4
+Received: 4
+```
+
+* Nach 0.5 Sekunden wird das erste Event sofort verarbeitet. Es ist aber erst nach weiteren 0.6 Sekunden fertig gesendet.
+
+* Bei 1.0 Sekunden kommt das zweite Event. Da aber das erste Event noch nicht fertig verarbeitet ist, wird das zweite Event ignoriert.
+
+* Bei 1.1 Sekunden ist das Event fertig verarbeitet und das State wird verschickt.
+
+```dart
+on<TickerEvent>(_onTickerEvent, transformer: throttleDroppable(throttle));
+```
+
+```
+0.5 seconds: Event with 0 entered
+0.5 seconds: Start sending 0
+1.0 seconds: Event with 1 entered
+1.1 seconds: Finished sending 0
+Received: 0
+1.5 seconds: Event with 2 entered
+2.0 seconds: Event with 3 entered
+2.0 seconds: Start sending 3
+2.5 seconds: Event with 4 entered
+2.6 seconds: Finished sending 3
+Received: 3
+3.0 seconds: Event with 5 entered
+```
+
+* Das erste Event nach 0.5 Sekunden wird sofort verschickt. Da diesmal gedrosselt wird, kann frühestens bei 1.6 Sekunden (0.5 + 1.1) das nächste Event verarbeitet werden.
+
+* 2.0 Sekunden ist das erste Event, das nach den 1.6 Sekunden gesendet wird. Das nächste Event kann nun frühestens bei 3.1 Sekunden verarbeitet werden.
