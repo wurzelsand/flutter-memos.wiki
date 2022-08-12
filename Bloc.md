@@ -361,7 +361,7 @@ class CounterButton extends StatelessWidget {
 
 ## Transform Bloc-Events
 
-Ich probiere aus, wie ich Events die an ein Bloc geschickt werden, transformieren kann. Ein Stream soll dabei nach jeder halben Sekunde aufwärts zählen. Die Zahlen daraus sollen per Event an das Bloc geschickt werden. Das Bloc soll aber mehr als eine Sekunde benötigen, das Event in ein State zu verarbeiten. Daher wird also bereits ein neues Event verschickt, bevor das erste Event verarbeitet wurde.
+Ich probiere aus, wie ich Events, die an ein Bloc geschickt werden, transformieren kann. Ein Stream soll dabei nach jeder halben Sekunde aufwärts zählen. Die Zahlen daraus sollen per Event an das Bloc geschickt werden. Das Bloc soll aber mehr als eine Sekunde benötigen, das Event in ein State zu verarbeiten. Daher wird also bereits ein neues Event verschickt, bevor das erste Event verarbeitet wurde.
 
 ### Ausführung
 
@@ -374,18 +374,19 @@ import 'package:bloc/bloc.dart';
 import 'package:bloc_concurrency/bloc_concurrency.dart';
 import 'package:stream_transform/stream_transform.dart';
 
-/// Number of [TickerEvent]s triggered by the counter:
+/// Number of TickerEvents triggered by the counter:
 const iterations = 6;
 
 /// Duration between events triggered by the counter:
 const period = Duration(milliseconds: 500);
 
-/// Minimal duration between two `on<TickerEvent>`:
+/// Minimal duration between two on<TickerEvent>:
 const throttle = Duration(milliseconds: 1100);
 
-/// Duration of `on<TickerEvent>`:
+/// Duration of on<TickerEvent>:
 const blocked = Duration(milliseconds: 600);
 
+/// Counter to trigger events:
 Stream<int> count() =>
     Stream.periodic(period, (count) => count).take(iterations);
 
