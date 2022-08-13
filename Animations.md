@@ -22,7 +22,7 @@ enum Opacity {
 }
 
 class FadeCubit extends Cubit<Opacity> {
-  FadeCubit() : super(Opacity.transparent);
+  FadeCubit(Opacity opacity) : super(opacity);
 
   void fadeIn() => emit(Opacity.opaque);
 
@@ -80,7 +80,7 @@ class MyPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (_) => FadeCubit(),
+      create: (_) => FadeCubit(Opacity.transparent),
       child: const FadeInDemo(),
     );
   }
