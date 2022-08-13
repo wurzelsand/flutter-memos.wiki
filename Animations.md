@@ -12,12 +12,21 @@ Ich baue das [Flutter-Tutorial](https://docs.flutter.dev/codelabs/implicit-anima
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-class FadeCubit extends Cubit<double> {
-  FadeCubit() : super(0);
+enum Opacity {
+  opaque(opacity: 1.0),
+  transparent(opacity: 0.0);
 
-  void fadeIn() => emit(1);
+  const Opacity({required this.opacity});
 
-  void fadeOut() => emit(0);
+  final double opacity;
+}
+
+class FadeCubit extends Cubit<Opacity> {
+  FadeCubit() : super(Opacity.transparent);
+
+  void fadeIn() => emit(Opacity.opaque);
+
+  void fadeOut() => emit(Opacity.transparent);
 }
 
 const owlUrl =
@@ -28,11 +37,11 @@ class FadeInDemo extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocBuilder<FadeCubit, double>(
+    return BlocBuilder<FadeCubit, Opacity>(
       builder: (context, state) {
         return Column(children: <Widget>[
           Image.network(owlUrl),
-          if (state < 0.5)
+          if (state == Opacity.transparent)
             TextButton(
               child: const Text(
                 'Show Details',
@@ -50,7 +59,7 @@ class FadeInDemo extends StatelessWidget {
             ),
           AnimatedOpacity(
             duration: const Duration(seconds: 2),
-            opacity: state,
+            opacity: state.opacity,
             child: Column(
               children: const [
                 Text('Type: Owl'),
