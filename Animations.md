@@ -110,6 +110,8 @@ void main() {
 
 ## Transition
 
+Zwei Animationen sollen gleichzeitig an dem Dart-Logo ausgeführt werden: Zwischen durchsichtig und undurchsichtig soll gewechselt werden und zwischen groß und klein. Die Animation soll in einer Endlosschleife verlaufen.
+
 <a><img src="images/animation-size-opacity.gif" width = 300></a>
 
 ### Ausführung
