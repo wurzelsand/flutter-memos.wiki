@@ -10,3 +10,4 @@
 * [Assets](Assets)
 * [Navigation](Navigation)
 * [Bloc](Bloc)
+* [Animations](Animations)
