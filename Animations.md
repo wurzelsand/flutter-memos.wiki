@@ -166,7 +166,7 @@ class LogoApp extends StatefulWidget {
   State<LogoApp> createState() => _LogoAppState();
 }
 
-class _LogoAppState extends State<LogoApp> with SingleTickerProviderStateMixin {
+class _LogoAppState extends State<LogoApp> with SingleTickerProviderStateMixin { // #1
   late final Animation<double> animation;
   late final AnimationController controller;
 
@@ -175,7 +175,7 @@ class _LogoAppState extends State<LogoApp> with SingleTickerProviderStateMixin {
     super.initState();
     controller =
         AnimationController(duration: const Duration(seconds: 2), vsync: this);
-    animation = CurvedAnimation(parent: controller, curve: Curves.slowMiddle)
+    animation = CurvedAnimation(parent: controller, curve: Curves.slowMiddle) // #2
       ..addStatusListener((status) {
         if (status == AnimationStatus.completed) {
           controller.reverse();
@@ -194,7 +194,7 @@ class _LogoAppState extends State<LogoApp> with SingleTickerProviderStateMixin {
 
   @override
   void dispose() {
-    controller.dispose();
+    controller.dispose(); // #3
     super.dispose();
   }
 }
@@ -203,3 +203,11 @@ void main() {
   runApp(const LogoApp());
 }
 ```
+
+### Anmerkungen
+
+1. `SingleTickerProviderStateMixin`: Für den `vsync`-Parameter des `AnimationController`-Konstruktors und für die Methode `dispose`.
+
+2. Wenn nur ein linearer Verlauf benötigt wird, könnte ich hier auch den `AnimationController` übergeben, denn ein `AnimationController` **ist** ein `Animation` mit zusätzlichen Eigenschaften.
+
+3. Der `AnimationController` muss explizit frei gegeben werden.
