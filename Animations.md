@@ -113,3 +113,93 @@ void main() {
 <a><img src="images/animation-size-opacity.gif" width = 300></a>
 
 ### Ausführung
+
+```dart
+import 'package:flutter/material.dart';
+
+class LogoWidget extends StatelessWidget {
+  const LogoWidget({Key? key}) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+        margin: const EdgeInsets.symmetric(vertical: 10),
+        child: const FlutterLogo());
+  }
+}
+
+class SizeOpacityTransition extends StatelessWidget {
+  const SizeOpacityTransition(
+      {Key? key, required this.child, required this.animation})
+      : super(key: key);
+
+  final Widget child;
+  final Animation<double> animation;
+
+  static final _opacityTween = Tween<double>(begin: 0.1, end: 1);
+  static final _sizeTween = Tween<double>(begin: 0, end: 300);
+
+  @override
+  Widget build(BuildContext context) {
+    return Center(
+      child: AnimatedBuilder(
+          animation: animation,
+          builder: (context, child) {
+            return Opacity(
+              opacity: _opacityTween.evaluate(animation),
+              child: SizedBox(
+                height: _sizeTween.evaluate(animation),
+                width: _sizeTween.evaluate(animation),
+                child: child,
+              ),
+            );
+          },
+          child: child),
+    );
+  }
+}
+
+class LogoApp extends StatefulWidget {
+  const LogoApp({Key? key}) : super(key: key);
+
+  @override
+  State<LogoApp> createState() => _LogoAppState();
+}
+
+class _LogoAppState extends State<LogoApp> with SingleTickerProviderStateMixin {
+  late final Animation<double> animation;
+  late final AnimationController controller;
+
+  @override
+  void initState() {
+    super.initState();
+    controller =
+        AnimationController(duration: const Duration(seconds: 2), vsync: this);
+    animation = CurvedAnimation(parent: controller, curve: Curves.slowMiddle)
+      ..addStatusListener((status) {
+        if (status == AnimationStatus.completed) {
+          controller.reverse();
+        } else if (status == AnimationStatus.dismissed) {
+          controller.forward();
+        }
+      });
+    controller.forward();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return SizeOpacityTransition(
+        animation: animation, child: const LogoWidget());
+  }
+
+  @override
+  void dispose() {
+    controller.dispose();
+    super.dispose();
+  }
+}
+
+void main() {
+  runApp(const LogoApp());
+}
+```
