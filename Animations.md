@@ -112,12 +112,12 @@ void main() {
 
 * Um das Programm auch unter MacOS laufen zu lassen (`OS Error: Operation not permitted`) gibt es zwei Dateien im Projekt unter *masos/Runner/Configs*: **DebugProfile.entitlements** und **Release.entitlements**. Darin ergänze ich:
 
-```
-<key>com.apple.security.network.client</key>
-<true/>
-```
+    ```
+    <key>com.apple.security.network.client</key>
+    <true/>
+    ```
 
-[flutter.dev: setting up entitlements](https://docs.flutter.dev/development/platform-integration/macos/building#setting-up-entitlements)
+    [flutter.dev: setting up entitlements](https://docs.flutter.dev/development/platform-integration/macos/building#setting-up-entitlements)
 
 
 ## Transition
