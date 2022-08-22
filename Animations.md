@@ -119,6 +119,7 @@ void main() {
 
     [flutter.dev: setting up entitlements](https://docs.flutter.dev/development/platform-integration/macos/building#setting-up-entitlements)
 
+* Ich möchte eigentlich lieber, dass die neuen Label `Show Details` und `Hide Details` erst dann angezeigt werden, wenn die Animation vorbei ist. Dazu würde ich vielleicht einen anderen Typ für `State` wählen, nämlich einen der sowohl die Transparenz des Labels als auch den Text des Labels speichert. Zusätzlich benutze ich den `onEnd`-Parameter des `AnimatedOpacity`-Widgets: [owl_animation.dart](../../blob/main/owl_animation.dart)
 
 ## Transition
 
