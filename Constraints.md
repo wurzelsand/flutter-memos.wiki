@@ -76,6 +76,42 @@ class ExampleWidget extends StatelessWidget {
 
 * Es gibt Parent-Widgets, wie z.B. `Scaffold`, `Align` oder `Center`, die lassen ihr Child entscheiden, wie groß es (das Child) ist. Andere Parent-Widgets, wie z.B. `Container`, zwingen ihre Childs gleich groß wie sie selbst zu sein.
 
+## Combined Constraints
+
+```dart
+import 'package:flutter/material.dart';
+
+void main() {
+  runApp(const MyApp());
+}
+
+class MyApp extends StatelessWidget {
+  const MyApp({Key? key}) : super(key: key);
+
+  // This widget is the root of your application.
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+        home: Center(
+            child: Container(
+                color: Colors.red,
+                constraints: const BoxConstraints(
+                    minWidth: 100,
+                    maxWidth: 200,
+                    minHeight: 200,
+                    maxHeight: 300),
+                child:
+                    Container(color: Colors.green, width: 1, height: 1000))));
+  }
+}
+```
+
+<a><img src='images/combined-constraints.png'></a>
+
+### Annotations
+
+The size of the center widget is limited by the screen to its own size. Center therefore fills the entire screen. Center, in turn, gives its child (a red container in this case) a free hand in choosing its size. It wants to be between 100 and 200 logical pixels wide and between 200 and 300 logical pixels high. If the container had no child, it would choose the highest values, so it would be 200x300 pixels. But the container has another container as a child (a green container in this case), which would like to be 1 pixel wide and 1000 pixels high. A container does not let its child choose its size, but restricts it. If the width of the child is smaller than `minWidth`, the new width is `minWidth`. If the width of the child is between `minWidth` and `maxWidth`, the width of the child remains unchanged. If the width of the child is greater than `maxWidth`, the new width is `maxWidth`. The same rules apply to the height. So the green container is 100x300 pixels. Since a container is always as large as its child, the red container is also 100x300 pixels. It is hidden here by its child.
+
 ## ConstrainedBox
 
 Ich erwarte nun ein 10x50 großes rotes Rechteck auf einem 300x400 großem gelben Rechteck:
