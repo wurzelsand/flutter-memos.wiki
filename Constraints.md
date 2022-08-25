@@ -74,7 +74,7 @@ class ExampleWidget extends StatelessWidget {
 
 ### Bemerkungen
 
-* Es gibt Parent-Widgets, wie z.B. `Scaffold`, `Align` oder `Center`, die lassen ihr Child entscheiden, wie groß es ist. Andere Parent-Widgets, wie z.B. `Container`, zwingen ihre Childs gleich groß wie sie selbst zu sein.
+* Es gibt Parent-Widgets, wie z.B. `Scaffold`, `Align` oder `Center`, die lassen ihr Child entscheiden, wie groß es (das Child) ist. Andere Parent-Widgets, wie z.B. `Container`, zwingen ihre Childs gleich groß wie sie selbst zu sein.
 
 ## ConstrainedBox
 
