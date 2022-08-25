@@ -108,7 +108,7 @@ class MyApp extends StatelessWidget {
 
 <a><img src='images/combined-constraints.png' width=300></a>
 
-### Annotations
+### Notes
 
 The size of the `Center` widget is limited by the screen to its (the screens) size. `Center` therefore fills the entire screen. `Center`, in turn, gives its `child` (a red `Container` in this case) a free hand in choosing its size. It wants to be between 100 and 200 logical pixels wide and between 200 and 300 logical pixels high. If the `Container` had no `child`, it would choose the highest values, so it would be 200x300 pixels. But the `Container` has another container as a `child` (a green `Container` in this case), which would like to be 1 pixel wide and 1000 pixels high. A `Container` does not let its `child` choose its size, but restricts it:
 * If the width of the child is smaller than `minWidth`, the new width is `minWidth`.
@@ -119,7 +119,7 @@ The same rules apply to the height. So the green `Container` is 100x300 pixels. 
 
 ## ConstrainedBox
 
-Ich erwarte nun ein 10x50 großes rotes Rechteck auf einem 300x400 großem gelben Rechteck:
+You might now expect a 10x50 red rectangle on a 300x400 yellow rectangle:
 
 ```dart
 import 'package:flutter/material.dart';
@@ -153,23 +153,13 @@ class ExampleWidget extends StatelessWidget {
 }
 ```
 
-Stattdessen:
+Instead:
 
 <a><img src="images/constraints1.png" width=300></a>
 
-### Bemerkungen
+### Notes
 
-Die `ConstrainedBox` schränkt nur die Größe seines Childs ein. Hier werden `ConstrainedBox` und `Container` kombiniert zu
-
-```dart
-Container(
-  width: 10,
-  height: 50,
-  color: Colors.red,
-)
-```
-
-Sein Parent - ein `Container` - erlaubt die Größe aber nicht, sondern erzwingt den kombinierten `Container` gleich groß wie es selbst zu sein (300x400). `ConstrainedBox` scheint also weder sein Child zu einer bestimmten Größe zu zwingen, noch scheint es sein Child seine Größe selbst bestimmen zu lassen. Es ist eher eine Art "Kombinations-Parent", der nur die Parameter seines Childs verändert und sein eigenes Parent an sein Child vererbt. Die Lösung für dieses Problem könnte z.B. so aussehen:
+`Scaffold` is as big as the screen, but lets its `body` widget decide how big it wants to be: a yellow 300x400 `Container`. The `Container` has a `child`: `ConstrainedBox`. This must be exactly the same size as its parent. Its `constraints` are therefore adjusted and are now 300x400. And also it transfers its `constraints` to its `child`, which actually wants to be 100x100 large but is now also 300x400 large. One solution could be:
 
 ```dart
 import 'package:flutter/material.dart';
