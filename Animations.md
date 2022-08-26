@@ -226,3 +226,84 @@ void main() {
 2. Wenn nur ein linearer Verlauf benötigt wird, könnte ich hier auch den `AnimationController` übergeben, denn ein `AnimationController` **ist** ein `Animation` mit zusätzlichen Eigenschaften.
 
 3. Der `AnimationController` muss explizit frei gegeben werden.
+
+## Flutter logo explicit animation
+
+<a><img src="images/flutter-logo-size-animation.gif" width=300></a>
+
+### Implementation
+
+```dart
+import 'package:flutter/material.dart';
+
+void main() {
+  runApp(const MyApp());
+}
+
+class MyApp extends StatefulWidget {
+  const MyApp({Key? key}) : super(key: key);
+
+  @override
+  State createState() => _MyAppState();
+}
+
+class _MyAppState extends State with SingleTickerProviderStateMixin {
+  late Animation<double> animation;
+  late AnimationController controller;
+
+  @override
+  void initState() {
+    super.initState();
+    controller =
+        AnimationController(duration: const Duration(seconds: 2), vsync: this);
+    animation = CurvedAnimation(parent: controller, curve: Curves.easeInOut);
+  }
+
+  void run() {
+    switch (controller.status) {
+      case AnimationStatus.forward:
+      case AnimationStatus.completed:
+        controller.reverse();
+        break;
+      default:
+        controller.forward();
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AnimatedFlutterLogo(animation: animation, onTap: run);
+  }
+}
+
+class AnimatedFlutterLogo extends StatelessWidget {
+  const AnimatedFlutterLogo(
+      {Key? key, required this.animation, required this.onTap})
+      : super(key: key);
+
+  final Animation<double> animation;
+  final VoidCallback onTap;
+
+  static final _sizeTween = Tween<double>(begin: 100, end: 300);
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      home: Center(
+        child: AnimatedBuilder(
+            animation: animation,
+            builder: (context, child) {
+              return SizedBox(
+                  width: _sizeTween.evaluate(animation),
+                  height: _sizeTween.evaluate(animation),
+                  child: child);
+            },
+            child: ClipOval(
+                child: Material(
+                    color: Theme.of(context).primaryColor.withOpacity(0.25),
+                    child: InkWell(onTap: onTap, child: const FlutterLogo())))),
+      ),
+    );
+  }
+}
+```
