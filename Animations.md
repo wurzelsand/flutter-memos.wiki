@@ -494,7 +494,7 @@ class RadialExpansionDemo extends StatelessWidget {
   static double kMinRadius = 32.0;
   static double kMaxRadius = 128.0;
 
-  static Widget _buildPage(BuildContext context, String label) {
+  static Widget _buildPage(BuildContext context, String label) { // #3
     return Container(
       color: Theme.of(context).canvasColor,
       alignment: Alignment.topCenter,
@@ -517,7 +517,7 @@ class RadialExpansionDemo extends StatelessWidget {
     );
   }
 
-  Widget _buildHero(BuildContext context, String label) {
+  Widget _buildHero(BuildContext context, String label) { // #2
     return SizedBox(
       width: kMinRadius * 2.0,
       height: kMinRadius * 2.0,
@@ -553,7 +553,7 @@ class RadialExpansionDemo extends StatelessWidget {
       body: Container(
         padding: const EdgeInsets.all(32.0),
         alignment: Alignment.bottomLeft,
-        child: Row(
+        child: Row( // #1
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             _buildHero(context, 'Cu'),
@@ -577,4 +577,9 @@ void main() {
 
 ### Notes
 
-* If a new `Hero` widget is to be built, it first remembers the position and size at which its subtree is to be built. Then it searches for an already existing `Hero` widget with the same `tag`. If one is found, the new `Hero` widget takes over its position and dimensions as the start for the subsequent `Hero` flight. The old `Hero` subtree disappears immediately. Then the new `Hero` widget flies to its destination, which it had remembered before. During this flight, the `Hero` widget is scaled at the same time, as if it were embedded in a `SizedBox` whose size is animated. How this scaling animation proceeds can be specified with the `createRectTween` parameter of `Hero`. By default the width is scaled first and then the height. We will improve this in the next example. Also, it is noticeable that when the old `Hero` disappears, the page of the old `Route` is abruptly covered by the page of the new `Route`. This should also be improved, for example by having the page of the new `route` gradually cover the old page. [flutter.dev Hero class](https://api.flutter.dev/flutter/widgets/Hero-class.html)
+* If a new `Hero` widget is to be built, it first remembers the position and size at which its subtree is to be built. Then it searches for an already existing `Hero` widget with the same `tag`. If one is found, the new `Hero` widget takes over its position and dimensions as the start for the subsequent `Hero` flight. The old `Hero` subtree disappears immediately. Then the new `Hero` widget flies to its destination, which it had remembered before. During this flight, the `Hero` widget is scaled at the same time, as if it were embedded in a `SizedBox` whose size is animated. How this scaling animation proceeds can be specified with the `createRectTween` parameter of `Hero`. By default the width is scaled first and then the height. We will improve this in the next example. Also, it is noticeable that when the old `Hero` disappears, the page of the old `Route` is abruptly covered by the page of the new `Route`. This should also be improved, for example by having the page of the new `route` gradually cover the old page.
+* [flutter.dev: Hero class](https://api.flutter.dev/flutter/widgets/Hero-class.html)
+
+1. With `_buildHero` three widgets are built in a row. Since the widgets are in `Row`, they can determine their own size.
+2. The initial `Hero` is in a relatively small `SizedBox` and a `RadialExpansion` widget with a large `maxRadius`. Therefore it is circular.
+3. The target `Hero` is located in a relatively large `SizedBox` and a `RadialExpansion` widget with the same `maxRadius` as the initial `Hero`. So the target `Hero` will be square after its flight.
