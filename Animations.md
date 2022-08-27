@@ -274,6 +274,12 @@ class _MyAppState extends State with SingleTickerProviderStateMixin {
   Widget build(BuildContext context) {
     return AnimatedFlutterLogo(animation: animation, onTap: run);
   }
+
+  @override
+  void dispose() {
+    controller.dispose();
+    super.dispose();
+  }
 }
 
 class AnimatedFlutterLogo extends StatelessWidget {
@@ -355,6 +361,12 @@ class _MyAppState extends State<MyApp> with SingleTickerProviderStateMixin {
   @override
   Widget build(BuildContext context) {
     return AnimatedFlutterLogo(animation: animation, onTap: run);
+  }
+  
+  @override
+  void dispose() {
+    controller.dispose();
+    super.dispose();
   }
 }
 
