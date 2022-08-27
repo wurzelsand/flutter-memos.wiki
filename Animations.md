@@ -307,3 +307,107 @@ class AnimatedFlutterLogo extends StatelessWidget {
   }
 }
 ```
+
+## Expand circle to square
+
+<a><img src="images/circle-to-square-animation.gif" width=300></a>
+
+### Implementation
+
+```dart
+import 'package:flutter/material.dart';
+import 'dart:math' as math;
+
+void main() {
+  runApp(const MyApp());
+}
+
+class MyApp extends StatefulWidget {
+  const MyApp({Key? key}) : super(key: key);
+
+  @override
+  State createState() => _MyAppState();
+}
+
+class _MyAppState extends State<MyApp> with SingleTickerProviderStateMixin {
+  late Animation<double> animation;
+  late AnimationController controller;
+
+  @override
+  void initState() {
+    super.initState();
+    controller =
+        AnimationController(duration: const Duration(seconds: 3), vsync: this);
+    animation = CurvedAnimation(parent: controller, curve: Curves.easeInOut);
+  }
+
+  void run() {
+    switch (controller.status) {
+      case AnimationStatus.forward:
+      case AnimationStatus.completed:
+        controller.reverse();
+        break;
+      default:
+        controller.forward();
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AnimatedFlutterLogo(animation: animation, onTap: run);
+  }
+}
+
+class AnimatedFlutterLogo extends StatelessWidget {
+  const AnimatedFlutterLogo(
+      {Key? key, required this.animation, required this.onTap})
+      : super(key: key);
+
+  final Animation<double> animation;
+  final VoidCallback onTap;
+
+  static const _minRadius = 32.0;
+  static const _maxRadius = 128.0;
+  static const _clipRectExtent = 2.0 * (_maxRadius / math.sqrt2);
+
+  static final _radiusTween = Tween<double>(begin: _minRadius, end: _maxRadius);
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      home: AnimatedBuilder( // #1
+          animation: animation,
+          builder: (context, child) {
+            return Center(
+              child: SizedBox(
+                width: 2 * _radiusTween.evaluate(animation),
+                height: 2 * _radiusTween.evaluate(animation),
+                child: ClipOval(
+                  child: Center(
+                    child: SizedBox(
+                      width: _clipRectExtent,
+                      height: _clipRectExtent,
+                      child: ClipRect(
+                        child: child,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            );
+          },
+          child: Material(
+              color: Theme.of(context).primaryColor.withOpacity(0.25),
+              child: InkWell(
+                  onTap: onTap, child: const FittedBox(child: Text('Hello'))))),
+    );
+  }
+}
+```
+
+### Notes
+
+<a><img src="images/clipped-circle.svg" width=300></a>
+
+1. `AnimatedBuilder` contains `SizedBox`, whose size grows up to twice the maximum radius (`_maxRadius = 128.0`). Thus the radius of the contained `ClipOval` grows up to the maximum radius. After that, a `Center` widget ensures that the next `SizedBox` is an independent
+size that remains the same throughout the animation. This size is the maximum size that the last `child` (`"Hello"`-text) reaches.
