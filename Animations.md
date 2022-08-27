@@ -362,7 +362,7 @@ class _MyAppState extends State<MyApp> with SingleTickerProviderStateMixin {
   Widget build(BuildContext context) {
     return AnimatedFlutterLogo(animation: animation, onTap: run);
   }
-  
+
   @override
   void dispose() {
     controller.dispose();
@@ -423,3 +423,158 @@ class AnimatedFlutterLogo extends StatelessWidget {
 
 1. `AnimatedBuilder` contains `SizedBox`, whose size grows up to twice the maximum radius (`_maxRadius = 128.0`). Thus the radius of the contained `ClipOval` grows up to the maximum radius. After that, a `Center` widget ensures that the next `SizedBox` is an independent
 size that remains the same throughout the animation. This size is the maximum size that the last `child` (`"Hello"`-text) reaches.
+
+## First basic radial hero animation
+
+<a><img src="images/first-basic-hero-animation.gif" width=300></a>
+
+### Implementation
+
+```dart
+import 'dart:math' as math;
+
+import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart' show timeDilation;
+
+class InkText extends StatelessWidget {
+  const InkText({super.key, required this.label, this.onTap});
+
+  final String label;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      // Slightly opaque color appears where the image has transparency.
+      // Makes it possible to see the radial transformation's boundary.
+      color: Theme.of(context).primaryColor.withOpacity(0.25),
+      child: InkWell(onTap: onTap, child: FittedBox(child: Text(label))),
+    );
+  }
+}
+
+// RadialExpansion will clip its `child` depending on how it is constrained. For
+// example, if `RadialExpansion` is constrained by a `SizedBox` whose dimensions
+// are small, the `child` will be circularly clipped. If its dimensions are
+// large, the `child` will appear as a square. If its dimensions are in between,
+// the clipping results in a combination of square and circle.
+class RadialExpansion extends StatelessWidget {
+  const RadialExpansion({
+    super.key,
+    required this.maxRadius,
+    this.child,
+  }) : clipRectExtent = 2.0 * (maxRadius / math.sqrt2);
+
+  final double maxRadius;
+  final double clipRectExtent;
+  final Widget? child;
+
+  @override
+  Widget build(BuildContext context) {
+    // The ClipOval matches the RadialExpansion widget's bounds,
+    // which change per the Hero's bounds as the Hero flies to
+    // the new route, while the ClipRect's bounds are always fixed.
+    return ClipOval(
+      child: Center(
+        child: SizedBox(
+          width: clipRectExtent,
+          height: clipRectExtent,
+          child: ClipRect(
+            child: child,
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class RadialExpansionDemo extends StatelessWidget {
+  const RadialExpansionDemo({super.key});
+
+  static double kMinRadius = 32.0;
+  static double kMaxRadius = 128.0;
+
+  static Widget _buildPage(BuildContext context, String label) {
+    return Container(
+      color: Theme.of(context).canvasColor,
+      alignment: Alignment.topCenter,
+      child: SizedBox(
+        width: kMaxRadius * 2.0,
+        height: kMaxRadius * 2.0,
+        child: Hero(
+          tag: label,
+          child: RadialExpansion(
+            maxRadius: kMaxRadius,
+            child: InkText(
+              label: label,
+              onTap: () {
+                Navigator.of(context).pop();
+              },
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildHero(BuildContext context, String label) {
+    return SizedBox(
+      width: kMinRadius * 2.0,
+      height: kMinRadius * 2.0,
+      child: Hero(
+        tag: label,
+        child: RadialExpansion(
+          maxRadius: kMaxRadius,
+          child: InkText(
+            label: label,
+            onTap: () {
+              Navigator.of(context).push(
+                PageRouteBuilder<void>(
+                  pageBuilder: (__context, animation, __secondaryAnimation) {
+                    return _buildPage(context, label);
+                  },
+                ),
+              );
+            },
+          ),
+        ),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    timeDilation = 20.0; // 1.0 is normal animation speed.
+
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Basic Radial Hero Animation Demo'),
+      ),
+      body: Container(
+        padding: const EdgeInsets.all(32.0),
+        alignment: Alignment.bottomLeft,
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            _buildHero(context, 'Cu'),
+            _buildHero(context, 'Ag'),
+            _buildHero(context, 'Au'),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+void main() {
+  runApp(
+    const MaterialApp(
+      home: RadialExpansionDemo(),
+    ),
+  );
+}
+```
+
+### Notes
+
+* If a new `Hero` widget is to be built, it first remembers the position and size at which its subtree is to be built. Then it searches for an already existing `Hero` widget with the same `tag`. If one is found, the new `Hero` widget takes over its position and dimensions as the start for the subsequent `Hero` flight. The old `Hero` subtree disappears immediately. Then the new `Hero` widget flies to its destination, which it had remembered before. During this flight, the `Hero` widget is scaled at the same time, as if it were embedded in a `SizedBox` whose size is animated. How this scaling animation proceeds can be specified with the `createRectTween` parameter of `Hero`. By default the width is scaled first and then the height. We will improve this in the next example. Also, it is noticeable that when the old `Hero` disappears, the page of the old `Route` is abruptly covered by the page of the new `Route`. This should also be improved, for example by having the page of the new `route` gradually cover the old page.
