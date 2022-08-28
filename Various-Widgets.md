@@ -25,25 +25,27 @@ class TestApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-        home: Center(
-            child: Container(
-              constraints: const BoxConstraints(
-                  minWidth: 100, minHeight: 200, maxWidth: 300, maxHeight: 400),
-              child: LayoutBuilder(builder: (context, constraints) {
-                return Stack(
-                  children: [
-                    Container(
-                        color: Colors.red,
-                        width: constraints.maxWidth,
-                        height: constraints.maxHeight),
-                    Container(
-                        color: Colors.green,
-                        width: constraints.minWidth,
-                        height: constraints.minHeight)
-                  ],
-                );
-              }),
-            )));
+      home: Center(
+        child: Container(
+          constraints: const BoxConstraints(
+              minWidth: 100, minHeight: 200, maxWidth: 300, maxHeight: 400),
+          child: LayoutBuilder(builder: (context, constraints) {
+            return Stack(
+              children: [
+                Container(
+                    color: Colors.red,
+                    width: constraints.maxWidth,
+                    height: constraints.maxHeight),
+                Container(
+                    color: Colors.green,
+                    width: constraints.minWidth,
+                    height: constraints.minHeight),
+              ],
+            );
+          }),
+        ),
+      ),
+    );
   }
 }
 ```
