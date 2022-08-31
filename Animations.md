@@ -671,12 +671,11 @@ class RadialExpansionDemo extends StatelessWidget {
   static const double kMinRadius = 32.0;
   static const double kMaxRadius = 128.0;
   static const opacityCurve =
-  Interval(0.0, 0.75, curve: Curves.fastOutSlowIn); // #2
+      Interval(0.0, 0.75, curve: Curves.fastOutSlowIn); // #2
 
   // static?
   RectTween _createRectTween(Rect? begin, Rect? end) {
-    // #3
-    return MaterialRectCenterArcTween(begin: begin, end: end);
+    return MaterialRectCenterArcTween(begin: begin, end: end); // #3
   }
 
   // static?
