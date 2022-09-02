@@ -104,7 +104,7 @@ class _MyHomePageState extends State<MyHomePage>
         position: _animation,
         child: InkWell(
           onTap: () =>
-              _controller.forward().whenComplete(() => _controller.reset()),
+              _controller.forward().whenComplete(() => _controller.reset()), // #2
           child: Container(
             width: 100,
             height: 100,
@@ -121,3 +121,4 @@ class _MyHomePageState extends State<MyHomePage>
 ### Notes
 
 1. `Offset(1, 0)` means: 1 unit to the right, where the size of a unit depends on the size of `SlideTransitions` child: In this case 200 pixels (`Containers` width + 2 * `margin`).
+2. `setState` ist nicht notwendig!
