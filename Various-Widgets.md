@@ -49,3 +49,75 @@ class TestApp extends StatelessWidget {
   }
 }
 ```
+
+## SlideTransition
+
+<a><img src="images/slide-transition.gif" width=400></a>
+
+### Implementation
+
+```dart
+import 'package:flutter/material.dart';
+
+void main() {
+  runApp(const MyApp());
+}
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return const MaterialApp(
+      title: 'untitled',
+      home: MyHomePage(),
+    );
+  }
+}
+
+class MyHomePage extends StatefulWidget {
+  const MyHomePage({super.key});
+
+  @override
+  State<MyHomePage> createState() => _MyHomePageState();
+}
+
+class _MyHomePageState extends State<MyHomePage>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _controller =
+      AnimationController(duration: const Duration(seconds: 2), vsync: this);
+
+  late final Animation<Offset> _animation =
+      Tween<Offset>(begin: Offset.zero, end: const Offset(1, 0)).animate( // #1
+          CurvedAnimation(parent: _controller, curve: Curves.easeOutQuint));
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: SlideTransition(
+        position: _animation,
+        child: InkWell(
+          onTap: () =>
+              _controller.forward().whenComplete(() => _controller.reset()),
+          child: Container(
+            width: 100,
+            height: 100,
+            margin: const EdgeInsets.all(50),
+            color: Colors.red,
+          ),
+        ),
+      ),
+    );
+  }
+}
+```
+
+### Notes
+
+1. `Offset(1, 0)` means: 1 unit to the right, where the size of a unit depends on the size of `SlideTransitions` child: In this case 200 pixels (`Containers` width + 2 * `margin`).
