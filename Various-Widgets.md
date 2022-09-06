@@ -103,8 +103,14 @@ class _MyHomePageState extends State<MyHomePage>
       body: SlideTransition(
         position: _animation,
         child: InkWell(
-          onTap: () =>
-              _controller.forward().whenComplete(() => _controller.reset()), // #2
+          onTap: () async {
+            try {
+              await _controller.forward().orCancel;
+            } on TickerCanceled {
+              // the animation got canceled, probably because it was disposed of
+            }
+            _controller.reset();
+          },
           child: Container(
             width: 100,
             height: 100,
@@ -121,4 +127,105 @@ class _MyHomePageState extends State<MyHomePage>
 ### Notes
 
 1. `Offset(1, 0)` means: 1 unit to the right, where the size of a unit depends on the size of `SlideTransitions` child: In this case 200 pixels (`Containers` width + 2 * `margin`).
-2. `setState` ist nicht notwendig!
+
+## `CustomPaint`
+
+<a><img src="images/custom-paint-green-circle.png" width=300></a>
+
+```dart
+import 'package:flutter/material.dart';
+
+void main() {
+  runApp(const MyApp());
+}
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return const MaterialApp(
+      home: MyHomePage(),
+    );
+  }
+}
+
+class MyHomePage extends StatelessWidget {
+  const MyHomePage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return CustomPaint(
+      painter: MyCustomPainter(),
+      child: ConstrainedBox(constraints: const BoxConstraints.expand()),
+    );
+  }
+}
+
+class MyCustomPainter extends CustomPainter {
+  double _radius = 0;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    _radius = size.shortestSide / 2;
+    canvas.drawCircle(Offset(size.width / 2, size.height / 2), _radius,
+        Paint()..color = Colors.green);
+  }
+
+  @override
+  bool shouldRepaint(covariant MyCustomPainter oldDelegate) {
+    return false; // #1
+  }
+}
+```
+
+### Notes
+
+1. Usually we should compare `this` with `oldDelegate`. But in this case, it does not seem necessary: `paint` is always called anyway when the window size changes, without `shouldRepaint` being called at all.
+
+## `FutureBuilder`
+
+<a><img src="images/future-builder-hello.gif" width=300></a>
+
+### Implementation
+
+```dart
+import 'package:flutter/material.dart';
+
+void main() {
+  runApp(const MyApp());
+}
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      home: Scaffold(
+        body: MyWidget(),
+      ),
+    );
+  }
+}
+
+class MyWidget extends StatelessWidget {
+  MyWidget({super.key});
+
+  final Future<String> hello =
+      Future.delayed(const Duration(seconds: 4), () => 'Hello');
+
+  @override
+  Widget build(BuildContext context) {
+    return FutureBuilder(
+      future: hello,
+      builder: ((context, snapshot) {
+        final text = snapshot.connectionState == ConnectionState.done
+            ? snapshot.data ?? ''
+            : 'waiting';
+        return Text(text, style: const TextStyle(fontSize: 64));
+      }),
+    );
+  }
+}
+```
