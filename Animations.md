@@ -305,7 +305,7 @@ class AnimatedFlutterLogo extends StatelessWidget {
                   child: child);
             },
             child: ClipOval(
-                child: Material(
+                child: Material( // #1
                     color: Theme.of(context).primaryColor.withOpacity(0.25),
                     child: InkWell(onTap: onTap, child: const FlutterLogo())))),
       ),
@@ -313,6 +313,8 @@ class AnimatedFlutterLogo extends StatelessWidget {
   }
 }
 ```
+
+1. Why `Material`? Because of `InkWell`: *Must have an ancestor [Material] widget in which to cause ink reactions.*
 
 ## Expand circle to square
 
