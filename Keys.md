@@ -1,3 +1,5 @@
+# Keys
+
 * «Generally, a widget that is the only child of another widget does not need an explicit key.» [Flutter documentation] `Keys` may be necessary for a collection of `children` of the same type.
 * On the way to program execution, Flutter creates an element tree which finally appears on the screen. In this context, the widget tree can be seen as a blueprint for the element tree. Each widget has the `createElement` method, through which it creates elements for the element tree. Each element is linked by a reference to the widget it created.
 * A `StatefulWidget` creates a `StatefulElement` that is directly linked to the associated `State` object. So the `State` object is not directly connected to the `StatefulWidget`, but to the `StatefulElement`.
