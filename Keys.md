@@ -5,7 +5,7 @@
 * A `StatefulWidget` creates a `StatefulElement` that is directly linked to the associated `State` object. So the `State` object is not directly connected to the `StatefulWidget`, but to the `StatefulElement`.
 * When a widget tree is updated, the tree element compares its `runtimeType` and `key` with that of its widget. If they match, the element just updates its reference. If the `keys` differ, it searches for matching `keys` at the same level. Searching on the same level means that Flutter will only search for a matching `key` within the corresponding collections, at least if it is a `LocalKey`. If the widget is not part of a collection and `key` is not a `GlobalKey`, Flutter will not search for a matching element.
 
-[![Watch the video](https://youtu.be/kn0EOS-ZiIc/maxresdefault.jpg)](https://youtu.be/kn0EOS-ZiIc)
+[![Watch the video](https://img.youtube.com/kn0EOS-ZiIc/maxresdefault.jpg)](https://youtu.be/kn0EOS-ZiIc)
 
 <iframe width="950" height="534" src="https://www.youtube.com/embed/kn0EOS-ZiIc?list=PL-B0-NEYQT8dMVGTVYKv0sv_NOg--wtx1" title="When to Use Keys - Flutter Widgets 101 Ep. 4" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
