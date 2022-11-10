@@ -1,0 +1,106 @@
+* «Generally, a widget that is the only child of another widget does not need an explicit key.» [Flutter documentation] `Keys` may be necessary for a collection of `children` of the same type.
+* On the way to program execution, Flutter creates an element tree which finally appears on the screen. In this context, the widget tree can be seen as a blueprint for the element tree. Each widget has the `createElement` method, through which it creates elements for the element tree. Each element is linked by a reference to the widget it created.
+* A `StatefulWidget` creates a `StatefulElement` that is directly linked to the associated `State` object. So the `State` object is not directly connected to the `StatefulWidget`, but to the `StatefulElement`.
+* When a widget tree is updated, the tree element compares its `runtimeType` and `key` with that of its widget. If they match, the element just updates its reference. If the `keys` differ, it searches for matching `keys` at the same level. Searching on the same level means that Flutter will only search for a matching `key` within the corresponding collections, at least if it is a `LocalKey`. If the widget is not part of a collection and `key` is not a `GlobalKey`, Flutter will not search for a matching element.
+
+<iframe width="950" height="534" src="https://www.youtube.com/embed/kn0EOS-ZiIc?list=PL-B0-NEYQT8dMVGTVYKv0sv_NOg--wtx1" title="When to Use Keys - Flutter Widgets 101 Ep. 4" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+I recreated the example shown in the Flutter team's video:
+
+```dart
+import 'package:flutter/material.dart';
+import 'dart:math';
+
+void main() => runApp(const MaterialApp(home: PositionedTiles()));
+
+class PositionedTiles extends StatefulWidget {
+  const PositionedTiles({super.key});
+
+  @override
+  State<PositionedTiles> createState() => _PositionedTilesState();
+}
+
+class _PositionedTilesState extends State<PositionedTiles> {
+  late List<Widget> tiles;
+
+  @override
+  void initState() {
+    super.initState();
+    tiles = [
+      StatelessColorfulTile(),
+      StatelessColorfulTile(),
+    ];
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: SafeArea(child: Row(children: tiles)),
+      floatingActionButton: FloatingActionButton(
+        onPressed: swapTiles,
+        child: const Icon(Icons.sentiment_very_satisfied),
+      ),
+    );
+  }
+
+  void swapTiles() {
+    setState(() {
+      tiles.insert(1, tiles.removeAt(0));
+    });
+  }
+}
+
+class StatelessColorfulTile extends StatelessWidget {
+  StatelessColorfulTile({super.key});
+
+  final Color myColor = getRandomColor();
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      color: myColor,
+      child: const Padding(padding: EdgeInsets.all(70)),
+    );
+  }
+}
+
+class StatefulColorfulTile extends StatefulWidget {
+  const StatefulColorfulTile({super.key});
+
+  @override
+  State<StatefulColorfulTile> createState() => _StatefulColorfulTileState();
+}
+
+class _StatefulColorfulTileState extends State<StatefulColorfulTile> {
+  final myColor = getRandomColor();
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      color: myColor,
+      child: const Padding(padding: EdgeInsets.all(70)),
+    );
+  }
+}
+
+Color getRandomColor() => Color(0xFF000000 | Random().nextInt(0xFFFFFF));
+```
+
+Assuming the first two colors generated are red and blue, the `Row` widget is composed something like this:
+
+<a><img src="images/stateless-1.svg"></a>
+
+After swapping the tiles:
+
+<a><img src="images/stateless-2.svg"></a>
+
+The elements from the element-tree are compared with the widgets from the widget-tree. They match in type. Therefore, the references are simply updated so that the first element no longer references the red widget but the blue one.
+
+Now we explicitly set the key property of the two StatelessColorfulTile objects:
+
+<a><img src="images/stateless-3.svg"></a>
+<a><img src="images/stateless-4.svg"></a>
+This time the key properties of the two `StatelessColorfulTile` objects do not match their corresponding elements. Therefore, Flutter searches within the `StatelessElement` collection for matching elements, finds them and reorders the elements.
+
+<a><img src="images/stateless-5.svg"></a>
+The result is the same: The first element displays the blue widget, the second the red one. The additional swapping of the elements was not necessary, but did not cause an error either.

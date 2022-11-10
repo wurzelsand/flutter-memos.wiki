@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg width="100%" height="100%" viewBox="0 0 1829 1262" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" xmlns:serif="http://www.serif.com/" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:1.5;">
+    <g id="Layer1">
+        <rect x="0" y="0" width="1828.2" height="1261.1" style="fill:rgb(242,242,242);"/>
+    </g>
+    <g transform="matrix(1,0,0,1,-71.4319,-82.8515)">
+        <g transform="matrix(1,0,0,1,106.791,66.8315)">
+            <g transform="matrix(1,0,0,1,2.33993,9.78827)">
+                <path d="M711.806,1121.73C711.806,1097.11 691.824,1077.13 667.213,1077.13L234.953,1077.13C210.342,1077.13 190.36,1097.11 190.36,1121.73L190.36,1210.91C190.36,1235.52 210.342,1255.5 234.953,1255.5L667.213,1255.5C691.824,1255.5 711.806,1235.52 711.806,1210.91L711.806,1121.73Z" style="fill:rgb(105,186,201);stroke:black;stroke-width:3.66px;"/>
+            </g>
+            <g transform="matrix(1,0,0,1,-359.871,108.919)">
+                <text x="594.013px" y="1029.86px" style="font-family:'ArialMT', 'Arial', sans-serif;font-size:48px;">StatelessColorfulT<tspan x="984.388px 995.052px " y="1029.86px 1029.86px ">il</tspan>e</text>
+                <text x="647.181px" y="1079.43px" style="font-family:'ArialMT', 'Arial', sans-serif;font-size:48px;">myColor =</text>
+                <text x="880.572px" y="1079.43px" style="font-family:'Arial-BoldMT', 'Arial', sans-serif;font-weight:700;font-size:48px;">blue</text>
+                <text x="711.154px" y="1129px" style="font-family:'ArialMT', 'Arial', sans-serif;font-size:48px;">key = null</text>
+            </g>
+        </g>
+        <g transform="matrix(1,0,0,1,106.791,0)">
+            <g transform="matrix(1,0,0,1,2.33993,-510.977)">
+                <path d="M711.806,1121.73C711.806,1097.11 691.824,1077.13 667.213,1077.13L234.953,1077.13C210.342,1077.13 190.36,1097.11 190.36,1121.73L190.36,1210.91C190.36,1235.52 210.342,1255.5 234.953,1255.5L667.213,1255.5C691.824,1255.5 711.806,1235.52 711.806,1210.91L711.806,1121.73Z" style="fill:rgb(105,186,201);stroke:black;stroke-width:3.66px;"/>
+            </g>
+            <g transform="matrix(0.999996,0.00289471,-0.00289471,0.999996,-335.142,-125.544)">
+                <text x="571.402px" y="741.811px" style="font-family:'ArialMT', 'Arial', sans-serif;font-size:48px;">StatelessColorfulT<tspan x="961.777px 972.441px " y="741.811px 741.811px ">il</tspan>e</text>
+                <text x="636.558px" y="791.382px" style="font-family:'ArialMT', 'Arial', sans-serif;font-size:48px;">myColor =</text>
+                <text x="869.949px" y="791.382px" style="font-family:'Arial-BoldMT', 'Arial', sans-serif;font-weight:700;font-size:48px;">red</text>
+                <text x="688.542px" y="840.952px" style="font-family:'ArialMT', 'Arial', sans-serif;font-size:48px;">key = null</text>
+            </g>
+        </g>
+        <g>
+            <g transform="matrix(1,0,0,1,-107.107,-843.102)">
+                <path d="M711.806,1121.73C711.806,1097.11 691.824,1077.13 667.213,1077.13L234.953,1077.13C210.342,1077.13 190.36,1097.11 190.36,1121.73L190.36,1210.91C190.36,1235.52 210.342,1255.5 234.953,1255.5L667.213,1255.5C691.824,1255.5 711.806,1235.52 711.806,1210.91L711.806,1121.73Z" style="fill:rgb(105,186,201);stroke:black;stroke-width:3.66px;"/>
+            </g>
+            <g transform="matrix(1,0,0,1,-107.654,-164.497)">
+                <text x="401.918px" y="504.612px" style="font-family:'ArialMT', 'Arial', sans-serif;font-size:48px;">Row</text>
+            </g>
+        </g>
+        <g transform="matrix(1,0,0,1,-82.3478,0)">
+            <g transform="matrix(1,0,0,1,1028.5,-843.102)">
+                <path d="M711.806,1121.73C711.806,1097.11 691.824,1077.13 667.213,1077.13L234.953,1077.13C210.342,1077.13 190.36,1097.11 190.36,1121.73L190.36,1210.91C190.36,1235.52 210.342,1255.5 234.953,1255.5L667.213,1255.5C691.824,1255.5 711.806,1235.52 711.806,1210.91L711.806,1121.73Z" style="fill:rgb(192,174,231);stroke:black;stroke-width:3.66px;"/>
+            </g>
+            <g transform="matrix(1,0,0,1,154.092,-61.9713)">
+                <text x="1235.72px" y="402.086px" style="font-family:'ArialMT', 'Arial', sans-serif;font-size:48px;">Element</text>
+            </g>
+        </g>
+        <g transform="matrix(1,0,0,1,0,-32.0733)">
+            <g transform="matrix(1,-0,-0,1,71.4319,114.925)">
+                <path d="M548.182,219.267L537.207,208.291L548.182,197.316" style="fill:none;stroke:black;stroke-width:3.66px;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+                <path d="M1065.08,208.291L537.207,208.291" style="fill:none;stroke:black;stroke-width:3.66px;stroke-dasharray:7.32,14.63,0,0;"/>
+            </g>
+        </g>
+        <g transform="matrix(1,0,0,1,342.365,66.8315)">
+            <g transform="matrix(1,0,0,1,833.64,9.78827)">
+                <path d="M711.806,1121.73C711.806,1097.11 691.824,1077.13 667.213,1077.13L234.953,1077.13C210.342,1077.13 190.36,1097.11 190.36,1121.73L190.36,1210.91C190.36,1235.52 210.342,1255.5 234.953,1255.5L667.213,1255.5C691.824,1255.5 711.806,1235.52 711.806,1210.91L711.806,1121.73Z" style="fill:rgb(192,174,231);stroke:black;stroke-width:3.66px;"/>
+            </g>
+            <g transform="matrix(1,0,0,1,129.284,284.184)">
+                <text x="967.775px" y="856.764px" style="font-family:'ArialMT', 'Arial', sans-serif;font-size:48px;">StatelessElement</text>
+                <text x="977.724px" y="906.334px" style="font-family:'ArialMT', 'Arial', sans-serif;font-size:48px;">hashCode =</text>
+                <text x="1251.26px" y="906.334px" style="font-family:'Arial-BoldMT', 'Arial', sans-serif;font-weight:700;font-size:48px;">617</text>
+                <text x="1052.48px" y="955.904px" style="font-family:'ArialMT', 'Arial', sans-serif;font-size:48px;">key = null</text>
+            </g>
+        </g>
+        <g transform="matrix(1,0,0,1,342.365,0)">
+            <g transform="matrix(1,0,0,1,833.64,-510.977)">
+                <path d="M711.806,1121.73C711.806,1097.11 691.824,1077.13 667.213,1077.13L234.953,1077.13C210.342,1077.13 190.36,1097.11 190.36,1121.73L190.36,1210.91C190.36,1235.52 210.342,1255.5 234.953,1255.5L667.213,1255.5C691.824,1255.5 711.806,1235.52 711.806,1210.91L711.806,1121.73Z" style="fill:rgb(192,174,231);stroke:black;stroke-width:3.66px;"/>
+            </g>
+            <g transform="matrix(1,0,0,1,-45.0087,38.1541)">
+                <text x="1141.68px" y="580.267px" style="font-family:'ArialMT', 'Arial', sans-serif;font-size:48px;">StatelessElement</text>
+                <text x="1151.63px" y="629.837px" style="font-family:'ArialMT', 'Arial', sans-serif;font-size:48px;">hashCode =</text>
+                <text x="1425.17px" y="629.837px" style="font-family:'Arial-BoldMT', 'Arial', sans-serif;font-weight:700;font-size:48px;">423</text>
+                <text x="1226.39px" y="679.407px" style="font-family:'ArialMT', 'Arial', sans-serif;font-size:48px;">key = null</text>
+            </g>
+        </g>
+        <g transform="matrix(1,0,0,1,-0.288355,-54.3123)">
+            <text x="292.772px" y="181.522px" style="font-family:'Arial-BoldMT', 'Arial', sans-serif;font-weight:700;font-size:48px;">W<tspan x="337.655px 350.991px " y="181.522px 181.522px ">id</tspan>get T<tspan x="492.319px 510.999px " y="181.522px 181.522px ">re</tspan>e</text>
+        </g>
+        <g transform="matrix(1,0,0,1,223.845,-61.8566)">
+            <text x="1132.06px" y="189.067px" style="font-family:'Arial-BoldMT', 'Arial', sans-serif;font-weight:700;font-size:48px;">Element T<tspan x="1358.79px 1377.47px " y="189.067px 189.067px ">re</tspan>e</text>
+        </g>
+        <g>
+            <path d="M154.231,412.402L154.231,941.415" style="fill:none;stroke:black;stroke-width:3.66px;"/>
+            <path d="M154.231,941.415L226.051,941.415" style="fill:none;stroke:black;stroke-width:3.66px;"/>
+            <path d="M226.051,941.415L226.051,659.639" style="fill:none;stroke:black;stroke-width:3.66px;"/>
+            <g transform="matrix(1,-0,-0,1,71.4319,82.8515)">
+                <path d="M212.557,565.812L223.533,576.787L212.557,587.763" style="fill:none;stroke:black;stroke-width:3.66px;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+                <path d="M154.619,576.787L223.533,576.787" style="fill:none;stroke:black;stroke-width:3.66px;"/>
+            </g>
+            <path d="M226.051,941.415L226.051,1251.17" style="fill:none;stroke:black;stroke-width:3.66px;"/>
+            <g transform="matrix(1,-0,-0,1,71.4319,82.8515)">
+                <path d="M212.557,1157.35L223.533,1168.32L212.557,1179.3" style="fill:none;stroke:black;stroke-width:3.66px;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+                <path d="M154.619,1168.32L223.533,1168.32" style="fill:none;stroke:black;stroke-width:3.66px;"/>
+            </g>
+        </g>
+        <g>
+            <g transform="matrix(1,0,0,1,1066.08,0)">
+                <path d="M154.231,412.402L154.231,941.415" style="fill:none;stroke:black;stroke-width:3.66px;"/>
+            </g>
+            <g transform="matrix(1,0,0,1,1066.08,0)">
+                <path d="M154.231,941.415L226.051,941.415" style="fill:none;stroke:black;stroke-width:3.66px;"/>
+            </g>
+            <g transform="matrix(1,0,0,1,1066.08,0)">
+                <path d="M226.051,941.415L226.051,659.639" style="fill:none;stroke:black;stroke-width:3.66px;"/>
+            </g>
+            <g transform="matrix(1,0,0,1,1066.08,0)">
+                <g transform="matrix(1,-0,-0,1,-994.645,82.8515)">
+                    <path d="M1278.63,565.812L1289.61,576.787L1278.63,587.763" style="fill:none;stroke:black;stroke-width:3.66px;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+                    <path d="M1220.7,576.787L1289.61,576.787" style="fill:none;stroke:black;stroke-width:3.66px;"/>
+                </g>
+            </g>
+            <g transform="matrix(1,0,0,1,1066.08,0)">
+                <path d="M226.051,941.415L226.051,1251.17" style="fill:none;stroke:black;stroke-width:3.66px;"/>
+            </g>
+            <g transform="matrix(1,0,0,1,1066.08,0)">
+                <g transform="matrix(1,-0,-0,1,-994.645,82.8515)">
+                    <path d="M1278.63,1157.35L1289.61,1168.32L1278.63,1179.3" style="fill:none;stroke:black;stroke-width:3.66px;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+                    <path d="M1220.7,1168.32L1289.61,1168.32" style="fill:none;stroke:black;stroke-width:3.66px;"/>
+                </g>
+            </g>
+        </g>
+        <g transform="matrix(1,0,0,1,2.73635,-34.8621)">
+            <g transform="matrix(1,-0,-0,1,68.6956,117.714)">
+                <path d="M767.263,552.897L756.288,541.921L767.263,530.946" style="fill:none;stroke:black;stroke-width:3.66px;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+                <path d="M1296.29,541.921L756.288,541.921" style="fill:none;stroke:black;stroke-width:3.66px;stroke-dasharray:7.32,14.63,0,0;"/>
+            </g>
+        </g>
+        <g transform="matrix(1,0,0,1,-2.26399,-26.6478)">
+            <g transform="matrix(1,-0,-0,1,73.6959,109.499)">
+                <path d="M767.263,1144.41L756.288,1133.44L767.263,1122.46" style="fill:none;stroke:black;stroke-width:3.66px;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+                <path d="M1294.93,1133.44L756.288,1133.44" style="fill:none;stroke:black;stroke-width:3.66px;stroke-dasharray:7.32,14.63,0,0;"/>
+            </g>
+        </g>
+        <g transform="matrix(1,-0,-0,1,71.4319,82.8515)">
+            <path d="M822.365,573.978L804.091,591.7L821.813,609.974" style="fill:none;stroke:black;stroke-width:6px;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+            <path d="M822.365,1078.13L804.091,1060.41L821.813,1042.14" style="fill:none;stroke:black;stroke-width:6px;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+            <path d="M804.091,591.7C1007.39,597.959 1007.39,1054.15 804.091,1060.41" style="fill:none;stroke:black;stroke-width:6px;"/>
+        </g>
+    </g>
+</svg>
