@@ -1,11 +1,11 @@
 # Keys
 
-* «Generally, a widget that is the only child of another widget does not need an explicit key.» [Flutter documentation] `Keys` may be necessary for a collection of `children` of the same type.
-* On the way to program execution, Flutter creates an element tree which finally appears on the screen. In this context, the widget tree can be seen as a blueprint for the element tree. Each widget has the `createElement` method, through which it creates elements for the element tree. Each element is linked by a reference to the widget it created.
-* A `StatefulWidget` creates a `StatefulElement` that is directly linked to the associated `State` object. So the `State` object is not directly connected to the `StatefulWidget`, but to the `StatefulElement`.
-* When a widget tree is updated, the tree element compares its `runtimeType` and `key` with that of its widget. If they match, the element just updates its reference. If the `keys` differ, it searches for matching `keys` at the same level. Searching on the same level means that Flutter will only search for a matching `key` within the corresponding collections, at least if it is a `LocalKey`. If the widget is not part of a collection and `key` is not a `GlobalKey`, Flutter will not search for a matching element.
-
 [![Watch the video](https://img.youtube.com/vi/kn0EOS-ZiIc/maxresdefault.jpg)](https://youtu.be/kn0EOS-ZiIc)
+
+* «Generally, a widget that is the only child of another widget does not need an explicit key.» [Flutter documentation] `Keys` may be necessary for a collection of `children` of the same type.
+* On the way to program execution, Flutter creates an element tree that is finally rendered on the screen. In this context, the widget tree can be seen as a blueprint for the element tree. Each widget has the `createElement` method, through which it creates elements for the element tree. Each element is linked by a reference to the widget it created.
+* A `StatefulWidget` creates a `StatefulElement` that is directly linked to the associated `State` object. So the `State` object is not directly connected to the `StatefulWidget`, but to the `StatefulElement`.
+* When a widget tree is updated, the properties of each element of the element tree are compared with the `runtimeType` and `key` properties of the corresponding widget. If they match, the element just updates its reference. If the `keys` differ, it searches for matching `keys` on the same level. Searching on the same level means that Flutter will only search for a matching `key` within the corresponding collections, at least if it is a `LocalKey`. If the widget is not part of a collection and `key` is not a `GlobalKey`, Flutter will not search for a matching element.
 
 I recreated the example shown in the Flutter team's video:
 
@@ -96,9 +96,20 @@ After swapping the tiles:
 
 <a><img src="images/stateless-2.svg"></a>
 
-The elements from the element-tree are compared with the widgets from the widget-tree. They match in type. Therefore, the references are simply updated so that the first element no longer references the red widget but the blue one.
+The elements from the element tree are compared with the widgets from the widget tree. They match in type. Therefore, the references are simply updated so that the first element no longer references the red widget but the blue one.
 
-Now we explicitly set the key property of the two StatelessColorfulTile objects:
+Now we explicitly set the key property of the two `StatelessColorfulTile` objects:
+
+```dart
+@override
+void initState() {
+  super.initState();
+  tiles = [
+    StatelessColorfulTile(key: UniqueKey()),
+    StatelessColorfulTile(key: UniqueKey()),
+  ];
+}
+```
 
 <a><img src="images/stateless-3.svg"></a>
 <a><img src="images/stateless-4.svg"></a>
