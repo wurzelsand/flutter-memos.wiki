@@ -121,3 +121,9 @@ This time the key properties of the two `StatelessColorfulTile` objects do not m
 <a><img src="images/stateless-5.svg" width=600></a>
 
 The result is the same: The first element displays the blue widget, the second the red one. The additional swapping of the elements was not necessary, but did not cause an error either.
+
+<a><img src="images/stateful-1.svg" width=600></a>
+<a><img src="images/stateful-2.svg" width=600></a>
+<a><img src="images/stateful-3.svg" width=600></a>
+<a><img src="images/stateful-4.svg" width=600></a>
+<a><img src="images/stateful-5.svg" width=600></a>
