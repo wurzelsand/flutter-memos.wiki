@@ -92,7 +92,7 @@ Color getRandomColor() => Color(0xFF000000 | Random().nextInt(0xFFFFFF));
 
 Assuming the first two colors generated are red and blue, the `Row` widget is composed something like this:
 
-<a><img src="images/stateless-1.svg"></a>
+<a><img src="images/stateless-1.svg" width=300></a>
 
 After swapping the tiles:
 
