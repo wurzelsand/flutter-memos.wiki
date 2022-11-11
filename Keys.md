@@ -92,11 +92,11 @@ Color getRandomColor() => Color(0xFF000000 | Random().nextInt(0xFFFFFF));
 
 Assuming the first two colors generated are red and blue, the `Row` widget is composed something like this:
 
-<a><img src="images/stateless-1.svg" width=300></a>
+<a><img src="images/stateless-1.svg" width=600></a>
 
 After swapping the tiles:
 
-<a><img src="images/stateless-2.svg"></a>
+<a><img src="images/stateless-2.svg" width=600></a>
 
 The elements from the element tree are compared with the widgets from the widget tree. They match in type. Therefore, the references are simply updated so that the first element no longer references the red widget but the blue one.
 
@@ -113,11 +113,11 @@ void initState() {
 }
 ```
 
-<a><img src="images/stateless-3.svg"></a>
-<a><img src="images/stateless-4.svg"></a>
+<a><img src="images/stateless-3.svg" width=600></a>
+<a><img src="images/stateless-4.svg" width=600></a>
 
 This time the key properties of the two `StatelessColorfulTile` objects do not match their corresponding elements. Therefore, Flutter searches within the `StatelessElement` collection for matching elements, finds them and reorders the elements:
 
-<a><img src="images/stateless-5.svg"></a>
+<a><img src="images/stateless-5.svg" width=600></a>
 
 The result is the same: The first element displays the blue widget, the second the red one. The additional swapping of the elements was not necessary, but did not cause an error either.
