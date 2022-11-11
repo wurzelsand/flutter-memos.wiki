@@ -9,7 +9,7 @@
 
 I recreated the example shown in the Flutter team's video:
 
-<a><img src="images/keys-changing-colors.gif" style="border:1px solid black"></a>
+<a><img src="images/keys-changing-colors.gif" style="border:10px solid black"></a>
 
 ```dart
 import 'package:flutter/material.dart';
