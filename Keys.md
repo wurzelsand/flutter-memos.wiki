@@ -90,6 +90,8 @@ class _StatefulColorfulTileState extends State<StatefulColorfulTile> {
 Color getRandomColor() => Color(0xFF000000 | Random().nextInt(0xFFFFFF));
 ```
 
+## Stateless widgets without keys
+
 Assuming the first two colors generated are red and blue, the `Row` widget is composed something like this:
 
 <a><img src="images/stateless-1.svg" width=600></a>
@@ -99,6 +101,8 @@ After swapping the tiles:
 <a><img src="images/stateless-2.svg" width=600></a>
 
 The elements from the element tree are compared with the widgets from the widget tree. They match in type. Therefore, the references are simply updated so that the first element no longer references the red widget but the blue one.
+
+## Stateless widgets with keys
 
 Now we explicitly set the key property of the two `StatelessColorfulTile` objects:
 
@@ -122,8 +126,44 @@ This time the key properties of the two `StatelessColorfulTile` objects do not m
 
 The result is the same: The first element displays the blue widget, the second the red one. The additional swapping of the elements was not necessary, but did not cause an error either.
 
+## Stateful widgets without keys
+
+```dart
+@override
+void initState() {
+  super.initState();
+  tiles = [
+    StatefulColorfulTile(),
+    StatefulColorfulTile(),
+  ];
+}
+```
+
+Now when we press the `floatingActionButton` no change can be seen: The left square remains red, the right one remains blue.
+
 <a><img src="images/stateful-1.svg" width=600></a>
 <a><img src="images/stateful-2.svg" width=600></a>
+
+The reason we see no change is that the `myColor` property is no longer stored in the widget, but in the `State` object, which is directly connected to the `StatefulElement`. And when comparing the `StatefulElements` and the corresponding `Widgets` no difference is found in the `runtimeType` and `key`. So the reference is only updated and the first element in the collection remains the `StatefulElement` with the `State` `myColor = red`.
+
+### Stateful widgets with keys
+
+```dart
+@override
+void initState() {
+  super.initState();
+  tiles = [
+    StatefulColorfulTile(key: UniqueKey()),
+    StatefulColorfulTile(key: UniqueKey()),
+  ];
+}
+```
+
+This time everything works: With every button press the two squares swap their places.
+
 <a><img src="images/stateful-3.svg" width=600></a>
 <a><img src="images/stateful-4.svg" width=600></a>
+
+The two `keys` no longer match. So the two `StatefulElements` swap their order so that the `keys` match again:
+
 <a><img src="images/stateful-5.svg" width=600></a>
