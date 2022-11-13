@@ -125,7 +125,7 @@ This time the key properties of the two `StatelessColorfulTile` objects do not m
 
 <a><img src="images/stateless-5.svg" width=600></a>
 
-The result is the same: The first element displays the blue widget, the second the red one. The additional swapping of the elements was not necessary, but at least the widgets do not have to be rebuilt.
+The result is the same: The first element displays the blue widget, the second the red one. The additional swapping of the elements was not necessary, but at least the widgets do not have to be rebuilt, as they do without 'keys'.
 
 ## Stateful widgets without keys
 
