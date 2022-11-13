@@ -145,7 +145,7 @@ Now when we press the `floatingActionButton` no change can be seen: The left squ
 <a><img src="images/stateful-1.svg" width=600></a>
 <a><img src="images/stateful-2.svg" width=600></a>
 
-The reason we see no change is that the `myColor` property is no longer stored in the widget, but in the `State` object, which is directly connected to the `StatefulElement`. And when comparing the `StatefulElements` and the corresponding `Widgets` no difference is found in the `runtimeType` and `key`. So the reference is only updated and the first element in the collection remains the `StatefulElement` with the `State` `myColor = red`.
+The reason we see no change is that the `myColor` property is no longer stored in the widget, but in the `State` object, which is directly connected to the `StatefulElement`. And when comparing the `StatefulElements` with their corresponding `Widgets` no differences are found in `runtimeType` and `key`. So the references are only updated and the first element in the collection remains the `StatefulElement` with the `State` `myColor = red`.
 
 ### Stateful widgets with keys
 
