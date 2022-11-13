@@ -10,7 +10,7 @@
 
 I recreated the example shown in the Flutter team's video:
 
-<a><img src="images/keys-changing-colors.gif"></a>
+<a><img src="images/keys-changing-colors.gif" width=345></a>
 
 ```dart
 import 'package:flutter/material.dart';
@@ -188,4 +188,4 @@ void initState() {
 }
 ```
 
-<a><img src="images/keys-changing-colors-2.gif"></a>
+<a><img src="images/keys-changing-colors-2.gif" width=345></a>
