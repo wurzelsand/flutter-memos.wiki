@@ -233,3 +233,5 @@ void initState() {
   ];
 }
 ```
+
+<a><img src="images/keys-changing-colors-3.gif" width=345></a>
