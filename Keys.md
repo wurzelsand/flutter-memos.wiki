@@ -140,7 +140,9 @@ void initState() {
 }
 ```
 
-Now when we press the `floatingActionButton` no change can be seen: The left square remains red, the right one remains blue.
+Now when we press the `floatingActionButton`, nothing happens: The left square remains red, the right one remains blue:
+
+<a><img src="images/keys-changing-colors-1.gif" width=345></a>
 
 <a><img src="images/stateful-1.svg" width=600></a>
 <a><img src="images/stateful-2.svg" width=600></a>
