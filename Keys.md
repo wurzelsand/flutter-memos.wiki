@@ -168,3 +168,24 @@ This time everything works: With every button press the two squares swap their p
 The two `keys` no longer match. So the two `StatefulElements` swap their order so that the `keys` match again:
 
 <a><img src="images/stateful-5.svg" width=600></a>
+
+### Stateful widgets with padding
+
+```dart
+@override
+void initState() {
+  super.initState();
+  tiles = [
+    Padding(
+      padding: const EdgeInsets.all(8.0),
+      child: StatefulColorfulTile(key: UniqueKey()),
+    ),
+    Padding(
+      padding: const EdgeInsets.all(8.0),
+      child: StatefulColorfulTile(key: UniqueKey()),
+    ),
+  ];
+}
+```
+
+<a><img src="images/keys-changing-colors-2.gif"></a>
