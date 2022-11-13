@@ -189,3 +189,47 @@ void initState() {
 ```
 
 <a><img src="images/keys-changing-colors-2.gif" width=345></a>
+
+`UniqueKey` is a `LocalKey`. Once the two `Padding` widgets and their `StatefulColorfulTiles` have been swapped, the two `StatefulElements` recognize that the `keys` of their corresponding `StatefulColorfulTiles` have changed. But each of the two `StatefulColorfulTiles` is the only `child` of its parent (`Padding`). So on the same level there are no other `children` to search for. Therefore, completely new `StatefulElements` along with new `States` are created.
+
+A solution, yet not performant, would be to replace the `LocalKeys` with `GlobalKeys`:
+
+```dart
+@override
+void initState() {
+  super.initState();
+  tiles = [
+    Padding(
+      padding: const EdgeInsets.all(8.0),
+      child: StatefulColorfulTile(key: GlobalKey()),
+    ),
+    Padding(
+      padding: const EdgeInsets.all(8.0),
+      child: StatefulColorfulTile(key: GlobalKey()),
+    ),
+  ];
+}
+```
+
+**«Reparenting an `Element` using a global key is relatively expensive, as this operation will trigger a call to `State.deactivate` on the associated `State` and all of its descendants; then force all widgets that depends on an `InheritedWidget` to rebuild.»**
+
+Therefore:
+
+```dart
+@override
+void initState() {
+  super.initState();
+  tiles = [
+    Padding(
+      key: UniqueKey(),
+      padding: const EdgeInsets.all(8.0),
+      child: StatefulColorfulTile(),
+    ),
+    Padding(
+      key: UniqueKey(),
+      padding: const EdgeInsets.all(8.0),
+      child: StatefulColorfulTile(),
+    ),
+  ];
+}
+```
