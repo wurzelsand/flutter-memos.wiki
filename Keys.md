@@ -213,7 +213,7 @@ void initState() {
 }
 ```
 
-**«Reparenting an `Element` using a global key is relatively expensive, as this operation will trigger a call to `State.deactivate` on the associated `State` and all of its descendants; then force all widgets that depends on an `InheritedWidget` to rebuild.»**
+**«Reparenting an `Element` using a global key is relatively expensive, as this operation will trigger a call to `State.deactivate` on the associated `State` and all of its descendants; then force all widgets that depends on an `InheritedWidget` to rebuild.» [Flutter documentation]**
 
 Therefore:
 
