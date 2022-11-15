@@ -6,7 +6,7 @@
 * On the way to program execution, Flutter creates an element tree that is finally rendered on the screen. In this context, the widget tree can be seen as a blueprint for the element tree. Each widget has the `createElement` method, through which it creates elements for the element tree. Each element is linked by a reference to the widget it created.
 * A `StatefulWidget` creates a `StatefulElement` that is directly linked to the associated `State` object. So the `State` object is not directly connected to the `StatefulWidget`, but to the `StatefulElement`.
 * When a widget tree is updated, Flutter compares the elements of the element tree with the corresponding widgets of the widget tree. The element tree still stores the references to the widgets as they were before the update. Flutter now compares the `runtimeType` and `key` properties of the original widgets with those of the current widgets. If they match, the elements just update their references. If an `Element` tries to update the reference to its widget and detects that the `key` property of the new widget is different from the old one, Flutter checks if the new widget `Widget` is part of a collection `Iterable<Widget>`. If it is, then it searches only in this collection for a matching widget. If the widget is not part of a collection and `key` is not a `GlobalKey`, Flutter will not search for a matching widget. But if a matching `key` was found, the `Element` (and its subtree if exists) changes its position to match the position of its corresponding widget again. If no matching `key` was found, a new corresponding element (plus a new `State` if it is stateful) is created.
-* When widgets are compared to their corresponding elements to update their references (`Element -> Widget`), the widgets are rebuilt each time, triggered by the `performRebuild` method of the appropriate `Element` subclass. But if a widget has a `key` and it matches, only the reference to that widget is updated and the element changes its position if necessary, but the widget is not rebuilt.
+* When widgets are compared to their corresponding elements to update their references (`Element -> Widget`), the widgets are rebuilt each time, triggered by the `performRebuild` method of the appropriate `Element` subclass. But if a widget has a `key` and it matches, only the reference to that widget is updated and the element changes its position if necessary, but the widget is not rebuilt. However, this is just an observation and generally you should assume that a widget can be rebuilt at any time.
 
 I recreated the example shown in the Flutter team's video:
 
@@ -125,7 +125,7 @@ This time the key properties of the two `StatelessColorfulTile` objects do not m
 
 <a><img src="images/stateless-5.svg" width=600></a>
 
-The result is the same: The first element displays the blue widget, the second the red one. The additional swapping of the elements was not necessary, but at least the widgets do not have to be rebuilt, as they do without 'keys'.
+The result is the same: The first element displays the blue widget, the second the red one. The additional swapping of the elements was not necessary, but at least the widgets possibly do not have to be rebuilt, as they do without 'keys'.
 
 ## Stateful widgets without keys
 
