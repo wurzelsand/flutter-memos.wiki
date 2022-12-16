@@ -119,7 +119,7 @@ void main() {
 
     [flutter.dev: setting up entitlements](https://docs.flutter.dev/development/platform-integration/macos/building#setting-up-entitlements)
 
-* Ich möchte eigentlich lieber, dass die neuen Label `Show Details` und `Hide Details` erst dann angezeigt werden, wenn die Animation vorbei ist: [owl_animation.dart](/wurzelsand/flutter-memos/blob/main/owl_animation.dart) Hier füge ein Cubit für das Button-Label hinzu. Zusätzlich benutze ich den `onEnd`-Parameter des `AnimatedOpacity`-Widgets.
+* Ich möchte eigentlich lieber, dass die neuen Label `Show Details` und `Hide Details` erst dann angezeigt werden, wenn die Animation vorbei ist: [owl_animation.dart](/wurzelsand/flutter-memos/blob/main/owl_animation.dart). Hier füge ich ein Cubit für das Button-Label hinzu. Zusätzlich benutze ich den `onEnd`-Parameter des `AnimatedOpacity`-Widgets.
 
 ## Transition
 
