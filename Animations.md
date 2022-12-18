@@ -132,14 +132,51 @@ Zwei Animationen sollen gleichzeitig an dem Dart-Logo ausgeführt werden: Zwisch
 ```dart
 import 'package:flutter/material.dart';
 
-class LogoWidget extends StatelessWidget {
-  const LogoWidget({Key? key}) : super(key: key);
+void main() {
+  runApp(const LogoApp());
+}
+
+class LogoApp extends StatefulWidget {
+  const LogoApp({Key? key}) : super(key: key);
+
+  @override
+  State<LogoApp> createState() => _LogoAppState();
+}
+
+class _LogoAppState extends State<LogoApp> with SingleTickerProviderStateMixin {
+  // #1
+  late final Animation<double> animation;
+  late final AnimationController controller;
+
+  @override
+  void initState() {
+    super.initState();
+    controller =
+        AnimationController(duration: const Duration(seconds: 2), vsync: this);
+    animation =
+        CurvedAnimation(parent: controller, curve: Curves.slowMiddle) // #2
+          ..addStatusListener((status) {
+            if (status == AnimationStatus.completed) {
+              controller.reverse();
+            } else if (status == AnimationStatus.dismissed) {
+              controller.forward();
+            }
+          });
+    controller.forward();
+  }
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-        margin: const EdgeInsets.symmetric(vertical: 10),
-        child: const FlutterLogo());
+    return SizeOpacityTransition(
+      animation: animation,
+      child: const FlutterLogo(),
+    );
+  }
+
+  @override
+  void dispose() {
+    controller.dispose(); // #3
+    super.dispose();
   }
 }
 
@@ -174,48 +211,16 @@ class SizeOpacityTransition extends StatelessWidget {
   }
 }
 
-class LogoApp extends StatefulWidget {
-  const LogoApp({Key? key}) : super(key: key);
-
-  @override
-  State<LogoApp> createState() => _LogoAppState();
-}
-
-class _LogoAppState extends State<LogoApp> with SingleTickerProviderStateMixin { // #1
-  late final Animation<double> animation;
-  late final AnimationController controller;
-
-  @override
-  void initState() {
-    super.initState();
-    controller =
-        AnimationController(duration: const Duration(seconds: 2), vsync: this);
-    animation = CurvedAnimation(parent: controller, curve: Curves.slowMiddle) // #2
-      ..addStatusListener((status) {
-        if (status == AnimationStatus.completed) {
-          controller.reverse();
-        } else if (status == AnimationStatus.dismissed) {
-          controller.forward();
-        }
-      });
-    controller.forward();
-  }
+class LogoWidget extends StatelessWidget {
+  const LogoWidget({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
-    return SizeOpacityTransition(
-        animation: animation, child: const LogoWidget());
+    return Container(
+      margin: const EdgeInsets.symmetric(vertical: 10),
+      child: const FlutterLogo(),
+    );
   }
-
-  @override
-  void dispose() {
-    controller.dispose(); // #3
-    super.dispose();
-  }
-}
-
-void main() {
-  runApp(const LogoApp());
 }
 ```
 
