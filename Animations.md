@@ -591,73 +591,12 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart' show timeDilation;
 
-class InkText extends StatelessWidget {
-  const InkText({super.key, required this.label, this.onTap});
-
-  final String label;
-  final VoidCallback? onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return Material(
-      // Slightly opaque color appears where the image has transparency.
-      // Makes it possible to see the radial transformation's boundary.
-      color: Theme.of(context).primaryColor.withOpacity(0.25),
-      child: InkWell(
-        onTap: onTap,
-        child: FittedBox(
-          child: Text(label),
-        ),
-      ),
-    );
-  }
-}
-
-// RadialExpansion will clip its `child` depending on how it is constrained. For
-// example, if `RadialExpansion` is constrained by a `SizedBox` whose dimensions
-// are small, the `child` will be circularly clipped. If its dimensions are
-// large, the `child` will appear as a square. If its dimensions are in between,
-// the clipping results in a combination of square and circle.
-class RadialExpansion extends StatelessWidget {
-  RadialExpansion({
-    super.key,
-    required this.minRadius,
-    required this.maxRadius,
-    this.child,
-  }) : clipTween = Tween<double>(
-      begin: 2 * minRadius, end: 2 * (maxRadius / math.sqrt2));
-
-  final double minRadius;
-  final double maxRadius;
-  final Tween<double> clipTween;
-  final Widget? child;
-
-  @override
-  Widget build(BuildContext context) {
-    // The ClipOval matches the RadialExpansion widget's bounds,
-    // which change per the Hero's bounds as the Hero flies to
-    // the new route, while the ClipRect's bounds depend on the constraints of
-    // the LayoutBuilder: the larger the allowed extents, the larger ClipRect
-    // will be.
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        final double t =
-            (constraints.maxWidth / 2 - minRadius) / (maxRadius - minRadius);
-        final clipRectExtent = clipTween.transform(t); // #1
-        return ClipOval(
-          child: Center(
-            child: SizedBox(
-              width: clipRectExtent,
-              height: clipRectExtent,
-              child: ClipRect(
-                child: child,
-              ),
-            ),
-          ),
-        );
-      },
-    );
-  }
+void main() {
+  runApp(
+    const MaterialApp(
+      home: RadialExpansionDemo(),
+    ),
+  );
 }
 
 class RadialExpansionDemo extends StatelessWidget {
@@ -666,11 +605,11 @@ class RadialExpansionDemo extends StatelessWidget {
   static const double kMinRadius = 32.0;
   static const double kMaxRadius = 128.0;
   static const opacityCurve =
-      Interval(0.0, 0.75, curve: Curves.fastOutSlowIn); // #2
+      Interval(0.0, 0.75, curve: Curves.fastOutSlowIn); // #1
 
   // static?
   RectTween _createRectTween(Rect? begin, Rect? end) {
-    return MaterialRectCenterArcTween(begin: begin, end: end); // #3
+    return MaterialRectCenterArcTween(begin: begin, end: end); // #2
   }
 
   // static?
@@ -758,20 +697,80 @@ class RadialExpansionDemo extends StatelessWidget {
   }
 }
 
-void main() {
-  runApp(
-    const MaterialApp(
-      home: RadialExpansionDemo(),
-    ),
-  );
+// RadialExpansion will clip its `child` depending on how it is constrained. For
+// example, if `RadialExpansion` is constrained by a `SizedBox` whose dimensions
+// are small, the `child` will be circularly clipped. If its dimensions are
+// large, the `child` will appear as a square. If its dimensions are in between,
+// the clipping results in a combination of square and circle.
+class RadialExpansion extends StatelessWidget {
+  RadialExpansion({
+    super.key,
+    required this.minRadius,
+    required this.maxRadius,
+    this.child,
+  }) : clipTween = Tween<double>(
+            begin: 2 * minRadius, end: 2 * (maxRadius / math.sqrt2));
+
+  final double minRadius;
+  final double maxRadius;
+  final Tween<double> clipTween;
+  final Widget? child;
+
+  @override
+  Widget build(BuildContext context) {
+    // The ClipOval matches the RadialExpansion widget's bounds,
+    // which change per the Hero's bounds as the Hero flies to
+    // the new route, while the ClipRect's bounds depend on the constraints of
+    // the LayoutBuilder: the larger the allowed extents, the larger ClipRect
+    // will be.
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final double t =
+            (constraints.maxWidth / 2 - minRadius) / (maxRadius - minRadius);
+        final clipRectExtent = clipTween.transform(t); // #3
+        return ClipOval(
+          child: Center(
+            child: SizedBox(
+              width: clipRectExtent,
+              height: clipRectExtent,
+              child: ClipRect(
+                child: child,
+              ),
+            ),
+          ),
+        );
+      },
+    );
+  }
+}
+
+class InkText extends StatelessWidget {
+  const InkText({super.key, required this.label, this.onTap});
+
+  final String label;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      // Slightly opaque color appears where the image has transparency.
+      // Makes it possible to see the radial transformation's boundary.
+      color: Theme.of(context).primaryColor.withOpacity(0.25),
+      child: InkWell(
+        onTap: onTap,
+        child: FittedBox(
+          child: Text(label),
+        ),
+      ),
+    );
+  }
 }
 ```
 
 ### Notes
 
-1. `t` indicates what percentage of the animation has already run. `0.5` would mean that half of the animation is already over and therefore `clipRectExtent` must be the average of `clipTween.begin` and `clipTween.end` (linear interpolation with `transform`). How much percent of the animation must have already passed can be seen by how much percent of the total distance between `maxRadius` and `minRadius` has already passed through `constraints`.
+1. A curve that has already reached its final value after 75 percent of the animation.
+2. A `RectTween` for `Hero`: The constraint boundaries are now scaled quadratically.
+3. `t` indicates what percentage of the animation has already run. `0.5` would mean that half of the animation is already over and therefore `clipRectExtent` must be the average of `clipTween.begin` and `clipTween.end` (linear interpolation with `transform`). How much percent of the animation must have already passed can be seen by how much percent of the total distance between `maxRadius` and `minRadius` has already passed through `constraints`.
 
     <a><img src="images/radial-hero-animation.svg" width=600></a>
-
-2. A curve that has already reached its final value after 75 percent of the animation.
-3. A `RectTween` for `Hero`: The constraint boundaries are now scaled quadratically.
