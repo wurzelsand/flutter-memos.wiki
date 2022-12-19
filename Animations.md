@@ -774,3 +774,7 @@ class InkText extends StatelessWidget {
 3. `t` indicates what percentage of the animation has already run. `0.5` would mean that half of the animation is already over and therefore `clipRectExtent` must be the average of `clipTween.begin` and `clipTween.end` (linear interpolation with `transform`). How much percent of the animation must have already passed can be seen by how much percent of the total distance between `maxRadius` and `minRadius` has already passed through `constraints`.
 
     <a><img src="images/radial-hero-animation.svg" width=600></a>
+
+    To test `RadialExpansion` seperately: [radial_expansion_test.dart](/wurzelsand/flutter-memos/blob/main/radial_expansion_test.dart)
+
+    <a><img src="images/radial-expansion-test.gif" width=50%></a>
