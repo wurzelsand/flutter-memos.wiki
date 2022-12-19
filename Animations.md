@@ -777,4 +777,4 @@ class InkText extends StatelessWidget {
 
     To test `RadialExpansion` seperately: [radial_expansion_test.dart](/wurzelsand/flutter-memos/blob/main/radial_expansion_test.dart)
 
-    <a><img src="images/radial-expansion-test.gif" width=50%></a>
+    <a><img src="images/radial-expansion-test.gif" width=311></a>
