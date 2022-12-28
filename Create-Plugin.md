@@ -1,0 +1,140 @@
+# Create Plugin
+
+1. Create Android and iOS plugin named **fullscreen** of fantasy company [floatingcircle.com](floatingcircle.com):
+   
+    ```
+    flutter create --template=plugin --org com.floatingcircle --platforms=android,ios fullscreen
+    ```
+
+    Running on Android device:
+
+    <a><img src="images/flutter-default-plugin.png" width=50%></a>
+
+    *./example/lib/main.dart*:
+
+    ```dart
+    import 'package:flutter/material.dart';
+    import 'dart:async';    
+
+    import 'package:flutter/services.dart';
+    import 'package:fullscreen/fullscreen.dart';    
+
+    void main() {
+      runApp(const MyApp());
+    }    
+
+    class MyApp extends StatefulWidget {
+      const MyApp({super.key});    
+
+      @override
+      State<MyApp> createState() => _MyAppState();
+    }    
+
+    class _MyAppState extends State<MyApp> {
+      String _platformVersion = 'Unknown';
+      final _fullscreenPlugin = Fullscreen();    
+
+      @override
+      void initState() {
+        super.initState();
+        initPlatformState();
+      }    
+
+      // Platform messages are asynchronous, so we initialize in an async method.
+      Future<void> initPlatformState() async {
+        String platformVersion;
+        // Platform messages may fail, so we use a try/catch PlatformException.
+        // We also handle the message potentially returning null.
+        try {
+          platformVersion =
+              await _fullscreenPlugin.getPlatformVersion() ?? 'Unknown platform version';
+        } on PlatformException {
+          platformVersion = 'Failed to get platform version.';
+        }    
+
+        // If the widget was removed from the tree while the asynchronous platform
+        // message was in flight, we want to discard the reply rather than calling
+        // setState to update our non-existent appearance.
+        if (!mounted) return;    
+
+        setState(() {
+          _platformVersion = platformVersion;
+        });
+      }    
+
+      @override
+      Widget build(BuildContext context) {
+        return MaterialApp(
+          home: Scaffold(
+            appBar: AppBar(
+              title: const Text('Plugin example app'),
+            ),
+            body: Center(
+              child: Text('Running on: $_platformVersion\n'),
+            ),
+          ),
+        );
+      }
+    }
+    ```
+
+    *./android/src/main/kotlin/com/floatingcircle/fullscreen/FullscreenPlugin.kt*:
+
+    ```kotlin
+    package com.floatingcircle.fullscreen
+    
+    import androidx.annotation.NonNull
+    
+    import io.flutter.embedding.engine.plugins.FlutterPlugin
+    import io.flutter.plugin.common.MethodCall
+    import io.flutter.plugin.common.MethodChannel
+    import io.flutter.plugin.common.MethodChannel.MethodCallHandler
+    import io.flutter.plugin.common.MethodChannel.Result
+    
+    /** FullscreenPlugin */
+    class FullscreenPlugin: FlutterPlugin, MethodCallHandler {
+      /// The MethodChannel that will the communication between Flutter and native Android
+      ///
+      /// This local reference serves to register the plugin with the Flutter Engine and unregister it
+      /// when the Flutter Engine is detached from the Activity
+      private lateinit var channel : MethodChannel
+    
+      override fun onAttachedToEngine(@NonNull flutterPluginBinding: FlutterPlugin.FlutterPluginBinding) {
+        channel = MethodChannel(flutterPluginBinding.binaryMessenger, "fullscreen")
+        channel.setMethodCallHandler(this)
+      }
+    
+      override fun onMethodCall(@NonNull call: MethodCall, @NonNull result: Result) {
+        if (call.method == "getPlatformVersion") {
+          result.success("Android ${android.os.Build.VERSION.RELEASE}")
+        } else {
+          result.notImplemented()
+        }
+      }
+    
+      override fun onDetachedFromEngine(@NonNull binding: FlutterPlugin.FlutterPluginBinding) {
+        channel.setMethodCallHandler(null)
+      }
+    }
+    ```
+
+    *./ios/Classes/SwiftFullscreenPlugin.swift*:
+
+    ```swift
+    import Flutter
+    import UIKit
+    
+    public class SwiftFullscreenPlugin: NSObject, FlutterPlugin {
+      public static func register(with registrar: FlutterPluginRegistrar) {
+        let channel = FlutterMethodChannel(name: "fullscreen", binaryMessenger: registrar.messenger())
+        let instance = SwiftFullscreenPlugin()
+        registrar.addMethodCallDelegate(instance, channel: channel)
+      }
+    
+      public func handle(_ call: FlutterMethodCall, result: @escaping FlutterResult) {
+        result("iOS " + UIDevice.current.systemVersion)
+      }
+    }
+    ```
+
+    
