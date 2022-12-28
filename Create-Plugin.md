@@ -90,6 +90,28 @@
     }
     ```
 
+    *./lib/fullscreen_method_channel.dart*:
+
+    ```dart
+    import 'package:flutter/foundation.dart';
+    import 'package:flutter/services.dart';
+    
+    import 'fullscreen_platform_interface.dart';
+    
+    /// An implementation of [FullscreenPlatform] that uses method channels.
+    class MethodChannelFullscreen extends FullscreenPlatform {
+      /// The method channel used to interact with the native platform.
+      @visibleForTesting
+      final methodChannel = const MethodChannel('fullscreen');
+    
+      @override
+      Future<String?> getPlatformVersion() async {
+        final version = await methodChannel.invokeMethod<String>('getPlatformVersion');
+        return version;
+      }
+    }
+    ```
+    
     *./lib/fullscreen_platform_interface.dart*:
     
     ```dart
@@ -120,28 +142,6 @@
     
       Future<String?> getPlatformVersion() {
         throw UnimplementedError('platformVersion() has not been implemented.');
-      }
-    }
-    ```
-
-    *./lib/fullscreen_method_channel.dart*:
-
-    ```dart
-    import 'package:flutter/foundation.dart';
-    import 'package:flutter/services.dart';
-    
-    import 'fullscreen_platform_interface.dart';
-    
-    /// An implementation of [FullscreenPlatform] that uses method channels.
-    class MethodChannelFullscreen extends FullscreenPlatform {
-      /// The method channel used to interact with the native platform.
-      @visibleForTesting
-      final methodChannel = const MethodChannel('fullscreen');
-    
-      @override
-      Future<String?> getPlatformVersion() async {
-        final version = await methodChannel.invokeMethod<String>('getPlatformVersion');
-        return version;
       }
     }
     ```
