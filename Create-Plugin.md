@@ -78,6 +78,74 @@
     }
     ```
 
+        *./lib/fullscreen.dart*:
+
+    ```dart
+    import 'fullscreen_platform_interface.dart';
+    
+    class Fullscreen {
+      Future<String?> getPlatformVersion() {
+        return FullscreenPlatform.instance.getPlatformVersion();
+      }
+    }
+    ```
+
+    *./lib/fullscreen_platform_interface.dart*:
+    
+    ```dart
+    import 'package:plugin_platform_interface/plugin_platform_interface.dart';
+    
+    import 'fullscreen_method_channel.dart';
+    
+    abstract class FullscreenPlatform extends PlatformInterface {
+      /// Constructs a FullscreenPlatform.
+      FullscreenPlatform() : super(token: _token);
+    
+      static final Object _token = Object();
+    
+      static FullscreenPlatform _instance = MethodChannelFullscreen();
+    
+      /// The default instance of [FullscreenPlatform] to use.
+      ///
+      /// Defaults to [MethodChannelFullscreen].
+      static FullscreenPlatform get instance => _instance;
+    
+      /// Platform-specific implementations should set this with their own
+      /// platform-specific class that extends [FullscreenPlatform] when
+      /// they register themselves.
+      static set instance(FullscreenPlatform instance) {
+        PlatformInterface.verifyToken(instance, _token);
+        _instance = instance;
+      }
+    
+      Future<String?> getPlatformVersion() {
+        throw UnimplementedError('platformVersion() has not been implemented.');
+      }
+    }
+    ```
+
+    *./lib/fullscreen_method_channel.dart*:
+
+    ```dart
+    import 'package:flutter/foundation.dart';
+    import 'package:flutter/services.dart';
+    
+    import 'fullscreen_platform_interface.dart';
+    
+    /// An implementation of [FullscreenPlatform] that uses method channels.
+    class MethodChannelFullscreen extends FullscreenPlatform {
+      /// The method channel used to interact with the native platform.
+      @visibleForTesting
+      final methodChannel = const MethodChannel('fullscreen');
+    
+      @override
+      Future<String?> getPlatformVersion() async {
+        final version = await methodChannel.invokeMethod<String>('getPlatformVersion');
+        return version;
+      }
+    }
+    ```
+
     *./android/src/main/kotlin/com/floatingcircle/fullscreen/FullscreenPlugin.kt*:
 
     ```kotlin
@@ -136,5 +204,3 @@
       }
     }
     ```
-
-    
