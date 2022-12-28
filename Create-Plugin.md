@@ -78,7 +78,7 @@
     }
     ```
 
-        *./lib/fullscreen.dart*:
+    *./lib/fullscreen.dart*:
 
     ```dart
     import 'fullscreen_platform_interface.dart';
