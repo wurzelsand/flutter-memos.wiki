@@ -238,7 +238,7 @@ There is (was?) a [bug](https://github.com/flutter/flutter/issues/107839) in Sys
       @override
       void initState() {
         super.initState();
-        SystemChrome.setSystemUIChangeCallback((systemOverlaysAreVisible)  async      =>
+        SystemChrome.setSystemUIChangeCallback((systemOverlaysAreVisible)  async =>
             setState(() => _isFullScreen = systemOverlaysAreVisible));
       }
     
@@ -248,7 +248,7 @@ There is (was?) a [bug](https://github.com/flutter/flutter/issues/107839) in Sys
           home: Scaffold(
             floatingActionButton: FloatingActionButton(
               onPressed: toggleFullScreen,
-              child: Icon(_isFullScreen ? Icons.fullscreen_exit :Icons.       fullscreen),
+              child: Icon(_isFullScreen ? Icons.fullscreen_exit :Icons.fullscreen),
             ),
             appBar: AppBar(
               title: const Text('Fullscreen plugin'),
@@ -355,7 +355,7 @@ There is (was?) a [bug](https://github.com/flutter/flutter/issues/107839) in Sys
             await SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersive);
             break;
           case FullScreenMode.immersiveSticky:
-            await SystemChrome.setEnabledSystemUIMode(SystemUiMode.    immersiveSticky);
+            await SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
             break;
           case FullScreenMode.leanBack:
             await SystemChrome.setEnabledSystemUIMode(SystemUiMode.leanBack);
