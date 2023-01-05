@@ -1,6 +1,6 @@
 # Create Plugin
 
-There is (was?) a bug in SystemChrome.setEnabledSystemUIMode for Android versions before SDK level 30 where the navigation bar flickers when switching between normal and full screen. So I wrote a plugin for exactly these versions.
+There is (was?) a [bug](https://github.com/flutter/flutter/issues/107839) in SystemChrome.setEnabledSystemUIMode for Android versions before SDK level 30 where the navigation bar flickers when switching between normal and full screen. So I wrote a plugin for exactly these versions.
 
 1. Create Android and iOS plugin named **fullscreen** of fantasy company [floatingcircle.com](floatingcircle.com):
    
