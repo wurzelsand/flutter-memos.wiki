@@ -10,7 +10,7 @@ There is (was?) a [bug](https://github.com/flutter/flutter/issues/107839) in Sys
 
     Running on Android device:
 
-    <a><img src="images/flutter-default-plugin.png" width=50%></a>
+    <a><img src="images/flutter-default-plugin.png" width=25%></a>
 
     *./example/lib/main.dart*:
 
@@ -211,7 +211,7 @@ There is (was?) a [bug](https://github.com/flutter/flutter/issues/107839) in Sys
 
 3. We need the fullscreen plugin only for Android versions before API level 30 (Android.R).
 
-    <a><img src="images/fullscreen-plugin.gif" width=50%></a>
+    <a><img src="images/fullscreen-plugin.gif" width=25%></a>
 
     *./example/lib/main.dart*:
 
