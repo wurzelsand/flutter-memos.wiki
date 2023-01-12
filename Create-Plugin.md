@@ -10,7 +10,7 @@ There is (was?) a [bug](https://github.com/flutter/flutter/issues/107839) in Sys
 
     Running on Android device:
 
-    <a><img src="images/flutter-default-plugin.png" width=25%></a>
+    <a><img src="images/flutter-default-plugin.png" width=33%></a>
 
     *./example/lib/main.dart*:
 
@@ -220,7 +220,6 @@ There is (was?) a [bug](https://github.com/flutter/flutter/issues/107839) in Sys
     import 'package:flutter/services.dart';
     
     import 'package:fullscreen/fullscreen.dart';
-    import 'package:fullscreen/fullscreen_platform_interface.dart';
     
     void main() {
       runApp(const MyApp());
@@ -279,7 +278,9 @@ There is (was?) a [bug](https://github.com/flutter/flutter/issues/107839) in Sys
     *./lib/fullscreen.dart*:
     ```dart
     import 'fullscreen_platform_interface.dart';
-    
+
+    enum FullScreenMode { immersive, immersiveSticky, leanBack }
+
     class Fullscreen {
       Future<void> enterFullScreen(FullScreenMode mode) {
         return FullscreenPlatform.instance.enterFullScreen(mode);
@@ -298,6 +299,7 @@ There is (was?) a [bug](https://github.com/flutter/flutter/issues/107839) in Sys
     import 'package:flutter/foundation.dart';
     import 'package:flutter/services.dart';
     
+    import 'fullscreen.dart';
     import 'fullscreen_platform_interface.dart';
     
     /// An implementation of [FullscreenPlatform] that uses method channels.
@@ -372,10 +374,9 @@ There is (was?) a [bug](https://github.com/flutter/flutter/issues/107839) in Sys
     ```dart
     import 'package:plugin_platform_interface/plugin_platform_interface.dart';
     
+    import 'fullscreen.dart';
     import 'fullscreen_method_channel.dart';
-    
-    enum FullScreenMode { immersive, immersiveSticky, leanBack }
-    
+        
     abstract class FullscreenPlatform extends PlatformInterface {
       /// Constructs a FullscreenPlatform.
       FullscreenPlatform() : super(token: _token);
@@ -544,3 +545,32 @@ There is (was?) a [bug](https://github.com/flutter/flutter/issues/107839) in Sys
     *fullscreen/ios/Classes/SwiftFullscreenPlugin.swift*:
 
     not needed
+
+4. Create new Flutter project (*flutterproject*):
+
+    ```
+    └── Projects
+        ├── fullscreen
+        └── flutterproject
+    ```
+
+    *pubspec.yaml*:
+
+    ```yaml
+    ...
+    dependencies:
+      flutter:
+        sdk: flutter
+
+      fullscreen:
+        path: ../fullscreen
+    ...
+    ```
+
+    *./lib/main.dart*:
+
+    ```dart
+    import 'package:fullscreen/fullscreen.dart';
+    ...
+    ```
+
