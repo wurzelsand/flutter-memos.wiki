@@ -12,28 +12,44 @@ Ich baue das [Flutter-Tutorial](https://docs.flutter.dev/codelabs/implicit-anima
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-enum Opacity {
-  opaque(opacity: 1.0),
-  transparent(opacity: 0.0);
-
-  const Opacity({required this.opacity});
-
-  final double opacity;
+void main() {
+  runApp(
+    const MyApp(),
+  );
 }
 
-class FadeCubit extends Cubit<Opacity> {
-  FadeCubit(Opacity opacity) : super(opacity);
+class MyApp extends StatelessWidget {
+  const MyApp({Key? key}) : super(key: key);
 
-  void fadeIn() => emit(Opacity.opaque);
-
-  void fadeOut() => emit(Opacity.transparent);
+  @override
+  Widget build(BuildContext context) {
+    return const MaterialApp(
+      home: Scaffold(
+        body: Center(
+          child: MyPage(),
+        ),
+      ),
+    );
+  }
 }
 
-const owlUrl =
-    'https://raw.githubusercontent.com/flutter/website/master/src/images/owl.jpg';
+class MyPage extends StatelessWidget {
+  const MyPage({Key? key}) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocProvider(
+      create: (_) => FadeCubit(Opacity.transparent),
+      child: const FadeInDemo(),
+    );
+  }
+}
 
 class FadeInDemo extends StatelessWidget {
   const FadeInDemo({Key? key}) : super(key: key);
+
+  static const owlUrl =
+      'https://raw.githubusercontent.com/flutter/website/master/src/images/owl.jpg';
 
   @override
   Widget build(BuildContext context) {
@@ -43,19 +59,19 @@ class FadeInDemo extends StatelessWidget {
           Image.network(owlUrl),
           if (state == Opacity.transparent)
             TextButton(
+              onPressed: context.read<FadeCubit>().fadeIn,
               child: const Text(
                 'Show Details',
                 style: TextStyle(color: Colors.blueAccent),
               ),
-              onPressed: () => context.read<FadeCubit>().fadeIn(),
             )
           else
             TextButton(
+              onPressed: context.read<FadeCubit>().fadeOut,
               child: const Text(
                 'Hide Details',
                 style: TextStyle(color: Colors.blueAccent),
               ),
-              onPressed: () => context.read<FadeCubit>().fadeOut(),
             ),
           AnimatedOpacity(
             duration: const Duration(seconds: 2),
@@ -74,37 +90,21 @@ class FadeInDemo extends StatelessWidget {
   }
 }
 
-class MyPage extends StatelessWidget {
-  const MyPage({Key? key}) : super(key: key);
+enum Opacity {
+  opaque(opacity: 1.0),
+  transparent(opacity: 0.0);
 
-  @override
-  Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (_) => FadeCubit(Opacity.transparent),
-      child: const FadeInDemo(),
-    );
-  }
+  const Opacity({required this.opacity});
+
+  final double opacity;
 }
 
-class MyApp extends StatelessWidget {
-  const MyApp({Key? key}) : super(key: key);
+class FadeCubit extends Cubit<Opacity> {
+  FadeCubit(Opacity opacity) : super(opacity);
 
-  @override
-  Widget build(BuildContext context) {
-    return const MaterialApp(
-      home: Scaffold(
-        body: Center(
-          child: MyPage(),
-        ),
-      ),
-    );
-  }
-}
+  void fadeIn() => emit(Opacity.opaque);
 
-void main() {
-  runApp(
-    const MyApp(),
-  );
+  void fadeOut() => emit(Opacity.transparent);
 }
 ```
 
