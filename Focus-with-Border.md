@@ -2,7 +2,7 @@
 
 <a><img src="images/focus-border.png" width=500></a>
 
-Es soll eine Desktop-App sein. Mit Tab-Tasten kann der Focus eingestellt werden. Mit Return oder Space wird das *Widget* aktiviert.
+A desktop app is to be created. The tab keys are used to switch the focus between the three containers. With return or space the container can be activated, i.e. its number appears below as text.
 
 ## Ausführung
 
@@ -133,4 +133,51 @@ Positioned _justBorders({Color color = Colors.black}) {
 
 ### Anmerkungen
 
-`FocusableActionDetector` registriert nur den Focus und das Aktivieren durch die Tastatur. Mit Mausklick oder *Touch* können die *Widgets* nicht aktiviert werden.
+* `FocusableActionDetector` only registers focus and activation by keyboard. With mouse clicks or touches the *widgets* cannot be activated this way. But you can add this functionality with a `GestureDetector` and `FocusNode`:
+
+  ```dart
+  class _FocusBorderState extends State<FocusBorder> {
+    bool _hasFocus = false;
+  
+    late FocusNode focusNode;
+  
+    @override
+    void initState() {
+      super.initState();
+      focusNode = FocusNode();
+    }
+  
+    @override
+    void dispose() {
+      focusNode.dispose();
+      super.dispose();
+    }
+  
+    @override
+    Widget build(BuildContext context) {
+      return FocusableActionDetector(
+        focusNode: focusNode,
+        onFocusChange: (hasFocus) => setState(() => _hasFocus = hasFocus),
+        actions: <Type, Action<Intent>>{
+          ActivateIntent: CallbackAction<ActivateIntent>(
+            onInvoke: (intent) => widget.onActivated(),
+          ),
+        },
+        child: Builder(
+          builder: (context) { // context of FocusableActionDetector
+            return GestureDetector(
+              onTap: () {
+                Actions.invoke(context, const ActivateIntent());
+                focusNode.requestFocus();
+              },
+              child: Stack(
+                clipBehavior: Clip.none,
+                children: [widget.child, if (_hasFocus) _justBorders()],
+              ),
+            );
+          },
+        ),
+      );
+    }
+  }
+  ```
