@@ -37,13 +37,15 @@ class ExampleWidget extends StatelessWidget {
     return Center(
         child: ElevatedButton(
             onPressed: () {
-              showSimpleDialog(context);
+              showSimpleDialog(context).then(
+                (value) => print('Dialog closed with $value'),
+              );
             },
             child: const Text('Open')));
   }
 
-  void showSimpleDialog(BuildContext context) {
-    showDialog(
+  Future<bool> showSimpleDialog(BuildContext context) {
+    final Future<dynamic> future = showDialog(
       context: context,
       builder: (ctx) => SimpleDialog(
         contentPadding: const EdgeInsets.all(12),
@@ -54,6 +56,7 @@ class ExampleWidget extends StatelessWidget {
         ],
       ),
     );
+    return Future(() => future.then((value) => value as bool));
   }
 
   final buttonDirection =
@@ -67,11 +70,13 @@ class ExampleWidget extends StatelessWidget {
           textDirection: buttonDirection,
           children: [
             TextButton(
-                onPressed: () => {Navigator.pop(context, false)},
-                child: const Text('Cancel')),
+              onPressed: () => Navigator.pop(context, false),
+              child: const Text('Cancel'),
+            ),
             TextButton(
-                onPressed: () => {Navigator.pop(context, true)},
-                child: const Text('Ok'))
+              onPressed: () => Navigator.pop(context, true),
+              child: const Text('Ok'),
+            ),
           ],
         ),
       ],
