@@ -37,9 +37,8 @@ class ExampleWidget extends StatelessWidget {
     return Center(
         child: ElevatedButton(
             onPressed: () {
-              showSimpleDialog(context).then(
-                (value) => print('Dialog closed with $value'),
-              );
+              showSimpleDialog(context)
+                  .then((value) => print('Dialog closed with $value'));
             },
             child: const Text('Open')));
   }
