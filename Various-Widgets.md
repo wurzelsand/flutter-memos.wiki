@@ -234,7 +234,7 @@ class MyWidget extends StatelessWidget {
 
 [flutter.dev/BottomNavigationBar](https://api.flutter.dev/flutter/material/BottomNavigationBar-class.html)
 
-<a><img src="images/bottom-navigation-bar.gif" width=50%></a>
+<a><img src="images/bottom-navigation-bar.gif" width=352></a>
 
 ```dart
 import 'package:flutter/material.dart';
@@ -314,6 +314,102 @@ class _MyStatefulWidgetState extends State<MyStatefulWidget> {
         currentIndex: _selectedIndex,
         selectedItemColor: Colors.amber[800],
         onTap: _onItemTapped,
+      ),
+    );
+  }
+}
+```
+
+## NavigationRail
+
+[flutter.dev/NavigationRail](https://api.flutter.dev/flutter/material/NavigationRail-class.html)
+
+<a><img src="images/navigation-rail.gif" width=444></a>
+
+```dart
+import 'package:flutter/material.dart';
+
+void main() => runApp(const MyApp());
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  static const String _title = 'Flutter Code Sample';
+
+  @override
+  Widget build(BuildContext context) {
+    return const MaterialApp(
+      title: _title,
+      home: MyStatefulWidget(),
+    );
+  }
+}
+
+class MyStatefulWidget extends StatefulWidget {
+  const MyStatefulWidget({super.key});
+
+  @override
+  State<MyStatefulWidget> createState() => _MyStatefulWidgetState();
+}
+
+class _MyStatefulWidgetState extends State<MyStatefulWidget> {
+  int _selectedIndex = 0;
+  static const TextStyle optionStyle =
+      TextStyle(fontSize: 30, fontWeight: FontWeight.bold);
+  static const List<Widget> _widgetOptions = <Widget>[
+    Text(
+      'Index 0: Home',
+      style: optionStyle,
+    ),
+    Text(
+      'Index 1: Business',
+      style: optionStyle,
+    ),
+    Text(
+      'Index 2: School',
+      style: optionStyle,
+    ),
+  ];
+
+  void _onItemTapped(int index) {
+    setState(() {
+      _selectedIndex = index;
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('NavigationRail Sample'),
+      ),
+      body: Row(
+        children: [
+          NavigationRail(
+            destinations: const <NavigationRailDestination>[
+              NavigationRailDestination(
+                icon: Icon(Icons.home),
+                label: Text('Home'),
+              ),
+              NavigationRailDestination(
+                icon: Icon(Icons.business),
+                label: Text('Business'),
+              ),
+              NavigationRailDestination(
+                icon: Icon(Icons.school),
+                label: Text('School'),
+              ),
+            ],
+            selectedIndex: _selectedIndex,
+            labelType: NavigationRailLabelType.all,
+            onDestinationSelected: _onItemTapped,
+          ),
+          Expanded(
+            child: Center(
+              child: _widgetOptions.elementAt(_selectedIndex),
+            ),
+          ),
+        ],
       ),
     );
   }
