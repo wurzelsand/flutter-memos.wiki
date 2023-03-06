@@ -415,3 +415,96 @@ class _MyStatefulWidgetState extends State<MyStatefulWidget> {
   }
 }
 ```
+
+## Drawer
+
+[flutter.dev/drawer](https://api.flutter.dev/flutter/material/Scaffold/drawer.html)
+
+<a><img src="images/navigation-drawer.gif" width=501></a>
+
+```dart
+import 'package:flutter/material.dart';
+
+void main() => runApp(const MyApp());
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  static const String _title = 'Flutter Code Sample';
+
+  @override
+  Widget build(BuildContext context) {
+    return const MaterialApp(
+      title: _title,
+      home: MyStatefulWidget(),
+    );
+  }
+}
+
+class MyStatefulWidget extends StatefulWidget {
+  const MyStatefulWidget({super.key});
+
+  @override
+  State<MyStatefulWidget> createState() => _MyStatefulWidgetState();
+}
+
+class _MyStatefulWidgetState extends State<MyStatefulWidget> {
+  int _selectedIndex = 0;
+  static const TextStyle optionStyle =
+      TextStyle(fontSize: 30, fontWeight: FontWeight.bold);
+  static const List<Widget> _widgetOptions = <Widget>[
+    Text(
+      'Index 0: Home',
+      style: optionStyle,
+    ),
+    Text(
+      'Index 1: Business',
+      style: optionStyle,
+    ),
+    Text(
+      'Index 2: School',
+      style: optionStyle,
+    ),
+  ];
+
+  void _onItemTapped(int index, BuildContext context) {
+    setState(() {
+      _selectedIndex = index;
+    });
+    Navigator.pop(context);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Drawer Sample'),
+      ),
+      body: Center(
+        child: _widgetOptions.elementAt(_selectedIndex),
+      ),
+      drawer: Drawer(
+        child: ListView(
+          children: [
+            ListTile(
+              title: const Text('Home'),
+              leading: const Icon(Icons.home),
+              onTap: () => _onItemTapped(0, context),
+            ),
+            ListTile(
+              title: const Text('Business'),
+              leading: const Icon(Icons.business),
+              onTap: () => _onItemTapped(1, context),
+            ),
+            ListTile(
+              title: const Text('School'),
+              leading: const Icon(Icons.school),
+              onTap: () => _onItemTapped(2, context),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+```
