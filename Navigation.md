@@ -66,7 +66,7 @@ class MyDetailScreen extends StatelessWidget {
 
 [flutter.dev/cookbook/returning-data](https://docs.flutter.dev/cookbook/navigation/returning-data)
 
-<a><img src="images/returning-data.gif" width=505></a>
+<a><img src="images/returning-data.gif" width=305></a>
 
 ```dart
 import 'package:flutter/material.dart';
