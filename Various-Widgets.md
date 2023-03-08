@@ -320,6 +320,76 @@ class _MyStatefulWidgetState extends State<MyStatefulWidget> {
 }
 ```
 
+## TabBar
+
+[flutter.dev/cookbook/tabs](https://docs.flutter.dev/cookbook/design/tabs)
+
+<a><img src="images/tab-bar.gif" width = 305></a>
+
+```dart
+import 'package:flutter/material.dart';
+
+void main() => runApp(const MyApp());
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  static const String _title = 'Flutter Code Sample';
+
+  @override
+  Widget build(BuildContext context) {
+    return const MaterialApp(
+      title: _title,
+      home: MyStatelesslWidget(),
+    );
+  }
+}
+
+class MyStatelesslWidget extends StatelessWidget {
+  const MyStatelesslWidget({super.key});
+
+  static const TextStyle optionStyle =
+      TextStyle(fontSize: 30, fontWeight: FontWeight.bold);
+  static const List<Widget> _widgetOptions = <Widget>[
+    Text(
+      'Index 0: Home',
+      style: optionStyle,
+    ),
+    Text(
+      'Index 1: Business',
+      style: optionStyle,
+    ),
+    Text(
+      'Index 2: School',
+      style: optionStyle,
+    ),
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    return DefaultTabController(
+      length: 3,
+      child: Scaffold(
+        appBar: AppBar(
+          title: const Text('TabBar Sample'),
+          bottom: const TabBar(tabs: [
+            Tab(icon: Icon(Icons.home), text: 'Home'),
+            Tab(icon: Icon(Icons.business), text: 'Business'),
+            Tab(icon: Icon(Icons.school), text: 'School'),
+          ]),
+        ),
+        body: TabBarView(children: [
+          for (int i = 0; i < 3; i++)
+            Center(
+              child: _widgetOptions[i],
+            )
+        ]),
+      ),
+    );
+  }
+}
+```
+
 ## NavigationRail
 
 [flutter.dev/NavigationRail](https://api.flutter.dev/flutter/material/NavigationRail-class.html)
