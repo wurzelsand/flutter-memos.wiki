@@ -578,3 +578,174 @@ class _MyStatefulWidgetState extends State<MyStatefulWidget> {
   }
 }
 ```
+
+## Form Validation
+
+[flutter.dev/cookbook/validation](https://docs.flutter.dev/cookbook/forms/validation)
+
+<a><img src="images/form-validation.gif" width=286></a>
+
+```dart
+import 'package:flutter/material.dart';
+
+void main() => runApp(const MyApp());
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    const appTitle = 'Form Validation Demo';
+
+    return MaterialApp(
+      title: appTitle,
+      home: Scaffold(
+        appBar: AppBar(
+          title: const Text(appTitle),
+        ),
+        body: const MyCustomForm(),
+      ),
+    );
+  }
+}
+
+// Create a Form widget.
+class MyCustomForm extends StatefulWidget {
+  const MyCustomForm({super.key});
+
+  @override
+  MyCustomFormState createState() {
+    return MyCustomFormState();
+  }
+}
+
+// Create a corresponding State class.
+// This class holds data related to the form.
+class MyCustomFormState extends State<MyCustomForm> {
+  // Create a global key that uniquely identifies the Form widget
+  // and allows validation of the form.
+  //
+  // Note: This is a GlobalKey<FormState>,
+  // not a GlobalKey<MyCustomFormState>.
+  final _formKey = GlobalKey<FormState>();
+
+  @override
+  Widget build(BuildContext context) {
+    // Build a Form widget using the _formKey created above.
+    return Padding(
+      padding: const EdgeInsets.all(16.0),
+      child: Form(
+        key: _formKey,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            SizedBox(
+              height: 100,
+              child: TextFormField(
+                decoration: const InputDecoration(
+                  border: OutlineInputBorder(),
+                  icon: Icon(Icons.text_fields),
+                ),
+                // The validator receives the text that the user has entered.
+                validator: validateNotEmpty,
+              ),
+            ),
+            SizedBox(
+              height: 100,
+              child: TextFormField(
+                decoration: const InputDecoration(
+                  border: OutlineInputBorder(),
+                  icon: Icon(Icons.numbers),
+                ),
+                validator: validateNotEmpty
+                    .then(validateIsNumber)
+                    .then(validateIsInteger),
+              ),
+            ),
+            ElevatedButton(
+              onPressed: () {
+                // Validate returns true if the form is valid, or false otherwise.
+                if (_formKey.currentState!.validate()) {
+                  // If the form is valid, display a snackbar. In the real world,
+                  // you'd often call a server or save the information in a database.
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(content: Text('Processing Data')),
+                  );
+                }
+              },
+              child: const Text('Submit'),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  String? validateNotEmpty(String? value) {
+    if (value == null || value.isEmpty) {
+      return 'Please enter some text';
+    }
+    return null;
+  }
+
+  String? validateIsNumber(String? value) {
+    if (value == null) {
+      return '';
+    }
+    if (double.tryParse(value) == null) {
+      return 'Please enter a number';
+    }
+    return null;
+  }
+
+  String? validateIsInteger(String? value) {
+    if (value == null) {
+      return '';
+    }
+    if (int.tryParse(value) == null) {
+      return 'Please enter a valid integer number';
+    }
+    return null;
+  }
+}
+
+typedef ValidatorFunction = String? Function(String?);
+
+extension Concatenation on ValidatorFunction {
+  ValidatorFunction then(ValidatorFunction validator) {
+    return (value) {
+      final messageText = this(value);
+      if (messageText == null) {
+        return validator(value);
+      }
+      return messageText;
+    };
+  }
+}
+```
+
+* I wanted to chain the validators:
+
+    ```dart
+    validator: validateNotEmpty
+        .then(validateIsNumber)
+        .then(validateIsInteger),
+    ```
+    
+    therefore:
+    
+    ```dart
+    typedef ValidatorFunction = String? Function(String?);
+    
+    extension Concatenation on ValidatorFunction {
+      ValidatorFunction then(ValidatorFunction validator) {
+        return (value) {
+          final messageText = this(value);
+          if (messageText == null) {
+            return validator(value);
+          }
+          return messageText;
+        };
+      }
+    }
+    ```
