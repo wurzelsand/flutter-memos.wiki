@@ -749,3 +749,89 @@ extension Concatenation on ValidatorFunction {
       }
     }
     ```
+
+## Table with TextFields
+
+A scrollable table should consist of 30 rows with 2 columns each. The columns are to be headed with `Name` and `Age`. The `Name` column shall occupy 80 percent of the row width. The rows shall consist of input fields.
+
+<a><img src="images/maximilian-mustermann.gif" width=263></a>
+
+```dart
+import 'package:flutter/material.dart';
+
+void main() => runApp(const MyApp());
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    const appTitle = 'Form Validation Demo';
+
+    return MaterialApp(
+      title: appTitle,
+      home: Scaffold(
+        appBar: AppBar(
+          title: const Text(appTitle),
+        ),
+        body: Padding(
+          padding: const EdgeInsets.all(8.0),
+          child: SingleChildScrollView(
+            child: SizedBox(
+              child: Table(
+                columnWidths: const {
+                  0: FractionColumnWidth(0.8),
+                  1: FractionColumnWidth(0.2)
+                },
+                border: TableBorder.all(),
+                children: [
+                  const TableRow(
+                    decoration: BoxDecoration(color: Colors.lightBlue),
+                    children: [
+                      Padding(
+                        padding: EdgeInsets.all(8.0),
+                        child: Text(
+                          'Name:',
+                          style: TextStyle(fontSize: 16),
+                        ),
+                      ),
+                      Padding(
+                        padding: EdgeInsets.all(8.0),
+                        child: Text(
+                          'Age:',
+                          style: TextStyle(fontSize: 16),
+                        ),
+                      ),
+                    ],
+                  ),
+                  ...List<TableRow>.generate(
+                    30,
+                    (index) {
+                      return const TableRow(
+                        children: [
+                          Padding(
+                            padding: EdgeInsets.all(8.0),
+                            child: TextField(
+                              decoration: null,
+                            ),
+                          ),
+                          Padding(
+                            padding: EdgeInsets.all(8.0),
+                            child: TextField(
+                              decoration: null,
+                            ),
+                          ),
+                        ],
+                      );
+                    },
+                  )
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+```
