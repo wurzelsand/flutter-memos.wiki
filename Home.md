@@ -52,17 +52,22 @@ The macOS deployment target 'MACOSX_DEPLOYMENT_TARGET' is set to ... but the ran
 Add the minimal deployment target to *Podfile*:
 
 ```ruby
+platform :osx, '10.14'
+...
 post_install do |installer|
   installer.pods_project.targets.each do |target|
     flutter_additional_macos_build_settings(target)
     # >>> insert
     target.build_configurations.each do |config|
-      config.build_settings['MACOSX_DEPLOYMENT_TARGET'] = '10.14.6'
+      config.build_settings.delete 'MACOSX_DEPLOYMENT_TARGET'
+      # config.build_settings['MACOSX_DEPLOYMENT_TARGET'] = '10.14'
     end
     # <<<
   end
 end
 ```
+
+* There are `Pods` which could actually be deployed on older MacOS versions, e.g. MacOS 10.9. However, newer Xcode versions cannot compile for older MacOS, e.g. not for MacOS 10.9 but only for MacOS 10.13 and above. So the minimum deployment target must be raised, e.g. from MacOS 10.9 to 10.14. However, the minimum deployment target must not exceed that of `Runner`. For example, if `Runner` requires at least MacOS 10.14, the `Pods` must also not require a higher version.
 
 ## Keychain problems using Firebase on MacOS.
 
