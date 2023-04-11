@@ -41,3 +41,32 @@ wget https://api.flutter.dev/offline/flutter.docset.tar.gz
       url: https://github.com/google/flutter-desktop-embedding.git
       path: plugins/window_size
   ``` 
+
+* Build process failed:
+
+  ```
+  The macOS deployment target 'MACOSX_DEPLOYMENT_TARGET' is set to ... but the range of supported deployment target versions is ...
+  ```
+
+  Add the minimal deployment target to *Podfile*:
+
+  ```ruby
+  post_install do |installer|
+    installer.pods_project.targets.each do |target|
+      flutter_additional_macos_build_settings(target)
+      # >>> insert
+      target.build_configurations.each do |config|
+        config.build_settings['MACOSX_DEPLOYMENT_TARGET'] = '10.14.6'
+      end
+      # <<<
+    end
+  end
+  ```
+
+## Keychain problems using Firebase on MacOS.
+
+Open Xcode. Search for *Signing & Capablilities*.
+
+<a><img src="images/keychain1.png" width=656></a>
+
+<a><img src="images/keychain2.png" width=656></a>
