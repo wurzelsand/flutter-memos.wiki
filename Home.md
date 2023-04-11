@@ -8,60 +8,61 @@ wget https://api.flutter.dev/offline/flutter.docset.tar.gz
 
 [Online Flutter Documentation](https://api.flutter.dev/index.html)
 
-* Desktop app cannot load assets from internet? [Animations](Animations)
+## MacOS app cannot load assets from internet?
+entitlements: [Animations](Animations)
 
-* Desktop app window title, window size?
+## Desktop app window title, window size?
 
-  before `runApp`:
+before `runApp`:
 
-  ```dart
-  import 'package:window_size/window_size.dart';
-  ...
-  
-  if (!kIsWeb && (Platform.isWindows || Platform.isLinux || Platform.isMacOS)) {
-    WidgetsFlutterBinding.ensureInitialized();
-    setWindowTitle('Provider Counter');
-    setWindowMinSize(const Size(windowWidth, windowHeight));
-    setWindowMaxSize(const Size(windowWidth, windowHeight));
-    getCurrentScreen().then((screen) {
-      setWindowFrame(Rect.fromCenter(
-        center: screen!.frame.center,
-        width: windowWidth,
-        height: windowHeight,
-      ));
-    });
-  }
-  ```
+```dart
+import 'package:window_size/window_size.dart';
+...
 
-  *pubspec.yaml* under dependencies:
+if (!kIsWeb && (Platform.isWindows || Platform.isLinux || Platform.isMacOS)) {
+  WidgetsFlutterBinding.ensureInitialized();
+  setWindowTitle('Provider Counter');
+  setWindowMinSize(const Size(windowWidth, windowHeight));
+  setWindowMaxSize(const Size(windowWidth, windowHeight));
+  getCurrentScreen().then((screen) {
+    setWindowFrame(Rect.fromCenter(
+      center: screen!.frame.center,
+      width: windowWidth,
+      height: windowHeight,
+    ));
+  });
+}
+```
 
-  ```yaml
-  window_size:
-  git:
-      url: https://github.com/google/flutter-desktop-embedding.git
-      path: plugins/window_size
-  ``` 
+*pubspec.yaml* under dependencies:
 
-* Build process failed:
+```yaml
+window_size:
+git:
+    url: https://github.com/google/flutter-desktop-embedding.git
+    path: plugins/window_size
+``` 
 
-  ```
-  The macOS deployment target 'MACOSX_DEPLOYMENT_TARGET' is set to ... but the range of supported deployment target versions is ...
-  ```
+## Build process failed
 
-  Add the minimal deployment target to *Podfile*:
+```
+The macOS deployment target 'MACOSX_DEPLOYMENT_TARGET' is set to ... but the range of supported deployment target versions is ...
+```
 
-  ```ruby
-  post_install do |installer|
-    installer.pods_project.targets.each do |target|
-      flutter_additional_macos_build_settings(target)
-      # >>> insert
-      target.build_configurations.each do |config|
-        config.build_settings['MACOSX_DEPLOYMENT_TARGET'] = '10.14.6'
-      end
-      # <<<
+Add the minimal deployment target to *Podfile*:
+
+```ruby
+post_install do |installer|
+  installer.pods_project.targets.each do |target|
+    flutter_additional_macos_build_settings(target)
+    # >>> insert
+    target.build_configurations.each do |config|
+      config.build_settings['MACOSX_DEPLOYMENT_TARGET'] = '10.14.6'
     end
+    # <<<
   end
-  ```
+end
+```
 
 ## Keychain problems using Firebase on MacOS.
 
