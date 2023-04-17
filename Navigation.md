@@ -485,3 +485,129 @@ void main() {
 2. `notifyListeners` ist hier nicht nötig, denn nach `setNewRoutePath` ruft das System eigenständig `build` auf.
 
 3. Hier scheint es zunächst so, als könne man auf `notifyListeners` verzichten: `onPopPage` wird aufgerufen, wenn ich die *Back*-Taste der *App-Bar* drücke und das darunter liegende `Page` erscheint wieder, ohne dass ein erneutes `build` notwendig ist. In der Zwischenzeit könnte sich aber das Aussehen der *Page*, das wieder erscheinen soll, verändert haben.
+
+## go_router
+
+<a><img src="images/go_router.gif" width=560></a>
+
+```dart
+import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+
+void main() {
+  runApp(const MyApp());
+}
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp.router(
+      routerConfig: _router,
+    );
+  }
+}
+
+final _router = GoRouter(routes: [
+  GoRoute(
+    path: '/',
+    builder: (context, state) => const HomePage(),
+    routes: [
+      GoRoute(
+        path: 'pageA',
+        builder: (context, state) => const PageA(),
+        routes: [
+          GoRoute(
+            path: 'pageX',
+            builder: (context, state) => const PageAX(),
+          ),
+          GoRoute(
+            path: 'pageY',
+            builder: (context, state) => const PageAY(),
+          ),
+        ],
+      ),
+      GoRoute(
+        path: 'pageB',
+        builder: (context, state) => const PageB(),
+      )
+    ],
+  ),
+]);
+
+class HomePage extends StatelessWidget {
+  const HomePage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('HomePage')),
+      body: Column(children: [
+        TextButton(
+          onPressed: () => context.go('/pageA'),
+          child: const Text('to pageA'),
+        ),
+        TextButton(
+          onPressed: () => context.go('/pageB'),
+          child: const Text('to pageB'),
+        ),
+      ]),
+    );
+  }
+}
+
+class PageA extends StatelessWidget {
+  const PageA({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('PageA')),
+      body: Column(children: [
+        TextButton(
+          onPressed: () => context.go('/pageA/pageX'),
+          child: const Text('to pageX'),
+        ),
+        TextButton(
+          onPressed: () => context.go('/pageA/pageY'),
+          child: const Text('to pageY'),
+        ),
+      ]),
+    );
+  }
+}
+
+class PageAX extends StatelessWidget {
+  const PageAX({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('PageAX')),
+    );
+  }
+}
+
+class PageAY extends StatelessWidget {
+  const PageAY({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('PageAY')),
+    );
+  }
+}
+
+class PageB extends StatelessWidget {
+  const PageB({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('PageB')),
+    );
+  }
+}
+```

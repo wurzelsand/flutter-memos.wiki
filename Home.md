@@ -53,11 +53,12 @@ Add the minimal deployment target to *Podfile*:
 
 ```ruby
 platform :osx, '10.14'
+inhibit_all_warnings! # optional
 ...
 post_install do |installer|
   installer.pods_project.targets.each do |target|
     flutter_additional_macos_build_settings(target)
-    # >>> insert
+    # >>>
     target.build_configurations.each do |config|
       config.build_settings.delete 'MACOSX_DEPLOYMENT_TARGET'
       # config.build_settings['MACOSX_DEPLOYMENT_TARGET'] = '10.14'
