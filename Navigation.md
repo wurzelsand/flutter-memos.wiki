@@ -611,3 +611,154 @@ class PageB extends StatelessWidget {
   }
 }
 ```
+
+## Send and receive `queryParameters` via `go_router`.
+
+<a><img src="images/go_router2.gif" width=560></a>
+
+```dart
+import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+
+void main() {
+  runApp(const MyApp());
+}
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp.router(
+      routerConfig: _router,
+    );
+  }
+}
+
+final _router = GoRouter(routes: [
+  GoRoute(
+    path: '/',
+    builder: (context, state) => HomePage(state: state),
+    routes: [
+      GoRoute(
+        path: 'pageA',
+        builder: (context, state) => const PageA(),
+        routes: [
+          GoRoute(
+            path: 'pageX',
+            builder: (context, state) => const PageAX(),
+          ),
+          GoRoute(
+            path: 'pageY',
+            builder: (context, state) => const PageAY(),
+          ),
+        ],
+      ),
+      GoRoute(
+        path: 'pageB',
+        builder: (context, state) => const PageB(),
+      )
+    ],
+  ),
+]);
+
+class HomePage extends StatelessWidget {
+  const HomePage({required this.state, super.key});
+
+  final GoRouterState state;
+
+  @override
+  Widget build(BuildContext context) {
+// >>>
+    WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
+      String? param = state.queryParams['param'];
+      if (param != null) {
+        final snackBar = SnackBar(content: Text(param));
+        ScaffoldMessenger.of(context).showSnackBar(snackBar);
+      }
+    });
+// <<<
+    return Scaffold(
+      appBar: AppBar(title: const Text('HomePage')),
+      body: Column(children: [
+        TextButton(
+          onPressed: () => context.go('/pageA'),
+          child: const Text('to pageA'),
+        ),
+        TextButton(
+          onPressed: () => context.go('/pageB'),
+          child: const Text('to pageB'),
+        ),
+      ]),
+    );
+  }
+}
+
+class PageA extends StatelessWidget {
+  const PageA({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('PageA')),
+      body: Column(children: [
+        TextButton(
+          onPressed: () => context.go('/pageA/pageX'),
+          child: const Text('to pageX'),
+        ),
+        TextButton(
+          onPressed: () => context.go('/pageA/pageY'),
+          child: const Text('to pageY'),
+        ),
+      ]),
+    );
+  }
+}
+
+class PageAX extends StatelessWidget {
+  const PageAX({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('PageAX')),
+    );
+  }
+}
+
+class PageAY extends StatelessWidget {
+  const PageAY({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('PageAY')),
+    );
+  }
+}
+
+class PageB extends StatelessWidget {
+  const PageB({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('PageB')),
+// >>>
+      body: TextButton(
+        onPressed: () {
+          final uri = Uri(
+            path: '/',
+            queryParameters: <String, String?>{'param': '42'},
+          );
+          context.go(uri.toString());
+        },
+        child: const Text('Return 42'),
+      ),
+// <<<
+    );
+  }
+}
+```
+
+* You cannot call `showSnackBar` within `build`. Therefore I used `addPostFrameCallback`.
