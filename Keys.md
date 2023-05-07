@@ -237,3 +237,68 @@ void initState() {
 ```
 
 <a><img src="images/keys-changing-colors-3.gif" width=345></a>
+
+<a><img src="images/key-stateful-variables.gif" width=266></a>
+
+Variables of `State` objects are sometimes initialized in `initState`. When a `StatefulWidget` is updated, `createState` (and therefore `initState`) is not called each time. It will only be called again if its `key` has changed in the meantime. Therefore `key` is required in the following example, otherwise the text of `LoginText` would not change:
+
+```dart
+import 'package:flutter/material.dart';
+
+void main() => runApp(const MaterialApp(home: MyApp()));
+
+class MyApp extends StatefulWidget {
+  const MyApp({super.key});
+
+  @override
+  State<MyApp> createState() => _MyAppState();
+}
+
+class _MyAppState extends State<MyApp> {
+  bool loggedIn = false;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: [
+        ElevatedButton(
+          onPressed: () => setState(() => loggedIn = !loggedIn),
+          child: Text(loggedIn ? 'log out' : 'log in'),
+        ),
+        LoginText(
+// required >>>
+          key: ValueKey(loggedIn),
+// <<< required
+          loggedIn: loggedIn,
+        ),
+      ],
+    );
+  }
+}
+
+class LoginText extends StatefulWidget {
+  const LoginText({super.key, required this.loggedIn});
+
+  final bool loggedIn;
+
+  @override
+  State<LoginText> createState() => _LoginTextState();
+}
+
+class _LoginTextState extends State<LoginText> {
+  late bool _loggedIn;
+
+  @override
+  void initState() {
+    super.initState();
+    _loggedIn = widget.loggedIn;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Text(_loggedIn ? 'logged in' : 'logged out');
+  }
+}
+```
+
+* One could have simply called `widget.loggedIn` in `build` of `_LoginTextState`, because then we would not need the variable `_loggedIn` nor would we need to set the `key` property in `LoginText`. But by setting the `key` property we can force `State` to be completely rebuilt.
