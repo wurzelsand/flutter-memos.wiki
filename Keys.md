@@ -238,6 +238,8 @@ void initState() {
 
 <a><img src="images/keys-changing-colors-3.gif" width=345></a>
 
+## Keys to completely rebuild State.
+
 <a><img src="images/key-stateful-variables.gif" width=266></a>
 
 Variables of `State` objects are sometimes initialized in `initState`. When a `StatefulWidget` is updated, `createState` (and therefore `initState`) is not called each time. It will only be called again if its `key` has changed in the meantime. Therefore `key` is required in the following example, otherwise the text of `LoginText` would not change:
