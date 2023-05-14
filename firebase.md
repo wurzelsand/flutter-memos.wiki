@@ -1,6 +1,8 @@
 # Firebase
 [flutter.dev/codelabs](https://docs.flutter.dev/codelabs)
 
-[firebase.google.com/codelabs/firebase-get-to-know-flutter](https://firebase.google.com/codelabs/firebase-get-to-know-flutter#0)
+[Codelab: Set up firebase authentication](https://firebase.google.com/codelabs/firebase-auth-in-flutter-apps#1)
 
-[levelup.gitconnected.com/how-to-host-your-flutter-web-app-with-firebase-hosting](https://levelup.gitconnected.com/how-to-host-your-flutter-web-app-with-firebase-hosting-67d3e4657002)
+[Codelab: App with authentication and firestore database](https://firebase.google.com/codelabs/firebase-get-to-know-flutter#0)
+
+[Host your app](https://levelup.gitconnected.com/how-to-host-your-flutter-web-app-with-firebase-hosting-67d3e4657002)
