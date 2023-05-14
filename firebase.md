@@ -1,5 +1,6 @@
 # Firebase
+[flutter.dev/codelabs](https://docs.flutter.dev/codelabs)
 
-[https://firebase.google.com/codelabs/firebase-get-to-know-flutter](https://firebase.google.com/codelabs/firebase-get-to-know-flutter#0)
+[firebase.google.com/codelabs/firebase-get-to-know-flutter](https://firebase.google.com/codelabs/firebase-get-to-know-flutter#0)
 
-[https://levelup.gitconnected.com/how-to-host-your-flutter-web-app-with-firebase-hosting](https://levelup.gitconnected.com/how-to-host-your-flutter-web-app-with-firebase-hosting-67d3e4657002)
+[levelup.gitconnected.com/how-to-host-your-flutter-web-app-with-firebase-hosting](https://levelup.gitconnected.com/how-to-host-your-flutter-web-app-with-firebase-hosting-67d3e4657002)
