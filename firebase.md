@@ -18,7 +18,7 @@ Starting from the first Firebase codelab from Google, we create a program that r
 3. Click "Authentication" image button.
    * Sign-in method
    * Enable Email/Password
-4. Open your editor, e.g. Viusal Code.
+4. Open your editor, e.g. Visusal Code.
 5. Choose "Flutter: New Project"
    * Name: "attentive_bloom"
 6. Open terminal. Choose applications root directory.
@@ -36,6 +36,10 @@ Starting from the first Firebase codelab from Google, we create a program that r
       target.build_configurations.each do |config|
         config.build_settings.delete 'MACOSX_DEPLOYMENT_TARGET'
       end
+      ```
+      after line:
+      ```pod
+      flutter_additional_macos_build_settings(target)
       ```
     * To *Runner/DebugProfile.entitlements* and *Runner/Release.entitlements* add
       ```entitlements
