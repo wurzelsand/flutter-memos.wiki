@@ -165,65 +165,157 @@ class HomeScreen extends StatelessWidget {
 
 ## Waiting for email verification
 
-* Add `actions`-parameter to `SignInScreen`:
+1. Add `async`:
 
-  ```dart
-  actions: [
-    AuthStateChangeAction((context, state) {
-      if (state is UserCreated) {
-        state.credential.user?.sendEmailVerification();
-      }
-    }),
-  ],
-  ```
-* Create stream:
+    ```dart
+    import 'dart:async';
+    ```
 
-  ```dart
-  Stream<User?> getEmailVerifiedUser() async* {
-    bool finished = false;
-    while (!finished) {
-      final user = FirebaseAuth.instance.currentUser;
-      await user?.reload();
-      if (user == null) {
-        finished = true;
-        yield null;
-      } else if (user.emailVerified) {
-        finished = true;
-        yield user;
-      } else {
-        await Future.delayed(const Duration(seconds: 5));
+2. Add `actions`-parameter to `SignInScreen`:
+
+    ```dart
+    actions: [
+      AuthStateChangeAction((context, state) {
+        if (state is UserCreated) {
+          state.credential.user?.sendEmailVerification();
+        }
+      }),
+    ],
+    ```
+3. Create stream:
+
+    ```dart
+    Stream<User?> getEmailVerifiedUser() async* {
+      bool finished = false;
+      while (!finished) {
+        final user = FirebaseAuth.instance.currentUser;
+        await user?.reload();
+        if (user == null) {
+          finished = true;
+          yield null;
+        } else if (user.emailVerified) {
+          finished = true;
+          yield user;
+        } else {
+          await Future.delayed(const Duration(seconds: 5));
+        }
       }
     }
-  }
-  ```
+    ```
 
-* Use Stream to decide wether to return `HomeScreen` or `WaitingScreen`:
+4. Use Stream to decide wether to return `HomeScreen` or `WaitingForEmailVerificationScreen`:
 
-  ```dart
-  return StreamBuilder<User?>(
-    stream: getEmailVerifiedUser(),
-    builder: (context, snapshot) {
-      if (snapshot.hasData) {
-        return const HomeScreen();
+    ```dart
+    return StreamBuilder<User?>(
+      stream: getEmailVerifiedUser(),
+      builder: (context, snapshot) {
+        if (snapshot.hasData) {
+          return const HomeScreen();
+        }
+        return const WaitingForEmailVerificationScreen();
+      },
+    );
+    ```
+
+    ```dart
+    class WaitingForEmailVerificationScreen extends StatelessWidget {
+      const WaitingForEmailVerificationScreen({super.key});
+
+      @override
+      Widget build(BuildContext context) {
+        return const Column(
+          children: [
+            Text('Waiting for email verification'),
+            SignOutButton(),
+          ],
+        );
       }
-      return const WaitingScreen();
-    },
-  );
-  ```
-
-  ```dart
-  class WaitingScreen extends StatelessWidget {
-    const WaitingScreen({super.key});
-
-    @override
-    Widget build(BuildContext context) {
-      return const Column(
-        children: [
-          Text('Waiting for email verification'),
-          SignOutButton(),
-        ],
-      );
     }
-  }
-  ```
+    ```
 
+## Use Firestore to grant access only to selected users
+
+1. [Open Firebase Console.](https://console.firebase.google.com)
+2. *Build/Firestore Database*: Click "Create database" image button.
+   1. Start in **test mode**.
+   2. Choose cloud location.
+3. Terminal: `flutter pub add cloud_firestore`
+
+4. Add `cloud_firestore.dart`:
+    ```dart
+    import 'package:cloud_firestore/cloud_firestore.dart';
+    ```
+5. Change `actions` for `SignInScreen` by creating a Firestore table `profile` and adding a row with columns `email` and `permission`:
+    ```dart
+    actions: [
+      AuthStateChangeAction((context, state) {
+        if (state is UserCreated) {
+          final user = state.credential.user;
+          if (user == null) return;
+          FirebaseFirestore.instance
+              .collection('profile')
+              .add({'email': user.email, 'permission': false});
+          user.sendEmailVerification();
+        }
+      }),
+    ],
+    ```
+6. Instead of returning `HomeScreen` after email verification, listen to `profile` table:
+    ```dart
+    return StreamBuilder(
+      stream: FirebaseFirestore.instance
+          .collection('profile')
+          .snapshots(),
+      builder: (context, snapshot) {
+        final permission = snapshot.hasData &&
+            (snapshot.data!.docs[0].data()['permission'] as bool);
+        if (permission) {
+          return const HomeScreen();
+        }
+        return const WaitingForPermissionScreen();
+      },
+    );
+    ```
+    ```dart
+    class WaitingForPermissionScreen extends StatelessWidget {
+      const WaitingForPermissionScreen({super.key});
+
+      @override
+      Widget build(BuildContext context) {
+        return const Column(
+          children: [
+            Text('Waiting for permission'),
+            SignOutButton(),
+          ],
+        );
+      }
+    }
+    ```
+7. Go to *Rules* tab of *Cloud Firestore* where you find something like this:
+    ```
+    rules_version = '2';
+    service cloud.firestore {
+      match /databases/{database}/documents {
+        match /{document=**} {
+          allow read, write: if
+              request.time < timestamp.date(2023, 6, 23);
+        }
+      }
+    }
+    ```
+    Change it to:
+    ```
+    rules_version = '2';
+    service cloud.firestore {
+      match /databases/{database}/documents {
+        match /profile/{entry} {
+          allow read: if request.auth.uid != null;
+          allow create: if request.auth.uid != null
+              && request.resource.data.permission == false
+              && "email" in request.resource.data
+        }
+      }
+    }
+    ```
+
+    [Security Rules](https://firebase.google.com/docs/rules/basics)
