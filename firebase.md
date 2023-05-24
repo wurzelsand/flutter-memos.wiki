@@ -46,6 +46,7 @@ Starting from the first Firebase codelab from Google, we create a program that r
       <key>com.apple.security.network.client</key>
 	  <true/>
       ```
+    * Maybe [keychain problems.](https://github.com/wurzelsand/flutter-memos/wiki#keychain-problems-using-firebase-on-macos)
 9. [Open Firebase Console](https://console.firebase.google.com) and choose *Project Overview*.
 10. To *add an app to get started* click web-icon.
     * Register app: "Attentive Bloom".
@@ -161,3 +162,68 @@ class HomeScreen extends StatelessWidget {
   }
 }
 ```
+
+## Waiting for email verification
+
+* Add `actions`-parameter to `SignInScreen`:
+
+  ```dart
+  actions: [
+    AuthStateChangeAction((context, state) {
+      if (state is UserCreated) {
+        state.credential.user?.sendEmailVerification();
+      }
+    }),
+  ],
+  ```
+* Create stream:
+
+  ```dart
+  Stream<User?> getEmailVerifiedUser() async* {
+    bool finished = false;
+    while (!finished) {
+      final user = FirebaseAuth.instance.currentUser;
+      await user?.reload();
+      if (user == null) {
+        finished = true;
+        yield null;
+      } else if (user.emailVerified) {
+        finished = true;
+        yield user;
+      } else {
+        await Future.delayed(const Duration(seconds: 5));
+      }
+    }
+  }
+  ```
+
+* Use Stream to decide wether to return `HomeScreen` or `WaitingScreen`:
+
+  ```dart
+  return StreamBuilder<User?>(
+    stream: getEmailVerifiedUser(),
+    builder: (context, snapshot) {
+      if (snapshot.hasData) {
+        return const HomeScreen();
+      }
+      return const WaitingScreen();
+    },
+  );
+  ```
+
+  ```dart
+  class WaitingScreen extends StatelessWidget {
+    const WaitingScreen({super.key});
+
+    @override
+    Widget build(BuildContext context) {
+      return const Column(
+        children: [
+          Text('Waiting for email verification'),
+          SignOutButton(),
+        ],
+      );
+    }
+  }
+  ```
+
