@@ -262,7 +262,7 @@ class HomeScreen extends StatelessWidget {
       }),
     ],
     ```
-6. Instead of returning `HomeScreen` after email verification, listen to `profile` table:
+6. Instead of returning `HomeScreen` after email verification, listen to `profile` collection:
     ```dart
     final user = snapshot.data!;
     return StreamBuilder(
