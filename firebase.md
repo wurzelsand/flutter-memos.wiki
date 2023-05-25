@@ -245,16 +245,18 @@ class HomeScreen extends StatelessWidget {
     ```dart
     import 'package:cloud_firestore/cloud_firestore.dart';
     ```
-5. Change `actions` for `SignInScreen` by creating a Firestore table `profile` and adding a row with columns `email` and `permission`:
+5. Change `actions` for `SignInScreen` by creating a Firestore collection `profile` and adding documents with fields `email`, `uid` and `permission`:
     ```dart
     actions: [
       AuthStateChangeAction((context, state) {
         if (state is UserCreated) {
           final user = state.credential.user;
           if (user == null) return;
-          FirebaseFirestore.instance
-              .collection('profile')
-              .add({'email': user.email, 'permission': false});
+          FirebaseFirestore.instance.collection('profile').add({
+            'uid': user.uid,
+            'email': user.email,
+            'permission': false,
+          });
           user.sendEmailVerification();
         }
       }),
@@ -262,15 +264,19 @@ class HomeScreen extends StatelessWidget {
     ```
 6. Instead of returning `HomeScreen` after email verification, listen to `profile` table:
     ```dart
+    final user = snapshot.data!;
     return StreamBuilder(
       stream: FirebaseFirestore.instance
           .collection('profile')
           .snapshots(),
       builder: (context, snapshot) {
-        final permission = snapshot.hasData &&
-            (snapshot.data!.docs[0].data()['permission'] as bool);
-        if (permission) {
-          return const HomeScreen();
+        if (snapshot.hasData) {
+          final allProfiles = snapshot.data!.docs;
+          final profileOfCurrentUser = allProfiles.firstWhere(
+              (profile) => profile.data()['uid'] == user.uid);
+          if (profileOfCurrentUser.data()['permission'] == true) {
+            return const HomeScreen();
+          }
         }
         return const WaitingForPermissionScreen();
       },
@@ -310,9 +316,9 @@ class HomeScreen extends StatelessWidget {
       match /databases/{database}/documents {
         match /profile/{entry} {
           allow read: if request.auth.uid != null;
-          allow create: if request.auth.uid != null
+          allow write: if request.auth.uid != null
+              && request.resource.data.uid == request.auth.uid
               && request.resource.data.permission == false
-              && "email" in request.resource.data
         }
       }
     }
