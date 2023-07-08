@@ -105,7 +105,7 @@ Excerpt:
 
 **pubspec.yaml** at top file level:
 
-```
+```yaml
 name: flutter_with_repository
 description: A new Flutter project.
 publish_to: 'none'
