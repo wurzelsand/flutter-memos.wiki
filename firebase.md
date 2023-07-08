@@ -325,3 +325,9 @@ class HomeScreen extends StatelessWidget {
     ```
 
     [Security Rules](https://firebase.google.com/docs/rules/basics)
+
+    If you want to see all users email verification status:
+
+    ```
+    firebase auth:export /dev/stdout --format json | grep "email"
+    ```

@@ -77,3 +77,67 @@ Open Xcode. Search for *Signing & Capablilities*.
 <a><img src="images/keychain1.png" width=656></a>
 
 <a><img src="images/keychain2.png" width=656></a>
+
+## Empty Flutter project with Dart only repository
+
+```
+flutter create --empty flutter_with_repository
+cd flutter_with_repository
+mkdir packages
+cd packages
+dart create --template=package my_repository
+```
+
+Excerpt:
+
+```
+├── pubspec.yaml
+├── lib
+│   └── main.dart
+└── packages
+    └── my_repository
+        ├── lib
+        │   ├── my_repository.dart
+        │   └── src
+        │       └── my_repository_base.dart
+        └── pubspec.yaml
+```
+
+**pubspec.yaml** at top file level:
+
+```
+name: flutter_with_repository
+description: A new Flutter project.
+publish_to: 'none'
+version: 0.1.0
+
+environment:
+  sdk: '>=3.0.5 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  my_repository:
+    path: packages/my_repository
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^2.0.0
+
+flutter:
+  uses-material-design: true
+```
+
+**main.dart**:
+
+```dart
+import 'package:flutter/material.dart';
+import 'package:my_repository/my_repository.dart';
+
+void main() {
+  runApp(const MainApp());
+}
+
+...
+```
