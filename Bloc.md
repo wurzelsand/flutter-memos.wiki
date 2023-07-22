@@ -546,3 +546,87 @@ Received: 3
 * Das erste Event nach 0.5 Sekunden wird sofort verschickt. Da diesmal gedrosselt wird, kann frühestens bei 1.6 Sekunden (0.5 + 1.1) das nächste Event verarbeitet werden.
 
 * 2.0 Sekunden ist das erste Event, das nach den 1.6 Sekunden gesendet wird. Das nächste Event kann nun frühestens bei 3.1 Sekunden verarbeitet werden.
+
+## `RepositoryProvider`
+
+A `RepositoryProvider` can be used to implant any object into a branch of a widget tree:
+
+```dart
+RepositoryProvider.value(
+  value: myObject,
+  child: widget,
+),
+```
+
+In the entire branch of the widget tree, the object can now be read out again:
+
+```dart
+MyObject myObject = RepositoryProvider.of<MyObject>(context);
+```
+
+Example:
+
+<a><img src="images/repository-provider.gif" width=198></a>
+
+```dart
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+
+class MutableInt {
+  MutableInt(this.value);
+  int value;
+}
+
+void main() => runApp(MyApp());
+
+class MyApp extends StatelessWidget {
+  MyApp({super.key}) : mutableInt = MutableInt(100);
+  final MutableInt mutableInt;
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      home: Scaffold(
+        body: RepositoryProvider.value(
+          value: mutableInt,
+          child: Center(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                ElevatedButton(
+                  onPressed: () => mutableInt.value += 1,
+                  child: const Text('Increase'),
+                ),
+                const SizedBox.square(dimension: 8),
+                const MyWidget(),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class MyWidget extends StatefulWidget {
+  const MyWidget({super.key});
+
+  @override
+  State<MyWidget> createState() => _MyWidgetState();
+}
+
+class _MyWidgetState extends State<MyWidget> {
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: [
+        ElevatedButton(
+          onPressed: () => setState(() {}),
+          child: const Text('Show current value'),
+        ),
+        Text(RepositoryProvider.of<MutableInt>(context).value.toString()),
+      ],
+    );
+  }
+}
+```
