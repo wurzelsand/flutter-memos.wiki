@@ -18,10 +18,9 @@ Starting from the first Firebase codelab from Google, we create a program that r
 3. Click "Authentication" image button.
    * Sign-in method
    * Enable Email/Password
-4. Open your editor, e.g. Visusal Code.
-5. Choose "Flutter: New Project"
-   * Name: "attentive_bloom"
-6. Open terminal. Choose applications root directory.
+4. Open terminal:
+   * `flutter create --empty attentive_bloom`
+   * `cd attentive_bloom`
    * `firebase login`
    * `firebase projects:list` (to see *attentivebloom*)
    * `flutterfire configure`
@@ -29,8 +28,8 @@ Starting from the first Firebase codelab from Google, we create a program that r
    * `flutter pub add firebase_core`
    * `flutter pub add firebase_auth`
    * `flutter pub add flutterfire_ui`
-7. Write your app. Code: see below.
-8. Running on MacOS will fail:
+5. Write your app. Code: see below.
+6. Running on MacOS will fail:
    * To *macos/Podfile* add:
       ```pod
       target.build_configurations.each do |config|
@@ -47,12 +46,12 @@ Starting from the first Firebase codelab from Google, we create a program that r
 	  <true/>
       ```
     * Maybe [keychain problems.](https://github.com/wurzelsand/flutter-memos/wiki#keychain-problems-using-firebase-on-macos)
-9. [Open Firebase Console](https://console.firebase.google.com) and choose *Project Overview*.
-10. To *add an app to get started* click web-icon.
+7. [Open Firebase Console](https://console.firebase.google.com) and choose *Project Overview*.
+8.  To *add an app to get started* click web-icon.
     * Register app: "Attentive Bloom".
     * Enable *Also set up Firebase Hosting*.
     * *next* => *next* => Deploy to Firebase Hosting
-11. Change to terminal:
+9.  Change to terminal:
     * `firebase login`
     * `firebase init`
       * Choose *Hosting: Configure files*.
