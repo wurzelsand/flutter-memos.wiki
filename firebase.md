@@ -15,7 +15,7 @@ Starting from the first Firebase codelab from Google, we create a program that r
 2. Add a project with an arbitrary name, here: "Attentive Bloom"
    * Project name: "Attentive Bloom"
    * Disable Google Analytics
-3. Click "Authentication" image button.
+3. Click "Authentication" image button. Click "Get started" image button.
    * Sign-in method
    * Enable Email/Password
 4. Open terminal:
