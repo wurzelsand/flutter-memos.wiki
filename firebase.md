@@ -10,25 +10,42 @@
 # Firebase and hosting without flutterfire_ui
 
 1. [Open Firebase Console.](https://console.firebase.google.com) to start a new project with a random name (here: "godimu"):
-<a><img src="images/firebase_01 1320.png" width=660></a>
-<a><img src="images/firebase_02 1510.png" width=755></a>
-2. Add *Email/Password* as Sign-in method:
-<a><img src="images/firebase_03 1368.png" width=684></a>
-<a><img src="images/firebase_04 1368.png" width=685></a>
-<a><img src="images/firebase_05 840.png" width=420></a>
-<a><img src="images/firebase_06 2326.png" width=1163></a>
-3. Reload your console web page to see your newly assigned apps. Open the Android settings to configure the Support email:
-<a><img src="images/firebase_07 1732.png" width=866></a>
-<a><img src="images/firebase_08 1298.png" width=649></a>
-<a><img src="images/firebase_09 1572.png" width=786></a>
-<a><img src="images/firebase_10 1136.png" width=568></a>
-4. Add a few users that you will allow to log in:
-<a><img src="images/firebase_11 954.png" width=477></a>
-<a><img src="images/firebase_12 2320.png" width=1160></a>
-<a><img src="images/firebase_13 1922.png" width=961></a>
-5. Launch the program on an Android device
-<a><img src="images/firebase_14 744.png" width=372></a>
 
+    <a><img src="images/firebase_01 1320.png" width=660 align="top"></a>
+
+    <a><img src="images/firebase_02 1510.png" width=755 align="top"></a>
+
+2. Add *Email/Password* as Sign-in method:
+
+    <a><img src="images/firebase_03 1368.png" width=684 align="top"></a>
+
+    <a><img src="images/firebase_04 1368.png" width=685 align="top"></a>
+
+    <a><img src="images/firebase_05 840.png" width=420 align="top"></a>
+
+    <a><img src="images/firebase_06 2326.png" width=1163 align="top"></a>
+
+1. Reload your console web page to see your newly assigned apps. Open the Android settings to configure the Support email:
+
+    <a><img src="images/firebase_07 1732.png" width=866 align="top"></a>
+
+    <a><img src="images/firebase_08 1298.png" width=649 align="top"></a>
+
+    <a><img src="images/firebase_09 1572.png" width=786 align="top"></a>
+
+    <a><img src="images/firebase_10 1136.png" width=568 align="top"></a>
+
+2. Add a few users that you will allow to log in:
+
+    <a><img src="images/firebase_11 954.png" width=477 align="top"></a>
+
+    <a><img src="images/firebase_12 2320.png" width=1160 align="top"></a>
+
+    <a><img src="images/firebase_13 1922.png" width=961 align="top"></a>
+
+3. Launch the program on an Android device
+
+    <a><img src="images/firebase_14 744.png" width=372 align="top"></a>
 
 # Firebase and hosting
 
