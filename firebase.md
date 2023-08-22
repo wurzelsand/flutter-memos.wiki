@@ -7,15 +7,23 @@
 
 [Host your app](https://levelup.gitconnected.com/how-to-host-your-flutter-web-app-with-firebase-hosting-67d3e4657002)
 
-# Firebase and hosting without flutterfire_ui
+# Create a simple login app with Flutterfire without using `flutterfire_ui` or `firebase_ui`
 
-1. [Open Firebase Console.](https://console.firebase.google.com) to start a new project with a random name (here: "godimu"):
+1. Install Flutterfire CLI and Firebase CLI. Login.
+
+    ```
+    dart pub global activate flutterfire_cli
+    npm install -g firebase-tools
+    firebase login
+    ```
+
+2. [Open the Firebase Console](https://console.firebase.google.com) to start a new project with any name (here: "godimu"):
 
     <a><img src="images/firebase_01 1320.png" width=660 align="top"></a>
 
     <a><img src="images/firebase_02 1510.png" width=755 align="top"></a>
 
-2. Add *Email/Password* as Sign-in method:
+3. Add *Email/Password* as Sign-in method:
 
     <a><img src="images/firebase_03 1368.png" width=684 align="top"></a>
 
@@ -25,7 +33,7 @@
 
     <a><img src="images/firebase_06 2326.png" width=1163 align="top"></a>
 
-3. Create new Flutter project and add dependencies for Firebase:
+4. Create new Flutter project and add dependencies for Firebase:
 
     ```
     > flutter create --empty my_app
@@ -34,7 +42,7 @@
     > flutter pub add firebase_auth
     ```
 
-4. So that our apps have access to Firebase and the configuration file **firebase_options.dart** is generated:
+5. So that our apps have access to Firebase and the configuration file **firebase_options.dart** is generated:
 
     ```
     > flutterfire configure
@@ -47,7 +55,7 @@
     "Firebase configuration file lib/firebase_option.dart generated successfully with the following Firebase apps: ..."
     ```
 
-5. Reload your console web page to see your newly assigned apps. Open the Android settings to configure the Support email:
+6. Reload your console web page to see your newly assigned apps. Open the Android settings to configure the Support email:
 
     <a><img src="images/firebase_07 1732.png" width=866 align="top"></a>
 
@@ -57,7 +65,7 @@
 
     <a><img src="images/firebase_10 1136.png" width=568 align="top"></a>
 
-6. Add a few users that you will allow to log in:
+7. Add a few users that you will allow to log in:
 
     <a><img src="images/firebase_11 954.png" width=477 align="top"></a>
 
@@ -65,7 +73,7 @@
 
     <a><img src="images/firebase_13 1922.png" width=961 align="top"></a>
 
-7. Edit **lib/main.dart**:
+8. Edit **lib/main.dart**:
 
     ```dart
     import 'package:flutter/material.dart';
@@ -175,11 +183,11 @@
     }
     ```
 
-8. Launch the program on an Android device
+9. Launch the program on an Android device
 
     <a><img src="images/firebase_14 744.png" width=372 align="top"></a>
 
-9. To host the app on Firebase:
+10. To host the app on Firebase:
 
     ```
     > firebase init
@@ -199,6 +207,8 @@
     > firebase deploy
     "Hosting URL: https://godimu.web.app"
     ```
+
+    <a><img src="images/firebase_15_1112.png" width=556 align="top"></a>
 
 # Firebase and hosting
 
