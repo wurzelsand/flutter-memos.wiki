@@ -25,7 +25,29 @@
 
     <a><img src="images/firebase_06 2326.png" width=1163 align="top"></a>
 
-1. Reload your console web page to see your newly assigned apps. Open the Android settings to configure the Support email:
+3. Create new Flutter project and add dependencies for Firebase:
+
+    ```
+    > flutter create --empty my_app
+    > cd my_app
+    > flutter pub add firebase_core
+    > flutter pub add firebase_auth
+    ```
+
+4. So that our apps have access to Firebase and the configuration file **firebase_options.dart** is generated:
+
+    ```
+    > flutterfire configure
+    "Select a Firebase project to configure your Flutter application with"
+    > godimu (godimu)
+    "Which platforms should your configuration support?"
+    > android ios macos web
+    "The files android/build.gradle & android/app/build.gradle will be updated to apply Firebase configuration and gradle build plugins. Do you want to continue?"
+    > yes
+    "Firebase configuration file lib/firebase_option.dart generated successfully with the following Firebase apps: ..."
+    ```
+
+5. Reload your console web page to see your newly assigned apps. Open the Android settings to configure the Support email:
 
     <a><img src="images/firebase_07 1732.png" width=866 align="top"></a>
 
@@ -35,7 +57,7 @@
 
     <a><img src="images/firebase_10 1136.png" width=568 align="top"></a>
 
-2. Add a few users that you will allow to log in:
+6. Add a few users that you will allow to log in:
 
     <a><img src="images/firebase_11 954.png" width=477 align="top"></a>
 
@@ -43,9 +65,140 @@
 
     <a><img src="images/firebase_13 1922.png" width=961 align="top"></a>
 
-3. Launch the program on an Android device
+7. Edit **lib/main.dart**:
+
+    ```dart
+    import 'package:flutter/material.dart';
+    import 'package:firebase_auth/firebase_auth.dart';
+    import 'package:firebase_core/firebase_core.dart';
+
+    import 'firebase_options.dart';
+
+    Future<void> main() async {
+      WidgetsFlutterBinding.ensureInitialized();
+      await Firebase.initializeApp(
+        options: DefaultFirebaseOptions.currentPlatform,
+      );
+      runApp(const MainApp());
+    }
+
+    class MainApp extends StatelessWidget {
+      const MainApp({super.key});
+
+      @override
+      Widget build(BuildContext context) {
+        return MaterialApp(
+          home: Scaffold(
+            body: Center(
+              child: StreamBuilder<User?>(
+                stream: FirebaseAuth.instance.authStateChanges(),
+                builder: (context, snapshot) {
+                  if (snapshot.hasData) {
+                    return ElevatedButton(
+                      onPressed: () {
+                        FirebaseAuth.instance.signOut();
+                      },
+                      child: const Text('Logout'),
+                    );
+                  }
+                  return const AuthGate();
+                },
+              ),
+            ),
+          ),
+        );
+      }
+    }
+
+    class AuthGate extends StatefulWidget {
+      const AuthGate({super.key});
+
+      @override
+      State<AuthGate> createState() => _AuthGateState();
+    }
+
+    class _AuthGateState extends State<AuthGate> {
+      final emailController = TextEditingController();
+      final passwordController = TextEditingController();
+
+      final formKey = GlobalKey<FormState>();
+
+      @override
+      Widget build(BuildContext context) {
+        return Form(
+          key: formKey,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 400),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                TextFormField(
+                  controller: emailController,
+                  decoration: const InputDecoration(
+                    hintText: 'Email',
+                    border: OutlineInputBorder(),
+                  ),
+                  keyboardType: TextInputType.emailAddress,
+                ),
+                const SizedBox(height: 16),
+                TextFormField(
+                  controller: passwordController,
+                  obscureText: true,
+                  decoration: const InputDecoration(
+                    hintText: 'Password',
+                    border: OutlineInputBorder(),
+                  ),
+                ),
+                const SizedBox(height: 16),
+                ElevatedButton(
+                  onPressed: () async {
+                    try {
+                      await FirebaseAuth.instance.signInWithEmailAndPassword(
+                          email: emailController.text,
+                          password: passwordController.text);
+                    } on FirebaseAuthException catch (e) {
+                      if (!context.mounted) return;
+                      ScaffoldMessenger.of(context)
+                        ..hideCurrentSnackBar()
+                        ..showSnackBar(
+                          SnackBar(content: Text(e.message ?? 'Error')),
+                        );
+                    }
+                  },
+                  child: const Text('Login'),
+                ),
+              ],
+            ),
+          ),
+        );
+      }
+    }
+    ```
+
+8. Launch the program on an Android device
 
     <a><img src="images/firebase_14 744.png" width=372 align="top"></a>
+
+9. To host the app on Firebase:
+
+    ```
+    > firebase init
+    "Which Firebase features do you want to set up for this directory?"
+    > Hosting: Configure files for Firebase Hosting and (optionally) set up GitHub Action deploys
+    "Please select an option:"
+    > Use an existing project
+    "Select a default Firebase project for this directory:"
+    > godimu (godimu)
+    "What do you want to use as your public directory?"
+    > build/web
+    "Set up automatic builds and deploys with GitHub?"
+    > No
+    "Wrote build/web/index.html"
+
+    > flutter build web
+    > firebase deploy
+    "Hosting URL: https://godimu.web.app"
+    ```
 
 # Firebase and hosting
 
