@@ -210,7 +210,9 @@
 
     <a><img src="images/firebase_15_1112.png" width=556 align="top"></a>
 
-# Firebase and hosting
+# Firebase  with `flutterfire_ui` and hosting
+
+[FlutterFire UI is deprecated](https://pub.dev/packages/flutterfire_ui)
 
 Starting from the first Firebase codelab from Google, we create a program that runs on iOS, Android, macOS and web. We also host it on Firebase.
 
@@ -520,7 +522,7 @@ class HomeScreen extends StatelessWidget {
           allow read: if request.auth.uid != null;
           allow write: if request.auth.uid != null
               && request.resource.data.uid == request.auth.uid
-              && request.resource.data.permission == false
+              && request.resource.data.permission == true
         }
       }
     }
