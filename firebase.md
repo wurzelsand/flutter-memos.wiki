@@ -233,8 +233,11 @@ Starting from the first Firebase codelab from Google, we create a program that r
    * `flutter pub add firebase_core`
    * `flutter pub add firebase_auth`
    * `flutter pub add flutterfire_ui`
-5. Write your app. Code: see below.
-6. Running on MacOS will fail:
+5. [Open Firebase Console](https://console.firebase.google.com).
+   * Reload.
+   * Edit Support email of Android apps settings.
+6. Write your app. Code: see below.
+7. Running on MacOS will fail:
    * To *macos/Podfile* add:
       ```pod
       target.build_configurations.each do |config|
@@ -251,12 +254,12 @@ Starting from the first Firebase codelab from Google, we create a program that r
 	  <true/>
       ```
     * Maybe [keychain problems.](https://github.com/wurzelsand/flutter-memos/wiki#keychain-problems-using-firebase-on-macos)
-7. [Open Firebase Console](https://console.firebase.google.com) and choose *Project Overview*.
-8.  To *add an app to get started* click web-icon.
+8. [Open Firebase Console](https://console.firebase.google.com) and choose *Project Overview*.
+9.  To *add an app to get started* click web-icon.
     * Register app: "Attentive Bloom".
     * Enable *Also set up Firebase Hosting*.
     * *next* => *next* => Deploy to Firebase Hosting
-9.  Change to terminal:
+10. Change to terminal:
     * `firebase login`
     * `firebase init`
       * Choose *Hosting: Configure files*.
