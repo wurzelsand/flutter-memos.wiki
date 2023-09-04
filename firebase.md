@@ -126,22 +126,22 @@
     }
 
     class _AuthGateState extends State<AuthGate> {
-      final emailController = TextEditingController();
-      final passwordController = TextEditingController();
+      final _emailController = TextEditingController();
+      final _passwordController = TextEditingController();
 
-      final formKey = GlobalKey<FormState>();
+      final _formKey = GlobalKey<FormState>();
 
       @override
       Widget build(BuildContext context) {
         return Form(
-          key: formKey,
+          key: _formKey,
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 400),
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 TextFormField(
-                  controller: emailController,
+                  controller: _emailController,
                   decoration: const InputDecoration(
                     hintText: 'Email',
                     border: OutlineInputBorder(),
@@ -150,7 +150,7 @@
                 ),
                 const SizedBox(height: 16),
                 TextFormField(
-                  controller: passwordController,
+                  controller: _passwordController,
                   obscureText: true,
                   decoration: const InputDecoration(
                     hintText: 'Password',
@@ -162,8 +162,8 @@
                   onPressed: () async {
                     try {
                       await FirebaseAuth.instance.signInWithEmailAndPassword(
-                          email: emailController.text,
-                          password: passwordController.text);
+                          email: _emailController.text,
+                          password: _passwordController.text);
                     } on FirebaseAuthException catch (e) {
                       if (!context.mounted) return;
                       ScaffoldMessenger.of(context)
@@ -179,6 +179,13 @@
             ),
           ),
         );
+      }
+
+      @override
+      void dispose() {
+        _emailController.dispose();
+        _passwordController.dispose();
+        super.dispose();
       }
     }
     ```
