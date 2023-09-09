@@ -545,3 +545,37 @@ class HomeScreen extends StatelessWidget {
     ```
     firebase auth:export /dev/stdout --format json | grep "email"
     ```
+
+# Firebase Storage
+
+[firebase.google.com/storage](https://firebase.google.com/docs/storage/flutter/start)
+
+```
+flutter pub add firebase_storage
+```
+
+```dart
+import 'package:firebase_storage/firebase_storage.dart';
+```
+
+When you want to download a file, such as an image or video, from your storage bucket using the web platform, the process is initially terminated by an exception . This is due to [CORS](https://cloud.google.com/storage/docs/cross-origin). To solve the problem, install [gsutils](https://cloud.google.com/storage/docs/gsutil_install).
+
+After initialization (`./google-cloud-sdk/bin/gcloud init`) create the file **cors.json**:
+
+```json
+[
+    {
+        "origin": [
+            "*"
+        ],
+        "method": [
+            "GET"
+        ],
+        "maxAgeSeconds": 3600
+    }
+]
+```
+
+```
+gsutil cors set cors.json gs://PROJECT_NAME.appspot.com
+```
