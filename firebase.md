@@ -579,3 +579,24 @@ After initialization (`./google-cloud-sdk/bin/gcloud init`) create the file **co
 ```
 gsutil cors set cors.json gs://PROJECT_NAME.appspot.com
 ```
+
+```dart
+import 'dart:convert';
+// ignore: avoid_web_libraries_in_flutter
+import 'dart:html';
+import 'package:flutter/foundation.dart';
+
+
+final storageRef = FirebaseStorage.instance.ref();
+final pictureRef = storageRef.child('images/image.jpg');
+Uint8List? data = await pictureRef.getData();
+
+if (data != null && kIsWeb) {
+  final String base64data = base64Encode(data);
+  // 'data:image/jpeg;base64,$base64data'
+  final anchor = AnchorElement(href: 'data:;base64,$base64data');
+  anchor.download = 'downloaded_image.jpg';
+  anchor.click();
+  anchor.remove();
+}
+```
