@@ -192,6 +192,12 @@
 
 9. Launch the program on an Android device
 
+    * To solve a common error on Android: [Enabling Multidex Support](https://docs.flutter.dev/deployment/android#enabling-multidex-support)
+
+      ```
+      flutter run --debug
+      ```
+
     <a><img src="images/firebase_14 744.png" width=372 align="top"></a>
 
 10. To host the app on Firebase:
