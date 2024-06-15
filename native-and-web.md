@@ -136,4 +136,13 @@ Future<void> _saveTextDesktop(String text, String fileName) async {
 }
 ```
 
+Better on Desktop: [file_selector](https://pub.dev/packages/file_selector)
+
+But you have to add this key to **DebugProfile.entitlements:**
+
+```xml
+	<key>com.apple.security.files.user-selected.read-write</key>
+	<true/>
+```
+
 
