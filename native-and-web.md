@@ -145,4 +145,13 @@ But you have to add this key to **DebugProfile.entitlements:**
 	<true/>
 ```
 
+Unfortunately, Googles official `file_selector`-package doesn't support saving on Android and iOS. [file-picker](https://pub.dev/packages/file_picker) can do this. But I am using [flutter_file_dialog](https://pub.dev/packages/flutter_file_dialog) until Google supports saving files on mobile platforms:
+
+```dart
+Future<void> _saveTextMobile(String text, String fileName) async {
+  final bytes = utf8.encode(text);
+  final params = SaveFileDialogParams(data: bytes, fileName: fileName);
+  await FlutterFileDialog.saveFile(params: params);
+}
+```
 
