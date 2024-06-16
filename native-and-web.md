@@ -138,6 +138,19 @@ Future<void> _saveTextDesktop(String text, String fileName) async {
 
 Better on Desktop: [file_selector](https://pub.dev/packages/file_selector)
 
+```dart
+Future<void> _saveTextDesktop(String text, String fileName) async {
+  final fileSaveLocation = await getSaveLocation(suggestedName: fileName);
+  if (fileSaveLocation == null) {
+    return;
+  }
+  final bytes = utf8.encode(text);
+  const String mimeType = 'text/plain';
+  final textFile = XFile.fromData(bytes, mimeType: mimeType, name: fileName);
+  await textFile.saveTo(fileSaveLocation.path);
+}
+```
+
 But you have to add this key to **DebugProfile.entitlements:**
 
 ```xml
