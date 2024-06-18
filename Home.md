@@ -163,3 +163,54 @@ MemoryFileSystem fileSystem = MemoryFileSystem();
 File memoryFile = fileSystem.file('xyz.m4a');
 await memoryFile.writeAsBytes(content!);
 ```
+
+## Record audio in web, put it into zip archive and save it on disk
+
+```dart
+import 'dart:convert';
+import 'dart:typed_data';
+
+import 'package:archive/archive.dart';
+import 'package:audioplayers/audioplayers.dart';
+import 'package:record/record.dart';
+import 'package:http/http.dart' as http;
+import 'package:web/web.dart' as web;
+
+//---- Start recording audio ----//
+RecordConfig config =
+    RecordConfig(encoder: AudioEncoder.opus, numChannels: 1);
+AudioRecorder recorder = AudioRecorder();
+recorder.start(config, path: 'ignored');
+
+//---- Stop recording audio and get bytes ----//
+// gives a BLOB-URL on web:
+String? path = await recorder.stop();
+Uri uri = Uri.parse(path!);
+http.Client client = http.Client();
+http.Response request = await client.get(uri);
+Uint8List bytes = request.bodyBytes;
+
+//---- Put audio into archive ----//
+final archiveFile =
+    ArchiveFile.noCompress('xyz.opus', bytes.lengthInBytes, bytes);
+Archive archive = Archive();
+archive.addFile(archiveFile);
+
+//---- Play audio from archive file ----//
+AudioPlayer player = AudioPlayer()..setReleaseMode(ReleaseMode.stop);
+final source = BytesSource(archiveFile.content);
+player.play(source);
+
+//---- Save zip file on disk ----//
+final zipEncoder = ZipEncoder();
+List<int>? zipBytes =
+    zipEncoder.encode(archive, level: Deflate.NO_COMPRESSION);
+web.HTMLAnchorElement anchor =
+    web.document.createElement('a') as web.HTMLAnchorElement
+      ..href = "data:application/octet-stream;base64,${base64Encode(zipBytes!)}"
+      ..style.display = 'none'
+      ..download = 'audio_files.zip';
+web.document.body!.appendChild(anchor);
+anchor.click();
+web.document.body!.removeChild(anchor);
+```
