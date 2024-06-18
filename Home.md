@@ -141,3 +141,25 @@ void main() {
 
 ...
 ```
+
+## Open Zip-File in web and save extracted file in memory
+
+```dart
+import 'dart:typed_data';
+
+import 'package:archive/archive.dart';
+import 'package:file/file.dart';
+import 'package:file/memory.dart';
+import 'package:file_selector/file_selector.dart';
+
+XTypeGroup typeGroup = XTypeGroup(label: 'Zip', extensions: ['zip']);
+// open native dialog:
+XFile? xFile = await openFile(acceptedTypeGroups: [typeGroup]);
+Uint8List bytes = await xFile!.readAsBytes();
+Archive archive = ZipDecoder().decodeBytes(bytes);
+Uint8List? content = archive.files[0].rawContent?.toUint8List();
+MemoryFileSystem fileSystem = MemoryFileSystem();
+// no dart:io, therefore can be used in web applications:
+File memoryFile = fileSystem.file('xyz.m4a');
+await memoryFile.writeAsBytes(content!);
+```
