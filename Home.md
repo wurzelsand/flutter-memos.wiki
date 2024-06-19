@@ -164,7 +164,7 @@ File memoryFile = fileSystem.file('xyz.m4a');
 await memoryFile.writeAsBytes(content!);
 ```
 
-## Record audio in web, put it into zip archive and save it on disk
+## Record audio on web, put it into zip archive and save it on disk
 
 ```dart
 import 'dart:convert';
@@ -216,4 +216,67 @@ web.HTMLAnchorElement anchor =
 web.document.body!.appendChild(anchor);
 anchor.click();
 web.document.body!.removeChild(anchor);
+```
+
+## Record audio on MacOS, put it into zip archive and save it on disk
+
+```dart
+import 'dart:io';
+import 'dart:typed_data';
+
+import 'package:archive/archive_io.dart';
+import 'package:audioplayers/audioplayers.dart';
+import 'package:file_selector/file_selector.dart';
+import 'package:path/path.dart' as pth;
+import 'package:path_provider/path_provider.dart';
+import 'package:record/record.dart';
+
+//---- Start recording audio ----//
+const config = RecordConfig(encoder: AudioEncoder.aacLc, numChannels: 1);
+AudioRecorder recorder = AudioRecorder();
+if (!await recorder.hasPermission()) {
+  return;
+}
+Directory temporaryDirectory = await getTemporaryDirectory();
+String audioFileName = 'xyz.m4a';
+recorder.start(config,
+    path: pth.join(temporaryDirectory.path, audioFileName));
+
+//---- Stop recording audio ----//
+// gives a BLOB-URL on web:
+String? path = await recorder.stop();
+File file = File(path!);
+Uint8List bytes = await file.readAsBytes();
+
+//---- Put audio into archive ----//
+audioFileName = pth.basename(path);
+final archiveFile =
+    ArchiveFile.noCompress(audioFileName, bytes.lengthInBytes, bytes);
+Archive archive = Archive();
+archive.addFile(archiveFile);
+
+//---- Play audio from archive file ----//
+AudioPlayer player = AudioPlayer()..setReleaseMode(ReleaseMode.stop);
+final source = BytesSource(archiveFile.content, mimeType: 'audio/mp4');
+player.play(source);
+
+//---- Save zip file on disk ----//
+final zipEncoder = ZipEncoder();
+List<int>? zipBytes =
+    zipEncoder.encode(archive, level: Deflate.NO_COMPRESSION);
+FileSaveLocation? location =
+    await getSaveLocation(suggestedName: 'audio_files.zip');
+String mimeType = 'application/octet-stream';
+final XFile zipFile =
+    XFile.fromData(zipBytes! as Uint8List, mimeType: mimeType);
+await zipFile.saveTo(location!.path);
+```
+
+[Entitlements:](https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_files_all)
+
+```xml
+<key>com.apple.security.device.audio-input</key>
+<true/>
+<key>com.apple.security.files.user-selected.read-write</key>
+<true/>
 ```
