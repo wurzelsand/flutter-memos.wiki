@@ -180,6 +180,9 @@ import 'package:web/web.dart' as web;
 RecordConfig config =
     RecordConfig(encoder: AudioEncoder.opus, numChannels: 1);
 AudioRecorder recorder = AudioRecorder();
+if (!await recorder.hasPermission()) {
+  return;
+}
 recorder.start(config, path: 'ignored');
 
 //---- Stop recording audio and get bytes ----//
