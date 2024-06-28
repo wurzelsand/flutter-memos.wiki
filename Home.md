@@ -336,7 +336,7 @@ await zipFile.saveTo(location!.path);
   ),
   ```
 
-  ## RelativeRect
+## RelativeRect
 
 Both `Rect` and `RelativeRect` have a constructor with the name `fromLTRB(left, top, right, bottom)`. In both cases, `left` and `top` represent the distances to the left and top of the parent container rectangle, e.g. a widget. However, `right` and `bottom` have different meanings:
 
