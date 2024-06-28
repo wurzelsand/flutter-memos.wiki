@@ -306,32 +306,32 @@ await zipFile.saveTo(location!.path);
 
 * Wrap a widget at the top with `ContextMenuOverlay`:
 
-```dart
-@override
-Widget build(BuildContext context) {
-  return ContextMenuOverlay(
-    child: MaterialApp(...),
-  )
-}
-```
+  ```dart
+  @override
+  Widget build(BuildContext context) {
+    return ContextMenuOverlay(
+      child: MaterialApp(...),
+    )
+  }
+  ```
 
 * Wrap the wanted widget with `ContextMenuRegion`:
 
-```dart
-child: ContextMenuRegion(
-  behavior: isMobile(context)
-      ? [ContextMenuShowBehavior.longPress]
-      : [ContextMenuShowBehavior.secondaryTap],
-  contextMenu: GenericContextMenu(
-    buttonConfigs: [
-      ContextMenuButtonConfig('Info', onPressed: () => ()),
-      ContextMenuButtonConfig('Copy', onPressed: () => ()),
-    ],
+  ```dart
+  child: ContextMenuRegion(
+    behavior: isMobile(context)
+        ? [ContextMenuShowBehavior.longPress]
+        : [ContextMenuShowBehavior.secondaryTap],
+    contextMenu: GenericContextMenu(
+      buttonConfigs: [
+        ContextMenuButtonConfig('Info', onPressed: () => ()),
+        ContextMenuButtonConfig('Copy', onPressed: () => ()),
+      ],
+    ),
+    child: Container(
+      color: Colors.yellow,
+      width: 100,
+      height: 100,
+    ),
   ),
-  child: Container(
-    color: Colors.yellow,
-    width: 100,
-    height: 100,
-  ),
-),
-```
+  ```

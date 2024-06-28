@@ -109,6 +109,7 @@ import 'dart:io';
 import 'package:file_picker/file_picker.dart';
 
 Future<void> saveText(String text, {required String fileName}) async {
+  // better: Theme.of(context).platform == TargetPlatform.android...
   if (Platform.isAndroid || Platform.isIOS) {
     return _saveTextMobile(text, fileName);
   } else {
