@@ -280,3 +280,58 @@ await zipFile.saveTo(location!.path);
 <key>com.apple.security.files.user-selected.read-write</key>
 <true/>
 ```
+
+## Context Menu
+
+<a><img src="images/context_menu.png" width=252></a>
+
+* add package [context_menus](https://pub.dev/packages/context_menus)
+
+* To distinguish between mobile and desktop:
+
+  ```dart
+  bool isMobile(BuildContext context) =>
+      Theme.of(context).platform == TargetPlatform.android ||
+      Theme.of(context).platform == TargetPlatform.iOS;
+  ```
+
+* So that when it runs in the browser, no context menu interferes:
+
+  ```dart
+  if (kIsWeb) {
+    WidgetsFlutterBinding.ensureInitialized();
+    await BrowserContextMenu.disableContextMenu();
+  }
+  ```
+
+* Wrap a widget at the top with `ContextMenuOverlay`:
+
+```dart
+@override
+Widget build(BuildContext context) {
+  return ContextMenuOverlay(
+    child: MaterialApp(...),
+  )
+}
+```
+
+* Wrap the wanted widget with `ContextMenuRegion`:
+
+```dart
+child: ContextMenuRegion(
+  behavior: isMobile(context)
+      ? [ContextMenuShowBehavior.longPress]
+      : [ContextMenuShowBehavior.secondaryTap],
+  contextMenu: GenericContextMenu(
+    buttonConfigs: [
+      ContextMenuButtonConfig('Info', onPressed: () => ()),
+      ContextMenuButtonConfig('Copy', onPressed: () => ()),
+    ],
+  ),
+  child: Container(
+    color: Colors.yellow,
+    width: 100,
+    height: 100,
+  ),
+),
+```
