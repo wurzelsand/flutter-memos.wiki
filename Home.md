@@ -335,3 +335,24 @@ await zipFile.saveTo(location!.path);
     ),
   ),
   ```
+
+  ## RelativeRect
+
+Both `Rect` and `RelativeRect` have a constructor with the name `fromLTRB(left, top, right, bottom)`. In both cases, `left` and `top` represent the distances to the left and top of the parent container rectangle, e.g. a widget. However, `right` and `bottom` have different meanings:
+
+* `Rect`: `right` and `bottom` are the distances to the **left** and the **upper** side of the parent container rectangle.
+
+* `RelativeRect`: `right` and `bottom` are the distances to the **right** and **bottom** sides of the parent container rectangle.
+
+The height and width of a `RelativeRect` is therefore only known when the size of the container rectangle is known. For the height and width of a `Rect`, on the other hand, the size of the container rectangle is meaningless.
+
+Extract from the implementation:
+
+```dart
+class RelativeRect {
+  ...
+  Rect toRect(Rect container) {
+    return Rect.fromLTRB(left, top, container.width - right, container.height - bottom);
+  }
+}
+```
