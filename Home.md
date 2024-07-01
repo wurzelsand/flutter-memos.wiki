@@ -356,3 +356,39 @@ class RelativeRect {
   }
 }
 ```
+
+## Async initializer
+
+I have an initializer that is only completed after a certain time. The `Future`-getter `initialized` monitors the initialization: As long as the initialization continues, you can wait for the completion via `await initialized`. After initialization, each subsequent `await initialized` is left immediately. `BehaviorSubject` is part of [rxdart](https://pub.dev/packages/rxdart).
+
+```dart
+import 'dart:async';
+import 'package:rxdart/subjects.dart';
+
+// Like StreamController, but capturing last item:
+final _notifyWhenInitializedSubject = BehaviorSubject<void>();
+
+Future<void> get initialized async {
+  return await _notifyWhenInitializedSubject.stream.first;
+}
+
+late int result;
+
+Future<void> initialize() async {
+  await Future.delayed(Duration(seconds: 1));
+  result = 42;
+
+  // ignore: void_checks
+  _notifyWhenInitializedSubject.add(());
+}
+
+void main() async {
+  print('start');
+  initialize();
+
+  await initialized;
+  print(result);
+  await initialized;
+  print(result);
+}
+```
