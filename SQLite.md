@@ -136,3 +136,5 @@ await sqlDatabase.update(
 );
 notifyListeners();
 ```
+
+Complete: [my_sqlite](https://github.com/wurzelsand/flutter-memos/tree/main/my_sqlite/lib)
