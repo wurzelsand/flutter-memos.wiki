@@ -6,6 +6,8 @@
 
 ## Save a table with SQLite
 
+<a><img src="images/my_sqlite.png" width=540></a>
+
 Create a class that is suitable for storing your data, here it is the class `DataPair`. `Map<String, Object?>` is the format for exchange with sqflite:
 
 ```dart
