@@ -392,3 +392,22 @@ void main() async {
   print(result);
 }
 ```
+
+## ReorderableListView, proxyDecorator, Semantics
+
+You can draw the elements of a `ReorderableListView` using a `proxyDecorator` function. One parameter of this function is `child`. The documentation states: "The proxy is created with the original list item as its child." For example, if the list is composed of `Card` objects, you might expect this original list item to be of type `Card`. However, the list item is actually embedded in a `Semantics` widget tree. If you look at the implementation of `ReorderableListView`, you will see that there are three ways in which the list item can be wrapped, for example depending on the platform. You can now try to extract the embedded `Card` object. Since the implementation can change, I would not recommend it:
+
+```dart
+final Card card;
+switch (semantics.child) {
+  case Stack stack when stack.children[0] is Card:
+    card = stack.children[0] as Card;
+  case ReorderableDelayedDragStartListener listener
+      when listener.child is Card:
+    card = listener.child as Card;
+  case KeyedSubtree tree when tree.child is Card:
+    card = tree.child as Card;
+  default:
+    throw Exception('Card widget not found in Semantics');
+}
+```
