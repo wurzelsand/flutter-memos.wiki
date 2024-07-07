@@ -298,9 +298,20 @@ await zipFile.saveTo(location!.path);
 * So that when it runs in the browser, no context menu interferes:
 
   ```dart
-  if (kIsWeb) {
-    WidgetsFlutterBinding.ensureInitialized();
-    await BrowserContextMenu.disableContextMenu();
+  @override
+  void initState() {
+    super.initState();
+    if (kIsWeb) {
+      BrowserContextMenu.disableContextMenu();
+    }
+  }
+
+  @override
+  void dispose() {
+    if (kIsWeb) {
+      BrowserContextMenu.enableContextMenu();
+    }
+    super.dispose();
   }
   ```
 
@@ -335,6 +346,191 @@ await zipFile.saveTo(location!.path);
     ),
   ),
   ```
+
+## Context Menu without additional packages
+
+[ContextMenuController class](https://api.flutter.dev/flutter/widgets/ContextMenuController-class.html)
+
+It is also easy to create a context menu without an additional package, namely using `AdaptiveTextSelectionToolbar.buttonItems` and `ContextMenuController`:
+
+```dart
+final ContextMenuController _contextMenuController = ContextMenuController();
+```
+
+Now we need to use `GestureDetector` to determine when the context menu should be displayed. We should also save the offset so that we can pass it to `AdaptiveTextSelectionToolbar.buttonItems`, which displays the individual elements of the context menu on the screen:
+
+```dart
+// Within GestureDetector:
+void _onSecondaryTapUp(TapUpDetails details) {
+  position = details.globalPosition;
+}
+
+_contextMenuController.show(
+  context: context,
+  contextMenuBuilder: (BuildContext context) {
+    return contextMenuBuilder(context, position);
+  },
+);
+
+Widget contextMenuBuilder(BuildContext context, Offset offset) {
+  return AdaptiveTextSelectionToolbar.buttonItems(
+    anchors: TextSelectionToolbarAnchors(
+      primaryAnchor: offset,
+    ),
+    buttonItems: const <ContextMenuButtonItem>[
+      ContextMenuButtonItem(
+        onPressed: ContextMenuController.removeAny,
+        label: 'Info',
+      ),
+      ContextMenuButtonItem(
+        onPressed: ContextMenuController.removeAny,
+        label: 'Copy',
+      ),
+    ],
+  );  
+}
+```
+
+The whole can be reused if we create the class `ContextMenuRegion` (slightly modified from the Flutter documentation):
+
+```dart
+/// A builder that includes an Offset to draw the context menu at.
+typedef ContextMenuBuilder = Widget Function(
+    BuildContext context, Offset offset);
+
+/// Shows and hides the context menu based on user gestures.
+///
+/// By default, shows the menu on right clicks and long presses.
+class ContextMenuRegion extends StatefulWidget {
+  /// Creates an instance of [ContextMenuRegion].
+  const ContextMenuRegion({
+    super.key,
+    required this.contextMenuBuilder,
+    required this.child,
+  });
+
+  /// Builds the context menu.
+  final ContextMenuBuilder contextMenuBuilder;
+
+  /// The child widget that will be listened to for gestures.
+  final Widget child;
+
+  @override
+  State<ContextMenuRegion> createState() => _ContextMenuRegionState();
+}
+
+class _ContextMenuRegionState extends State<ContextMenuRegion> {
+  Offset? _longPressOffset;
+
+  final ContextMenuController _contextMenuController = ContextMenuController();
+
+  static bool get _longPressEnabled {
+    switch (defaultTargetPlatform) {
+      case TargetPlatform.android:
+      case TargetPlatform.iOS:
+        return true;
+      case TargetPlatform.macOS:
+      case TargetPlatform.fuchsia:
+      case TargetPlatform.linux:
+      case TargetPlatform.windows:
+        return false;
+    }
+  }
+
+  void _onSecondaryTapUp(TapUpDetails details) {
+    _show(details.globalPosition);
+  }
+
+  void _onTap([PointerDownEvent? event]) {
+    if (!_contextMenuController.isShown) {
+      return;
+    }
+    _hide();
+  }
+
+  void _onLongPressStart(LongPressStartDetails details) {
+    _longPressOffset = details.globalPosition;
+  }
+
+  void _onLongPress() {
+    assert(_longPressOffset != null);
+    _show(_longPressOffset!);
+    _longPressOffset = null;
+  }
+
+  void _show(Offset position) {
+    _contextMenuController.show(
+      context: context,
+      contextMenuBuilder: (BuildContext context) {
+        return TapRegion(
+          consumeOutsideTaps: true,
+          onTapOutside: _onTap,
+          child: widget.contextMenuBuilder(context, position),
+        );
+      },
+    );
+  }
+
+  void _hide() {
+    _contextMenuController.remove();
+  }
+
+  @override
+  void dispose() {
+    _hide();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: _onTap,
+      onSecondaryTapUp: _onSecondaryTapUp,
+      onLongPress: _longPressEnabled ? _onLongPress : null,
+      onLongPressStart: _longPressEnabled ? _onLongPressStart : null,
+      child: widget.child,
+    );
+  }
+}
+```
+
+`ContextMenuRegion` can now wrap any widget:
+
+```dart
+return MaterialApp(
+  home: Scaffold(
+    body: Center(
+      child: ContextMenuRegion(
+        contextMenuBuilder: (BuildContext context, Offset offset) {
+          // The custom context menu will look like the default context menu
+          // on the current platform
+          return AdaptiveTextSelectionToolbar.buttonItems(
+            anchors: TextSelectionToolbarAnchors(
+              primaryAnchor: offset,
+            ),
+            buttonItems: const <ContextMenuButtonItem>[
+              ContextMenuButtonItem(
+                onPressed: ContextMenuController.removeAny,
+                label: 'Info',
+              ),
+              ContextMenuButtonItem(
+                onPressed: ContextMenuController.removeAny,
+                label: 'Copy',
+              ),
+            ],
+          );
+        },
+        child: Container(
+          color: Colors.yellow,
+          width: 100,
+          height: 100,
+        ),
+      ),
+    ),
+  ),
+);
+```
 
 ## RelativeRect
 
