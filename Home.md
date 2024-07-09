@@ -391,11 +391,23 @@ Widget contextMenuBuilder(BuildContext context, Offset offset) {
 }
 ```
 
-The whole can be reused if we create the class [ContextMenuRegion](https://github.com/wurzelsand/flutter-memos/blob/main/context_menu_region.dart) (slightly modified from the Flutter documentation).
+The whole can be reused if we create the class [ContextMenuRegion](https://github.com/wurzelsand/context_menu_region/blob/main/lib/context_menu_region.dart) (slightly modified from the Flutter documentation).
+
+Add to **pubspec.yaml**:
+
+```yaml
+context_menu_region:
+  git: 
+    url: https://github.com/wurzelsand/context_menu_region.git
+```
 
 `ContextMenuRegion` can now wrap any widget:
 
 ```dart
+import 'package:context_menu_region/context_menu_region.dart';
+
+...
+
 return MaterialApp(
   home: Scaffold(
     body: Center(
