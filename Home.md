@@ -499,6 +499,36 @@ void main() async {
 }
 ```
 
+Simpler:
+
+```dart
+import 'dart:async';
+
+Future<void>? _future;
+
+late int result;
+
+Future<void> initialize() async {
+  Future<void> initializeResult() async {
+    await Future.delayed(Duration(seconds: 1));
+    result = 42;
+  }
+
+  _future ??= initializeResult();
+  return _future;
+}
+
+void main() async {
+  print('start');
+  initialize();
+
+  await initialize();
+  print(result);
+  await initialize();
+  print(result);
+}
+```
+
 ## ReorderableListView, proxyDecorator, Semantics
 
 You can draw the elements of a `ReorderableListView` using a `proxyDecorator` function. One parameter of this function is `child`. The documentation states: "The proxy is created with the original list item as its child." For [example](https://api.flutter.dev/flutter/material/ReorderableListView-class.html#material.ReorderableListView.3), if the list is composed of `Card` objects, you might expect this original list item to be of type `Card`. However, the list item is actually embedded in a `Semantics` widget tree. If you look at the implementation of `ReorderableListView`, you will see that there are three ways in which the list item can be wrapped, for example depending on the platform. You can now try to extract the embedded `Card` object. Since the implementation can change, I would not recommend it:
