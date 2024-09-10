@@ -393,7 +393,7 @@ Widget contextMenuBuilder(BuildContext context, Offset offset) {
 
 The whole can be reused if we create the class [ContextMenuRegion](https://github.com/wurzelsand/context_menu_region/blob/main/lib/context_menu_region.dart) (slightly modified from the Flutter documentation).
 
-Add to **pubspec.yaml**:
+Add to **pubspec.yaml** (note the indentation!):
 
 ```yaml
 context_menu_region:
