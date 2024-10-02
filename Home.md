@@ -551,3 +551,48 @@ Widget proxyDecorator(Widget child, int index, Animation<double> animation) {
   ...
 }
 ```
+
+## Save Map in SharedPreferences
+
+```dart
+import 'dart:convert';
+
+import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  final prefs = SharedPreferencesAsync();
+
+  final Map<String, String> inputMap = {
+    '001': 'red',
+    '002': 'green',
+    '003': 'blue'
+  };
+  final String json = jsonEncode(inputMap);
+  prefs.setString('my_map', json);
+
+  final Map<String, String> outputMap = await getMap(prefs, 'my_map');
+  print(outputMap); // {001: red, 002: green, 003: blue}
+
+  await prefs.remove('my_map');
+
+  final Map<String, String> removedMap = await getMap(prefs, 'my_map');
+  print(removedMap); // {}
+}
+
+Future<Map<String, String>> getMap(
+    SharedPreferencesAsync prefs, String key) async {
+  final Map<String, String> outputMap = {};
+  final jsonString = await prefs.getString(key);
+  if (jsonString != null) {
+    final map = jsonDecode(jsonString) as Map<Object, Object?>;
+    for (final entry in map.entries) {
+      final key = entry.key as String;
+      final value = entry.value as String;
+      outputMap.putIfAbsent(key, () => value);
+    }
+  }
+  return outputMap;
+}
+```
