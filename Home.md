@@ -249,10 +249,10 @@ File file = File(path!);
 Uint8List bytes = await file.readAsBytes();
 
 //---- Put audio into archive ----//
+Archive archive = Archive();
 audioFileName = pth.basename(path);
 final archiveFile =
-    ArchiveFile.noCompress(audioFileName, bytes.lengthInBytes, bytes);
-Archive archive = Archive();
+    ArchiveFile(audioFileName, bytes.lengthInBytes, bytes);
 archive.addFile(archiveFile);
 
 //---- Play audio from archive file ----//
@@ -266,10 +266,11 @@ List<int>? zipBytes =
     zipEncoder.encode(archive, level: Deflate.NO_COMPRESSION);
 FileSaveLocation? location =
     await getSaveLocation(suggestedName: 'audio_files.zip');
-String mimeType = 'application/octet-stream';
-final XFile zipFile =
-    XFile.fromData(zipBytes! as Uint8List, mimeType: mimeType);
-await zipFile.saveTo(location!.path);
+await File(location!.path).writeAsBytes(zipBytes!);
+// String mimeType = 'application/octet-stream';
+// final XFile zipFile =
+//     XFile.fromData(zipBytes! as Uint8List, mimeType: mimeType);
+// await zipFile.saveTo(location!.path);
 ```
 
 [Entitlements:](https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_files_all)
