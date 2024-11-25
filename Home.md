@@ -666,7 +666,7 @@ class StackRow extends StatelessWidget {
           maintainSize: true,
           maintainState: true,
           maintainAnimation: true,
-          child: Row(
+          child: Row( // Proxy Widget
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Expanded(
@@ -684,7 +684,7 @@ class StackRow extends StatelessWidget {
         ),
         Positioned.fill(
           child: Row(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
+            crossAxisAlignment: CrossAxisAlignment.stretch, // possible now!
             children: [
               Expanded(
                 child: Card(
