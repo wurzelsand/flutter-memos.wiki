@@ -251,8 +251,9 @@ Uint8List bytes = await file.readAsBytes();
 //---- Put audio into archive ----//
 Archive archive = Archive();
 audioFileName = pth.basename(path);
+// noCompress might be not necassary, because the whole archive will not be compressed
 final archiveFile =
-    ArchiveFile(audioFileName, bytes.lengthInBytes, bytes);
+    ArchiveFile.noCompress(audioFileName, bytes.lengthInBytes, bytes);
 archive.addFile(archiveFile);
 
 //---- Play audio from archive file ----//
@@ -595,5 +596,111 @@ Future<Map<String, String>> getMap(
     }
   }
   return outputMap;
+}
+```
+
+## Intrinsic Height vs Stack
+
+A `ListView` consists of several `Rows`. I want `Row` to consist of two `Cards` of the same size, even if their texts are of different lengths. I can only see two solutions for this:
+
+* `IntrinsicHeight`, which according to the documentation should be avoided because it is relatively expensive.
+
+* A `Stack` consisting of an invisible proxy widget to set the height, and a `Positioned.fill` with the visible `Cards`. However, I believe that this is at least as expensive as `IntrinsicHeight`, as each `Row` has to be created twice.
+
+<a><img src="images/intrinsic_height_vs_stack.png" width=292></img></a>
+
+```dart
+class Home extends StatelessWidget {
+  const Home({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: ListView(
+        children: const [
+          IntrinsicHeightRow(),
+          StackRow(),
+        ],
+      ),
+    );
+  }
+}
+
+const shortText = 'Lorem';
+const longText = 'Lorem ipsum dolor sit amet, consetetur sadipscing elitr.';
+
+class IntrinsicHeightRow extends StatelessWidget {
+  const IntrinsicHeightRow({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return const IntrinsicHeight(
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Expanded(
+            child: Card(
+              child: Text(shortText),
+            ),
+          ),
+          Expanded(
+            child: Card(
+              child: Text(longText),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class StackRow extends StatelessWidget {
+  const StackRow({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return const Stack(
+      children: [
+        Visibility(
+          visible: false,
+          maintainSize: true,
+          maintainState: true,
+          maintainAnimation: true,
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(
+                child: Card(
+                  child: Text(longText),
+                ),
+              ),
+              Expanded(
+                child: Card(
+                  child: Text(shortText),
+                ),
+              ),
+            ],
+          ),
+        ),
+        Positioned.fill(
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Expanded(
+                child: Card(
+                  child: Text(longText),
+                ),
+              ),
+              Expanded(
+                child: Card(
+                  child: Text(shortText),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
 }
 ```
