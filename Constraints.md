@@ -1,5 +1,7 @@
 # Constraints
 
+https://docs.flutter.dev/ui/layout/constraints
+
 * Constraints go down: The parent overrides the constraints of its child.
 * Sizes go up: Once the size of the child has been determined, its parent takes over this size.
 * Parent sets position.
