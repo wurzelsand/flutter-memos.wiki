@@ -1,6 +1,10 @@
 # Constraints
 
-Ich erwarte ein 300x400 großes gelbes Rechteck und darin ein 100x100 großes rotes Quadrat:
+* Constraints go down: The parent overrides the constraints of its child.
+* Sizes go up: Once the size of the child has been determined, its parent takes over this size.
+* Parent sets position.
+
+I expect a 300x400 yellow rectangle with a 100x100 red square inside it:
 
 ```dart
 import 'package:flutter/material.dart';
@@ -31,15 +35,15 @@ class ExampleWidget extends StatelessWidget {
 }
 ```
 
-Stattdessen:
+But instead:
 
 <a><img src="images/constraints1.png" width=300></a>
 
-Wie bekomme ich nun das gewünschte Ergebnis?
+How do I get the desired result?
 
 <a><img src="images/constraints2.png" width=300></a>
 
-### Ausführung
+### Implementation
 
 ```dart
 import 'package:flutter/material.dart';
@@ -72,9 +76,9 @@ class ExampleWidget extends StatelessWidget {
 }
 ```
 
-### Bemerkungen
+### Notes
 
-* Es gibt Parent-Widgets, wie z.B. `Scaffold`, `Align`, `Row`, `Column` oder `Center`, die lassen ihr Child entscheiden, wie groß es (das Child) ist. Andere Parent-Widgets, wie z.B. `Container`, zwingen ihre Childs gleich groß wie sie selbst zu sein.
+* Some parent widgets, such as Scaffold, Align, Row, Column and Center, allow their children to decide their own size. Other parent widgets, such as Container, impose constraints on their children so that they are all the same size.
 
 ## Combined Constraints
 
