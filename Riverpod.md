@@ -255,7 +255,7 @@ Letzter Listener weg(z. B. Page-Wechsel) | ⚰️ Disposed<br>(Komplett gelösch
 Manuelles ref.invalidate() | ⚰️ Disposed<br>(💤 Wartet auf neuen Listener) | ⚰️ Disposed<br>(💤 Wartet auf neuen Listener) | 🔄 Sofortiger Neustart<br>(Wird sofort neu berechnet)
 Manuelles ref.refresh() | 🔄 Sofortiger Neustart<br>(Wird sofort neu erzwungen) | 🔄 Sofortiger Neustart<br>(Wird sofort neu erzwungen) | 🔄 Sofortiger Neustart<br>(Wird sofort neu erzwungen)
 Abhängigkeit ändert sich(ref.watch im Body) | 🔄 Sofortiger Neustart<br>(Wird sofort neu berechnet) | 🔄 Sofortiger Neustart<br>(Wird sofort neu berechnet) | 🔄 Sofortiger Neustart<br>(Wird sofort neu berechnet)
-Aufruf von link.close() | 🚫 Nicht möglich(Gibt keinen Link) | 🔄 Wechselt zu Verhalten 1:<br>• Mit Listener? -> Bleibt aktiv.<br>• Ohne Listener? -> ⚰️ Sofort gelöscht | 🚫 Nicht möglich(Gibt keinen Link)
+Aufruf von link.close() | 🚫 Nicht möglich(Gibt keinen Link) | 🔄 Wechselt zu Verhalten&nbsp;1:<br>• Mit Listener? -> Bleibt aktiv.<br>• Ohne Listener? -> ⚰️ Sofort gelöscht | 🚫 Nicht möglich(Gibt keinen Link)
 
 ---
 
@@ -268,5 +268,5 @@ Wenn du ein `ref.invalidate()` aufrufst, verhalten sich Spalte 2 und Spalte 3 un
 
 #### 2. Die Funktionsweise von `link.close()`
 Der Aufruf von `link.close()` löscht den Provider nicht zwangsläufig sofort, sondern hebt lediglich das "Kündigungsschutz-Privileg" auf. Es wird geprüft:
-* Sind noch Widgets da, die den Provider via `ref.watch` beobachten? Wenn **ja**, bleibt er aktiv (rutscht aber auf das Standard-Verhalten von Spalte 1 ab).
+* Sind noch Widgets da, die den Provider via `ref.watch` beobachten? Wenn **ja**, bleibt er aktiv (rutscht aber auf das Standard-Verhalten von Spalte&nbsp;1 ab).
 * Ist der Nutzer bereits auf einer anderen Seite und es gibt keine Listener mehr? Wenn **ja**, wird der Provider **exakt in der Millisekunde des `close()`-Aufrufs** zerstört.
