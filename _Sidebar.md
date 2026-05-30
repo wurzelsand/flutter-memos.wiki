@@ -16,5 +16,6 @@
 * [Create Plugin](Create-Plugin)
 * [SQLite](SQLite)
 * [Firebase](firebase)
+* [Riverpod](Riverpod)
 * [Flame Time Measurement](flame-time-measurement)
 * [Native and Web](native-and-web)
