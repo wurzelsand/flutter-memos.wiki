@@ -1,4 +1,4 @@
-# Riverpod Provider Lifecycle Matrix (Memo)
+# Riverpod Provider Lifecycle Matrix
 
 Diese Übersicht verdeutlicht das Verhalten von Riverpod-Providern in Abhängigkeit von ihrer Konfiguration (`autoDispose`, `keepAlive` und permanent) bei verschiedenen Events und Aktionen.
 
