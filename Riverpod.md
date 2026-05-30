@@ -1,4 +1,249 @@
-# Riverpod Provider Lifecycle Matrix
+# Riverpod
+
+## Beispiel-App mit verschiedenen Providern
+
+```dart
+import 'dart:async';
+
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:intl/intl.dart';
+
+///////////////////////////////////////////////////////////////////////////////
+/// helloWorldProvider (Provider)
+///////////////////////////////////////////////////////////////////////////////
+
+final helloWorldProvider = Provider<String>((ref) {
+  return 'Hello World!';
+});
+
+///////////////////////////////////////////////////////////////////////////////
+/// Clock (NotifierProvider mit automatischem Hochzählen)
+///////////////////////////////////////////////////////////////////////////////
+
+class Clock extends Notifier<DateTime> {
+  @override
+  DateTime build() {
+    final timer = Timer.periodic(const Duration(seconds: 1), (_) {
+      state = DateTime.now();
+    });
+    ref.onDispose(timer.cancel);
+    return DateTime.now();
+  }
+}
+
+final clockProvider = NotifierProvider<Clock, DateTime>(Clock.new);
+
+///////////////////////////////////////////////////////////////////////////////
+/// Counter (NotifierProvider mit manuellem Hochzählen)
+///////////////////////////////////////////////////////////////////////////////
+
+class Counter extends Notifier<int> {
+  @override
+  int build() => 0;
+
+  void increment() {
+    state++;
+  }
+}
+
+final counterStateProvider = NotifierProvider<Counter, int>(() => Counter());
+
+///////////////////////////////////////////////////////////////////////////////
+/// Fake WeatherRepository (FutureProvider)
+///////////////////////////////////////////////////////////////////////////////
+
+class WeatherRepository {
+  static const _conditions = ['cloudy', 'sunny', 'rainy', 'foggy'];
+  var _runs = 0;
+
+  Future<String> getWeather() async {
+    _runs++;
+    if (_runs % 3 == 0) {
+      throw StateError('server not found.');
+    } else {
+      await Future.delayed(const Duration(seconds: 1));
+      return _conditions[_runs % 4];
+    }
+  }
+}
+
+final weatherRepositoryProvider = Provider<WeatherRepository>(
+  (ref) => WeatherRepository(),
+);
+
+final weatherFutureProvider = FutureProvider.autoDispose<String>((ref) {
+  final weatherRepository = ref.watch(weatherRepositoryProvider);
+  return weatherRepository.getWeather();
+}, retry: (retryCount, error) => null); // null to stop retrying
+
+void main() {
+  runApp(const ProviderScope(child: MaterialApp(home: MainApp())));
+}
+
+///////////////////////////////////////////////////////////////////////////////
+/// Fake FirebaseAuth (StreamProvider)
+///////////////////////////////////////////////////////////////////////////////
+
+class FirebaseAuth {
+  FirebaseAuth._();
+
+  static final FirebaseAuth instance = FirebaseAuth._();
+
+  final _authStateController = StreamController<String?>.broadcast();
+  var _runs = 0;
+  String? _currentUser;
+
+  Stream<String?> authStateChanges() async* {
+    yield _currentUser;
+    yield* _authStateController.stream;
+  }
+
+  Future<void> signIn() async {
+    _runs++;
+    await Future.delayed(const Duration(seconds: 1));
+    if (_runs % 3 == 0) {
+      _authStateController.addError(StateError('SignIn error'));
+    } else {
+      _currentUser = 'John Doe';
+      _authStateController.add(_currentUser);
+    }
+  }
+
+  Future<void> signOut() async {
+    await Future.delayed(const Duration(seconds: 1));
+    _currentUser = null;
+    _authStateController.add(_currentUser);
+  }
+}
+
+final authStateChangesProvider = StreamProvider.autoDispose<String?>((ref) {
+  final firebaseAuth = ref.watch(firebaseAuthProvider);
+  return firebaseAuth.authStateChanges();
+});
+
+final firebaseAuthProvider = Provider<FirebaseAuth>((ref) {
+  return FirebaseAuth.instance;
+});
+
+class AuthController extends AsyncNotifier<void> {
+  @override
+  FutureOr<void> build() {}
+
+  Future<void> signIn() async {
+    state = const AsyncLoading();
+    state = await AsyncValue.guard(
+      () => ref.read(firebaseAuthProvider).signIn(),
+    );
+  }
+
+  Future<void> signOut() async {
+    state = const AsyncLoading();
+    state = await AsyncValue.guard(
+      () => ref.read(firebaseAuthProvider).signOut(),
+    );
+  }
+}
+
+final authControllerProvider =
+    AsyncNotifierProvider.autoDispose<AuthController, void>(AuthController.new);
+
+///////////////////////////////////////////////////////////////////////////////
+/// MainApp
+///////////////////////////////////////////////////////////////////////////////
+
+class MainApp extends ConsumerWidget {
+  const MainApp({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    ref.listen(counterStateProvider, (previous, next) {
+      final messenger = ScaffoldMessenger.of(context);
+      messenger.clearSnackBars();
+      messenger.showSnackBar(
+        SnackBar(
+          content: Text('Value is $next'),
+          duration: const Duration(seconds: 1),
+        ),
+      );
+    });
+
+    final text = ref.watch(helloWorldProvider);
+
+    final currentTime = ref.watch(clockProvider);
+    final timeFormatted = DateFormat.Hms().format(currentTime);
+
+    final counter = ref.watch(counterStateProvider);
+
+    final asyncWeather = ref.watch(weatherFutureProvider);
+
+    final authStateAsync = ref.watch(authStateChangesProvider);
+    final authControllerState = ref.watch(authControllerProvider);
+    final isAuthLoading =
+        authStateAsync.isLoading || authControllerState.isLoading;
+
+    return Scaffold(
+      body: Center(
+        child: Column(
+          children: [
+            Text(text),
+            Text(timeFormatted),
+            ElevatedButton(
+              child: Text('Value: $counter'),
+              onPressed: () =>
+                  ref.read(counterStateProvider.notifier).increment(),
+            ),
+            ElevatedButton(
+              child: const Text('Reset Counter'),
+              onPressed: () => ref.invalidate(counterStateProvider),
+            ),
+            Row(
+              mainAxisAlignment: .center,
+              children: [
+                ElevatedButton(
+                  onPressed: () {
+                    ref.invalidate(weatherFutureProvider);
+                  },
+                  child: const Text('Weather'),
+                ),
+                switch (asyncWeather) {
+                  AsyncValue(isLoading: true) =>
+                    const CircularProgressIndicator(),
+                  AsyncData(:final value) => Text('Weather: $value'),
+                  AsyncError(:final error) => Text('$error'),
+                  _ =>
+                    const CircularProgressIndicator(), // Der Wildcard-Fallback für den Compiler
+                },
+              ],
+            ),
+            ElevatedButton(
+              onPressed: isAuthLoading
+                  ? null
+                  : () {
+                      switch (authStateAsync) {
+                        case AsyncData(value: _?):
+                          ref.read(authControllerProvider.notifier).signOut();
+                        case AsyncValue():
+                          ref.read(authControllerProvider.notifier).signIn();
+                      }
+                    },
+              child: isAuthLoading
+                  ? const Text('loading')
+                  : switch (authStateAsync) {
+                      AsyncData(:final value?) => Text(value),
+                      AsyncError(:final error) => Text('$error'),
+                      AsyncValue() => const Text('login'),
+                    },
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+```
+
+## Riverpod Provider Lifecycle Matrix
 
 Diese Übersicht verdeutlicht das Verhalten von Riverpod-Providern in Abhängigkeit von ihrer Konfiguration (`autoDispose`, `keepAlive` und permanent) bei verschiedenen Events und Aktionen.
 
