@@ -149,6 +149,29 @@ final authControllerProvider =
     AsyncNotifierProvider.autoDispose<AuthController, void>(AuthController.new);
 
 ///////////////////////////////////////////////////////////////////////////////
+/// FlexibleCounter (Provider mit Parameter über family-modifier)
+///////////////////////////////////////////////////////////////////////////////
+
+class FlexibleCounter extends Notifier<int> {
+  FlexibleCounter(this._step);
+
+  final int _step;
+
+  @override
+  int build() => 0;
+
+  void increment() {
+    state += _step;
+  }
+}
+
+final flexibleCounterStateProvider = 
+    // Letzter in <Type, Type, Type> deklariert Typ vom Parameter (equatable!)
+    NotifierProvider.family<FlexibleCounter, int, int>(
+      (step) => FlexibleCounter(step),
+    );
+
+///////////////////////////////////////////////////////////////////////////////
 /// MainApp
 ///////////////////////////////////////////////////////////////////////////////
 
@@ -181,6 +204,9 @@ class MainApp extends ConsumerWidget {
     final authControllerState = ref.watch(authControllerProvider);
     final isAuthLoading =
         authStateAsync.isLoading || authControllerState.isLoading;
+
+    final flexibleCounter1 = ref.watch(flexibleCounterStateProvider(1));
+    final flexibleCounter2 = ref.watch(flexibleCounterStateProvider(2));
 
     return Scaffold(
       body: Center(
@@ -227,13 +253,28 @@ class MainApp extends ConsumerWidget {
                           ref.read(authControllerProvider.notifier).signIn();
                       }
                     },
-              child: isAuthLoading
-                  ? const Text('loading')
-                  : switch (authStateAsync) {
-                      AsyncData(:final value?) => Text(value),
-                      AsyncError(:final error) => Text('$error'),
-                      AsyncValue() => const Text('login'),
-                    },
+              child: switch (authStateAsync) {
+                AsyncData(:final value?) => Text(value),
+                AsyncError(:final error) => Text('$error'),
+                AsyncValue() => const Text('login'),
+              },
+            ),
+            Row(
+              mainAxisAlignment: .center,
+              children: [
+                ElevatedButton(
+                  onPressed: () => ref
+                      .read(flexibleCounterStateProvider(1).notifier)
+                      .increment(),
+                  child: Text('$flexibleCounter1 (next -> +1)'),
+                ),
+                ElevatedButton(
+                  onPressed: () => ref
+                      .read(flexibleCounterStateProvider(2).notifier)
+                      .increment(),
+                  child: Text('$flexibleCounter2 (next -> +2)'),
+                ),
+              ],
             ),
           ],
         ),
