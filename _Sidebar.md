@@ -17,5 +17,6 @@
 * [SQLite](SQLite)
 * [Firebase](firebase)
 * [Riverpod](Riverpod)
+* [Signals](Signals)
 * [Flame Time Measurement](flame-time-measurement)
 * [Native and Web](native-and-web)
