@@ -134,3 +134,7 @@ class WeatherScreen extends StatelessWidget {
   }
 }
 ```
+
+## Riverpod Beispiel mit Signals umgesetzt
+
+[signals_instead_riverpod_providers.dart](https://github.com/wurzelsand/flutter-memos/blob/main/signals_instead_riverpod_providers.dart)
