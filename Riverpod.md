@@ -284,6 +284,8 @@ class MainApp extends ConsumerWidget {
 }
 ```
 
+* Dieses Beispiel mit Signals umgesetzt: [signals_instead_riverpod_providers.dart](https://github.com/wurzelsand/flutter-memos/blob/main/signals_instead_riverpod_providers.dart)
+
 ## Riverpod Provider Lifecycle Matrix
 
 Diese Übersicht verdeutlicht das Verhalten von Riverpod-Providern in Abhängigkeit von ihrer Konfiguration (`autoDispose`, `keepAlive` und permanent) bei verschiedenen Events und Aktionen.
