@@ -138,3 +138,22 @@ class WeatherScreen extends StatelessWidget {
 ## Riverpod Beispiel mit Signals umgesetzt
 
 [signals_instead_riverpod_providers.dart](https://github.com/wurzelsand/flutter-memos/blob/main/signals_instead_riverpod_providers.dart)
+
+## Die 5 goldenen Regeln für das State-Management mit GetIt + Signals
+
+Beim Einsatz von **GetIt** (als Service-Locator) in Kombination mit **Signals** (für reaktive Zustände) kann die Architektur einer App bei unbedachtem Vorgehen schnell unübersichtlich werden. Die folgenden fünf Regeln dienen als Leitplanken, um deinen Code sauber, performant und frei von Memory Leaks zu halten.
+
+1. Nutze `.readonly()` für den Export<br>
+Mach alle Signals in deinen GetIt-Services `private` und biete der UI nur ein `ReadonlySignal` an. Das zwingt dich und dein Team dazu, die verändernde Logik direkt im Service zu kapseln, anstatt sie über die gesamte App zu verstreuen.
+
+2. Widgets lösen nur Aktionen aus<br>
+Ein Widget sollte niemals Business-Logik berechnen oder Werte direkt in GetIt-Instanzen überschreiben. Das Widget agiert rein als Konsument und Signalgeber; es sagt dem Service lediglich über explizite Methoden, was zu tun ist (z. B. `userService.login(...)` oder `cartService.addItem(...)`).
+
+3. Vermeide, dass Signals andere Signals außerhalb ihres Bereichs mutieren<br>
+Ein `effect` in Service A sollte nicht das Signal in Service B direkt verändern. Wenn Service B von den Daten aus Service A abhängt, nutze dafür lieber ein `computed` Signal, welches die Abhängigkeit deklarativ und automatisch auflöst.
+
+4. Achte auf den Lifecycle bei kurzlebigen Instanzen<br>
+Wenn du `computed` Signals oder `effect`s in temporären Factory- oder Scoped-Instanzen (oder direkt in Widgets) erstellst, die von globalen GetIt-Singletons abhängen, hält das Singleton eine Referenz auf diese Instanz. Du musst sie beim Schließen zwingend via `.dispose()` aufräumen, um Memory Leaks zu verhindern.
+
+5. Bündele zusammenhängende Updates mit `batch()`<br>
+Wenn eine einzige Benutzeraktion mehrere Signals gleichzeitig verändert – selbst wenn diese über verschiedene GetIt-Services verteilt sind –, wickle die Aufrufe in ein `batch()` ein. Das verhindert unruhige Zwischenzustände (Glitches) sowie doppelte, ressourcenfressende Berechnungen in nachgelagerten Elementen und deiner UI.
