@@ -160,3 +160,32 @@ Wenn eine einzige Benutzeraktion mehrere Signals gleichzeitig verändert – sel
 
 6. **Keine Schreibzugriffe innerhalb von `build(context)`**<br>
 Verändere niemals den Wert eines Signals direkt innerhalb der `build`-Methode (z. B. `mySignal.value = 4711`). Die `build`-Methode dient rein der deklarativen UI-Erstellung und muss zwingend frei von Seiteneffekten sein. Zustandsänderungen während des Rendering-Vorgangs verstoßen gegen Flutters Lebenszyklus und provozieren Endlosschleifen sowie Darstellungsfehler. Führe Mutationen ausschließlich in expliziten Event-Callbacks aus (z. B. `onPressed`) oder nutze `SignalEffect` für asynchrone Seiteneffekte innerhalb des Widget-Baums.
+
+    ```dart
+    class AutoIncrementWidget extends StatelessWidget {
+      const AutoIncrementWidget({
+        super.key,
+        required this.counter,
+        required this.child,
+      });
+
+      final Signal<int> counter;
+      final Widget child;
+
+      @override
+      Widget build(BuildContext context) {
+        return SignalEffect(
+          callback: (context) {
+            // Read using peek to avoid subscribing/triggering loop
+            final currentVal = counter.peek();
+            
+            if (currentVal < 5) {
+              // Mutate the signal safely
+              counter.value = currentVal + 1;
+            }
+          },
+          child: child,
+        );
+      }
+    }
+    ```
