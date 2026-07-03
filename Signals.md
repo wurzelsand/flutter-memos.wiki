@@ -158,7 +158,10 @@ Wenn du `computed` Signals oder `effect`s in temporären Factory- oder Scoped-In
 5. **Bündele zusammenhängende Updates mit `batch()`**<br>
 Wenn eine einzige Benutzeraktion mehrere Signals gleichzeitig verändert – selbst wenn diese über verschiedene GetIt-Services verteilt sind –, wickle die Aufrufe in ein `batch()` ein. Das verhindert unruhige Zwischenzustände (Glitches) sowie doppelte, ressourcenfressende Berechnungen in nachgelagerten Elementen und deiner UI.
 
-6. **Keine Schreibzugriffe innerhalb von `build(context)`**<br>
+7. **GetIt-Auflösung nach Widget-Typ trennen**<br>
+In einem StatefulWidget sollten über GetIt aufgelöste Services immer als Instanzvariablen (Felder des State-Objekts) deklariert werden, um wiederholte Lookups bei jedem Rebuild zu vermeiden. In einem StatelessWidget hingegen löst du die Instanz direkt innerhalb der build(context)-Methode auf. Nur so bleibt der const-Konstruktor des Widgets erhalten, was für Flutters Rendering-Performance und das effiziente Überspringen unveränderter Widget-Bäume essenziell ist.
+
+7. **Keine Schreibzugriffe innerhalb von `build(context)`**<br>
 Verändere niemals den Wert eines Signals direkt innerhalb der `build`-Methode (z. B. `mySignal.value = 4711`). Die `build`-Methode dient rein der deklarativen UI-Erstellung und muss zwingend frei von Seiteneffekten sein. Zustandsänderungen während des Rendering-Vorgangs verstoßen gegen Flutters Lebenszyklus und provozieren Endlosschleifen sowie Darstellungsfehler. Führe Mutationen ausschließlich in expliziten Event-Callbacks aus (z. B. `onPressed`) oder nutze `SignalEffect` für asynchrone Seiteneffekte innerhalb des Widget-Baums.
 
     ```dart
