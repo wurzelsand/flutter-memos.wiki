@@ -139,9 +139,9 @@ class WeatherScreen extends StatelessWidget {
 
 [signals_instead_riverpod_providers.dart](https://github.com/wurzelsand/flutter-memos/blob/main/signals_instead_riverpod_providers.dart)
 
-## Die 5 Regeln für das State-Management mit GetIt + Signals
+## Regeln für das State-Management mit GetIt + Signals
 
-Beim Einsatz von **GetIt** (als Service-Locator) in Kombination mit **Signals** (für reaktive Zustände) kann die Architektur einer App bei unbedachtem Vorgehen schnell unübersichtlich werden. Die folgenden fünf Regeln dienen als Leitplanken, um deinen Code sauber, performant und frei von Memory Leaks zu halten.
+Beim Einsatz von **GetIt** (als Service-Locator) in Kombination mit **Signals** (für reaktive Zustände) kann die Architektur einer App bei unbedachtem Vorgehen schnell unübersichtlich werden. Die folgenden Regeln dienen als Leitplanken, um deinen Code sauber, performant und frei von Memory Leaks zu halten.
 
 1. **Nutze `.readonly()` für den Export**<br>
 Mach alle Signals in deinen GetIt-Services `private` und biete der UI nur ein `ReadonlySignal` an. Das zwingt dich und dein Team dazu, die verändernde Logik direkt im Service zu kapseln, anstatt sie über die gesamte App zu verstreuen.
