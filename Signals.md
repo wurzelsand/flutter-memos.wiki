@@ -192,3 +192,14 @@ Verändere niemals den Wert eines Signals direkt innerhalb der `build`-Methode (
       }
     }
     ```
+    
+    Nur in reaktiven Kontexts kann `.value` ein Signal abonnieren:
+
+    * `effect`
+    * `computed`
+    * `SignalBuilder`
+    * `SignalWidget` / `SignalStatefulWidget`
+    * `SignalEffect` / `SignalListener`
+    * `SignalCustomPaint` / `SignalPainterWidget`
+
+    Außerhalb dieser reaktiven Kontexts ist daher `.peek()` nicht zwingend erforderlich
