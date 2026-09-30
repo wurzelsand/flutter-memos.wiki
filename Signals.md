@@ -153,7 +153,7 @@ Ein Widget sollte niemals Business-Logik berechnen oder Werte direkt in GetIt-In
 Ein `effect` in Service A sollte nicht das Signal in Service B direkt verändern. Wenn Service B von den Daten aus Service A abhängt, nutze dafür lieber ein `computed` Signal, welches die Abhängigkeit deklarativ und automatisch auflöst.
 
 4. **Achte auf den Lifecycle bei kurzlebigen Instanzen**<br>
-Wenn du aktive Beobachter wie `effect` in temporären Factory- oder Scoped-Instanzen (oder direkt in Widgets) erstellst, die von globalen GetIt-Singletons abhängen, baut sich eine permanente Listener-Verbindung auf. Das Singleton hält dadurch eine Referenz auf diese Instanz. Du musst diese aktiven Abonnements beim Schließen zwingend über den Aufruf der zurückgegebenen Funktion (`dispose()`) aufräumen, um Memory Leaks zu verhindern.
+Wenn du aktive Beobachter wie `effect` in temporären Factory- oder Scoped-Instanzen (oder direkt in Widgets) erstellst, die von globalen GetIt-Singletons abhängen, baut sich eine permanente Listener-Verbindung auf. Das Singleton hält dadurch eine Referenz auf diese Instanz. Du musst diese aktiven Abonnements beim Schließen zwingend über den Aufruf der zurückgegebenen Funktion (`disposeFunction = effect((){}) ... disposeFunction()`) aufräumen, um Memory Leaks zu verhindern.
 
     Passive Datenstrukturen wie `signal` oder `computed` benötigen dieses manuelle Aufräumen hingegen nicht. Da sie als reine Datencontainer fungieren oder Werte nur verzögert (lazy) auswerten, gehen sie automatisch in einen isolierten Zustand über, sobald keine aktiven UI-Listener mehr auf sie zugreifen. Sie erzeugen von sich aus keine Memory Leaks und werden vom Dart Garbage Collector zuverlässig abgeräumt.
 
